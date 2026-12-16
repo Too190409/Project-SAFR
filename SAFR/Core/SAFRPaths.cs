@@ -38,6 +38,8 @@ namespace SAFR.Core
                     "ComponentPrice=50\r\n" +
                     "PropPrice=25\r\n" +
                     "InteractionRadius=2.0\r\n\r\n" +
+                    "[Stations]\r\n" +
+                    "InteractionRadius=2.0\r\n\r\n" +
                     "[Debug]\r\n" +
                     "EnableLogging=true\r\n");
             }
