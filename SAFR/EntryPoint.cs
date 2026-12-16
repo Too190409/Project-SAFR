@@ -17,6 +17,8 @@ namespace SAFR
         private readonly ObjectPool _uiPool;
         private readonly NativeMenu _mainMenu;
         private readonly NativeMenu _characterMenu;
+        private readonly NativeMenu _lockerMenu;
+        private readonly IReadOnlyList<UniformDefinition> _uniforms;
         private readonly CharacterService _characters;
         private readonly CharacterCreator _creator;
         private readonly DutyService _duty;
@@ -34,12 +36,14 @@ namespace SAFR
             _uiPool = new ObjectPool();
             _creator = new CharacterCreator(_uiPool, _characters);
             _duty = new DutyService(_characters);
+            _uniforms = UniformCatalog.Load(SAFRPaths.Data, SAFRPaths.CustomData);
             _clothingStores = new ClothingStoreManager(_uiPool, _characters, _duty);
             _worldBlips = new WorldBlipManager();
             _stationInteractions = new StationInteractionManager();
             _stationInteractions.Interacted += HandleStationInteraction;
             _mainMenu = new NativeMenu("SAFR", "STANDALONE FIRST RESPONSE");
             _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
+            _lockerMenu = new NativeMenu("SAFR", "AGENCY UNIFORMS");
 
             var dutyItem = new NativeItem("Duty Status", "Start duty at a station or end your current shift.");
             dutyItem.Activated += (sender, args) =>
@@ -85,6 +89,7 @@ namespace SAFR
 
             _uiPool.Add(_mainMenu);
             _uiPool.Add(_characterMenu);
+            _uiPool.Add(_lockerMenu);
 
             Tick += OnTick;
             KeyDown += OnKeyDown;
@@ -187,8 +192,8 @@ namespace SAFR
 
         private void OnTick(object sender, EventArgs e)
         {
-            bool uiBlocked = _creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _clothingStores.IsOpen;
-            _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible);
+            bool uiBlocked = _creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _clothingStores.IsOpen;
+            _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible);
             _stationInteractions.Update(uiBlocked);
             _uiPool.Process();
         }
@@ -215,7 +220,7 @@ namespace SAFR
                 return;
             }
 
-            if (_mainMenu.Visible || _characterMenu.Visible)
+            if (_mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible)
                 return;
 
             if (_stationInteractions.HandleKeyDown(e))
@@ -258,8 +263,8 @@ namespace SAFR
                     Screen.ShowSubtitle((started ? "~g~SAFR~s~: " : "~r~SAFR~s~: ") + onDutyMessage, 3500);
                     return;
                 case StationInteractionType.Locker:
-                    action = "Locker Room";
-                    break;
+                    OpenUniformLocker(station);
+                    return;
                 case StationInteractionType.Armory:
                     action = "Armory";
                     break;
@@ -270,6 +275,54 @@ namespace SAFR
             SAFRLogger.Info("Station interaction requested: " + station.ScriptName + " / " + action);
             Screen.ShowSubtitle("~b~" + station.Name + "~s~: " + action +
                 " interaction point recognized. Feature integration is in progress.", 3000);
+        }
+
+        private void OpenUniformLocker(AgencyStationBlip station)
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null)
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Select a character before using the locker.", 3500);
+                return;
+            }
+            if (!_duty.IsOnDutyFor(character))
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Go on duty before changing into an agency uniform.", 3500);
+                return;
+            }
+
+            IReadOnlyList<UniformSelection> available = UniformCatalog.GetAvailable(_uniforms, character);
+            _lockerMenu.Clear();
+            _lockerMenu.Name = (station == null ? "AGENCY" : station.Name).ToUpperInvariant();
+            _lockerMenu.Description = "Select an available uniform for " + character.DisplayName + ".";
+
+            if (available.Count == 0)
+            {
+                var empty = new NativeItem("No uniforms found", "Add LSPDFR outfits XML to scripts/SAFR/Data/Custom.");
+                _lockerMenu.Add(empty);
+            }
+            else
+            {
+                foreach (UniformSelection selection in available)
+                {
+                    UniformSelection selected = selection;
+                    var item = new NativeItem(selected.DisplayName,
+                        "Apply and save this " + character.Gender.ToString().ToLowerInvariant() + " duty uniform.");
+                    item.Activated += (sender, args) =>
+                    {
+                        string result;
+                        bool applied = _duty.ApplyUniform(character, Game.Player.Character, selected.Clothing, out result);
+                        Screen.ShowSubtitle((applied ? "~g~SAFR~s~: " : "~r~SAFR~s~: ") + result, 3500);
+                        _lockerMenu.Visible = false;
+                    };
+                    _lockerMenu.Add(item);
+                }
+            }
+
+            var back = new NativeItem("Back", "Close the agency uniform locker.");
+            back.Activated += (sender, args) => _lockerMenu.Visible = false;
+            _lockerMenu.Add(back);
+            _lockerMenu.Visible = true;
         }
 
         private void OnAborted(object sender, EventArgs e)
