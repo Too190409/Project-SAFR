@@ -7,6 +7,9 @@ namespace SAFR.Characters
     [Serializable]
     public sealed class CharacterProfileState
     {
+        [XmlElement("InventoryPreset")]
+        public string InventoryPreset { get; set; }
+
         [XmlElement("Stats")]
         public CharacterStats Stats { get; set; } = new CharacterStats();
 
