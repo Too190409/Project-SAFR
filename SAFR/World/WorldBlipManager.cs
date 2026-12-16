@@ -36,8 +36,8 @@ namespace SAFR.World
 
         private void CreateAgencyBlips()
         {
-            foreach (var agency in AgencyLocationCatalog.Load())
-                AddBlip(agency.X, agency.Y, agency.Z, agency.Name, AgencySprite, AgencyColour);
+            foreach (var station in LspdfrStationCatalog.Load())
+                AddBlip(station.X, station.Y, station.Z, station.Label, AgencySprite, AgencyColour);
         }
 
         private void AddBlip(float x, float y, float z, string label, int sprite, int colour)
@@ -74,73 +74,138 @@ namespace SAFR.World
         }
     }
 
-    internal sealed class AgencyLocation
+    internal sealed class AgencyDefinition
     {
-        public string Id { get; set; }
+        public string ScriptName { get; set; }
         public string Name { get; set; }
+        public string ShortName { get; set; }
+    }
+
+    internal sealed class AgencyStationBlip
+    {
+        public string ScriptName { get; set; }
+        public string AgencyScriptName { get; set; }
+        public string Label { get; set; }
         public float X { get; set; }
         public float Y { get; set; }
         public float Z { get; set; }
     }
 
-    internal static class AgencyLocationCatalog
+    // Reads the LSPDFR 0.4 data layout:
+    // agency.xml describes agencies; stations.xml owns station Position values.
+    // Files in Data/Custom follow LSPDFR's suffix convention and merge by ScriptName.
+    internal static class LspdfrStationCatalog
     {
-        public static IReadOnlyList<AgencyLocation> Load()
+        public static IReadOnlyList<AgencyStationBlip> Load()
         {
-            var locations = new Dictionary<string, AgencyLocation>(StringComparer.OrdinalIgnoreCase);
-            string defaultFile = Path.Combine(SAFRPaths.Data, "agency.xml");
-            string customFile = Path.Combine(SAFRPaths.CustomData, "agency.xml");
+            var agencies = new Dictionary<string, AgencyDefinition>(StringComparer.OrdinalIgnoreCase);
+            var stations = new Dictionary<string, AgencyStationBlip>(StringComparer.OrdinalIgnoreCase);
 
-            LoadFile(defaultFile, locations);
-            LoadFile(customFile, locations);
+            LoadAgencyFile(Path.Combine(SAFRPaths.Data, "agency.xml"), agencies);
+            foreach (string file in GetCustomFiles("agency"))
+                LoadAgencyFile(file, agencies);
 
-            return locations.Values.OrderBy(item => item.Name, StringComparer.OrdinalIgnoreCase).ToList().AsReadOnly();
+            LoadStationFile(Path.Combine(SAFRPaths.Data, "stations.xml"), stations, agencies);
+            foreach (string file in GetCustomFiles("stations"))
+                LoadStationFile(file, stations, agencies);
+
+            return stations.Values
+                .OrderBy(station => station.Label, StringComparer.OrdinalIgnoreCase)
+                .ToList().AsReadOnly();
         }
 
-        private static void LoadFile(string path, IDictionary<string, AgencyLocation> locations)
+        private static IEnumerable<string> GetCustomFiles(string prefix)
+        {
+            if (!Directory.Exists(SAFRPaths.CustomData))
+                return Enumerable.Empty<string>();
+
+            return Directory.GetFiles(SAFRPaths.CustomData, prefix + "*.xml", SearchOption.TopDirectoryOnly)
+                .OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
+        }
+
+        private static void LoadAgencyFile(string path, IDictionary<string, AgencyDefinition> agencies)
         {
             if (!File.Exists(path))
                 return;
 
             try
             {
-                var settings = new XmlReaderSettings
-                {
-                    DtdProcessing = DtdProcessing.Prohibit,
-                    XmlResolver = null,
-                    IgnoreComments = true,
-                    IgnoreWhitespace = true
-                };
-
-                var document = new XmlDocument { XmlResolver = null };
-                using (var reader = XmlReader.Create(path, settings))
-                    document.Load(reader);
-
-                XmlNodeList nodes = document.SelectNodes("/Agencies/Agency");
+                XmlDocument document = LoadXml(path);
+                XmlNodeList nodes = document.SelectNodes("//Agency");
                 if (nodes == null)
                     return;
 
                 foreach (XmlNode node in nodes)
                 {
-                    string id = ReadValue(node, "id", "Id");
-                    string name = ReadValue(node, "name", "Name");
-                    float x, y, z;
-                    if (string.IsNullOrWhiteSpace(name) ||
-                        !TryReadCoordinate(node, "x", "X", out x) ||
-                        !TryReadCoordinate(node, "y", "Y", out y) ||
-                        !TryReadCoordinate(node, "z", "Z", out z))
+                    string scriptName = ReadElement(node, "ScriptName");
+                    string name = ReadElement(node, "Name");
+                    if (string.IsNullOrWhiteSpace(scriptName) || string.IsNullOrWhiteSpace(name))
+                        continue;
+
+                    agencies[scriptName.Trim()] = new AgencyDefinition
                     {
-                        SAFRLogger.Warn("Skipping invalid agency entry in " + Path.GetFileName(path) + ".");
+                        ScriptName = scriptName.Trim(),
+                        Name = name.Trim(),
+                        ShortName = ReadElement(node, "ShortName")?.Trim()
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Could not parse LSPDFR agency file '" + path + "': " + ex.Message);
+            }
+        }
+
+        private static void LoadStationFile(
+            string path,
+            IDictionary<string, AgencyStationBlip> stations,
+            IDictionary<string, AgencyDefinition> agencies)
+        {
+            if (!File.Exists(path))
+                return;
+
+            try
+            {
+                XmlDocument document = LoadXml(path);
+                XmlNodeList nodes = document.SelectNodes("//Station");
+                if (nodes == null)
+                    return;
+
+                foreach (XmlNode node in nodes)
+                {
+                    string name = ReadElement(node, "Name");
+                    string scriptName = ReadElement(node, "ScriptName");
+                    string agencyRef = ReadElement(node, "Agency");
+                    float x, y, z;
+
+                    if (string.IsNullOrWhiteSpace(name) ||
+                        !TryParsePosition(ReadElement(node, "Position"), out x, out y, out z))
+                    {
+                        SAFRLogger.Warn("Skipping station with missing Name or invalid Position in " + Path.GetFileName(path) + ".");
                         continue;
                     }
 
-                    if (string.IsNullOrWhiteSpace(id))
-                        id = name.Trim();
+                    if (string.IsNullOrWhiteSpace(scriptName))
+                        scriptName = name.Trim();
 
-                    locations[id.Trim()] = new AgencyLocation
+                    AgencyDefinition agency;
+                    string label = name.Trim();
+                    if (!string.IsNullOrWhiteSpace(agencyRef) && agencies.TryGetValue(agencyRef.Trim(), out agency))
                     {
-                        Id = id.Trim(),
-                        Name = name.Trim(),
+                        string shortName = string.IsNullOrWhiteSpace(agency.ShortName) ? agency.ScriptName : agency.ShortName;
+                        label += " (" + shortName + ")";
+                    }
+                    else if (!string.IsNullOrWhiteSpace(agencyRef))
+                    {
+                        SAFRLogger.Warn("Station '" + name + "' references agency '" + agencyRef +
+                            "' which was not found in loaded agency XML.");
+                    }
+
+                    stations[scriptName.Trim()] = new AgencyStationBlip
+                    {
+                        ScriptName = scriptName.Trim(),
+                        AgencyScriptName = agencyRef == null ? string.Empty : agencyRef.Trim(),
+                        Label = label,
                         X = x,
                         Y = y,
                         Z = z
@@ -149,24 +214,54 @@ namespace SAFR.World
             }
             catch (Exception ex)
             {
-                SAFRLogger.Error("Could not load agency blips from '" + path + "': " + ex.Message);
+                SAFRLogger.Error("Could not parse LSPDFR station file '" + path + "': " + ex.Message);
             }
         }
 
-        private static string ReadValue(XmlNode node, string attribute, string element)
+        private static XmlDocument LoadXml(string path)
         {
-            var attr = node.Attributes == null ? null : node.Attributes[attribute];
-            if (attr != null && !string.IsNullOrWhiteSpace(attr.Value))
-                return attr.Value;
+            var settings = new XmlReaderSettings
+            {
+                DtdProcessing = DtdProcessing.Prohibit,
+                XmlResolver = null,
+                IgnoreComments = true,
+                IgnoreWhitespace = true
+            };
 
-            var child = node.SelectSingleNode(element);
+            var document = new XmlDocument { XmlResolver = null };
+            using (var reader = XmlReader.Create(path, settings))
+                document.Load(reader);
+            return document;
+        }
+
+        private static string ReadElement(XmlNode node, string elementName)
+        {
+            XmlNode child = node.SelectSingleNode(elementName);
             return child == null ? null : child.InnerText;
         }
 
-        private static bool TryReadCoordinate(XmlNode node, string attribute, string element, out float value)
+        private static bool TryParsePosition(string raw, out float x, out float y, out float z)
         {
-            string raw = ReadValue(node, attribute, element);
-            return float.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out value) &&
+            x = y = z = 0f;
+            if (string.IsNullOrWhiteSpace(raw))
+                return false;
+
+            string[] parts = raw.Split(',');
+            if (parts.Length != 3)
+                return false;
+
+            return TryParseCoordinate(parts[0], out x) &&
+                   TryParseCoordinate(parts[1], out y) &&
+                   TryParseCoordinate(parts[2], out z);
+        }
+
+        private static bool TryParseCoordinate(string raw, out float value)
+        {
+            string normalized = (raw ?? string.Empty).Trim();
+            if (normalized.EndsWith("f", StringComparison.OrdinalIgnoreCase))
+                normalized = normalized.Substring(0, normalized.Length - 1).Trim();
+
+            return float.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out value) &&
                    !float.IsNaN(value) && !float.IsInfinity(value);
         }
     }
