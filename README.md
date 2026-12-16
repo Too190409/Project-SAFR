@@ -29,16 +29,18 @@ SAFR is under active development and is **not a release build**.
 - [x] Immediate appearance preview and XML save/cancel flow
 - [x] Drawable/texture selection bounded by the current ped variation counts
 - [ ] GTA Online-style visual heritage/face panels, fine-grained left/right sliders and creator polish
-- [ ] LSPDFR-compatible data readers (schemas must be verified against real source files)
+- [x] LSPDFR-compatible agency and station XML readers with metadata/loadout parsing
 - [x] Clothing-store proximity interaction at the 14 standard vanilla shops
 - [x] Clothing/prop preview, purchase, character wallet and XML outfit presets
 - [x] Save, update and delete outfit presets per character
 - [x] Clothing-store map blips for all 14 vanilla stores
 - [x] LSPDFR-compatible agency and station XML readers for agency map blips
 - [ ] Clothing thumbnail previews, branded item catalogs and store-tier pricing
-- [ ] Duty, stations, uniforms, inventory, backup and callout systems
+- [x] Stage 1 station On Duty, Locker and Armory proximity-point recognition
+- [ ] Duty transitions, uniforms, locker/armory gameplay, garage, backup and callouts
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
-- [ ] Build verification and in-game testing
+- [x] CI regression tests and .NET Framework 4.8 Release build
+- [ ] GTA V runtime testing
 
 ## Build
 
@@ -85,11 +87,11 @@ Outfit presets are stored inside each character XML file. Buy Clothing previews 
 Store interaction coordinates are based on [GTATools' business location database](https://gtatools.net/tools/maps/business-location-db) and [GTA PRO's clothing-store list](https://gtapro.io/gta5/clothing-stores); locations are approximate interaction points and need in-game positioning validation.
 
 
-## Agency map blips
+## LSPDFR agency and station data
 
-SAFR uses the LSPDFR 0.4 XML layout. Agency definitions are read from `Data/agency.xml` and matching `Data/Custom/agency*.xml` files. Station locations and coordinates are read from `Data/stations.xml` and matching `Data/Custom/stations*.xml` files. The station's `Agency` value is matched to the agency's `ScriptName`; each station blip uses the station's `Name` and `Position`. Custom entries with the same `ScriptName` override base entries.
+SAFR reads agency definitions from `Data/agency.xml` and `Data/Custom/agency*.xml`, and station definitions from `Data/stations.xml` and `Data/Custom/stations*.xml`. Agency references use `ScriptName`. Custom entries with the same `ScriptName` override base entries in deterministic filename order.
 
-This separation follows LSPDFR's schema: `agency.xml` defines the organization, while `stations.xml` defines station `Position` and `Heading`. SAFR accepts the standard comma-separated XYZ Position string, including LSPDFR's optional `f` suffix. See `SAFR/Data/Custom/README.md` for examples.
+The station parser retains LSPDFR fields including GaragePosition, GarageSpawnPosition, DropOffPosition, AmbientSpawns, camera offsets and prison-bus coordinates. SAFR extensions `LockerPosition` and `ArmoryPosition` define optional interaction points. `Position` is always the SAFR On Duty point. Missing optional fields remain absent; SAFR never guesses coordinates. See `SAFR/Data/stations.xml` and `SAFR/Data/Custom/README.md` for details.
 
 ## Character data
 
@@ -99,6 +101,8 @@ See [SAFR/Characters/README.md](SAFR/Characters/README.md) for the current SAFR-
 
 SAFR uses [LemonUI](https://github.com/LemonUIbyLemon/LemonUI), licensed under MIT. See `THIRD-PARTY-NOTICES.md`.
 
-## Validation status
+## Regression tests and CI
 
-The repository changes have been committed, but the project has not yet been compiled with the target Visual Studio/SHVDN toolchain or tested in GTA V. The creator is an early functional editor: values are changed through forward/backward menu actions rather than continuous analog sliders, and camera framing/appearance ranges still require in-game validation. A Windows GitHub Actions build workflow has been added, but no successful build result has been confirmed yet. Treat the current branch as development source, not a playable release.
+Every code change must pass the .NET 8 regression test executable in `SAFR.Tests` and the .NET Framework 4.8 Release build before it is considered complete. GitHub Actions also uploads the compiled SAFR and LemonUI assemblies. A successful CI build verifies tests and compilation, not in-game behavior; GTA V runtime testing remains a separate validation step.
+
+Stage 1 covers LSPDFR agency/station data parsing, agency map blips, clothing-store blips and station proximity-point recognition. The E interactions currently report the recognized action; full Duty, Locker, Armory and Garage gameplay are later stages. SAFR remains a development project, not a release build.
