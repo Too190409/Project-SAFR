@@ -114,9 +114,21 @@ namespace SAFR.Characters
                 Preview();
                 Notify("Shape mix: " + Heritage.ShapeMix.ToString("0.00"));
             });
+            Add("Heritage: Shape Mix -", "Decrease facial shape inheritance.", () =>
+            {
+                Heritage.ShapeMix = PreviousFloat(Heritage.ShapeMix, 0f, 1f, 0.05f);
+                Preview();
+                Notify("Shape mix: " + Heritage.ShapeMix.ToString("0.00"));
+            });
             Add("Heritage: Skin Mix", "Adjust skin tone inheritance.", () =>
             {
                 Heritage.SkinMix = NextFloat(Heritage.SkinMix, 0f, 1f, 0.05f);
+                Preview();
+                Notify("Skin mix: " + Heritage.SkinMix.ToString("0.00"));
+            });
+            Add("Heritage: Skin Mix -", "Decrease skin tone inheritance.", () =>
+            {
+                Heritage.SkinMix = PreviousFloat(Heritage.SkinMix, 0f, 1f, 0.05f);
                 Preview();
                 Notify("Skin mix: " + Heritage.SkinMix.ToString("0.00"));
             });
@@ -134,6 +146,15 @@ namespace SAFR.Characters
                 Preview();
                 Notify("Feature " + _featureIndex + ": " + values[_featureIndex].ToString("0.0"));
             });
+            Add("Face Feature Value -", "Decrease the selected facial feature.", () =>
+            {
+                var values = Appearance.FaceFeatures;
+                if (values == null || values.Length != 20)
+                    Appearance.FaceFeatures = values = new float[20];
+                values[_featureIndex] = values[_featureIndex] <= -1f ? 1f : Math.Max(-1f, values[_featureIndex] - 0.1f);
+                Preview();
+                Notify("Feature " + _featureIndex + ": " + values[_featureIndex].ToString("0.0"));
+            });
             Add("Head Overlay", "Select overlay index (0-12).", () =>
             {
                 _overlayIndex = (_overlayIndex + 1) % 13;
@@ -147,10 +168,25 @@ namespace SAFR.Characters
                 Preview();
                 Notify("Overlay " + _overlayIndex + " style: " + (overlay.Value == 255 ? "None" : overlay.Value.ToString()));
             });
+            Add("Overlay Style -", "Cycle the selected overlay style backwards.", () =>
+            {
+                var overlay = GetOverlay(_overlayIndex);
+                int styleCount = Function.Call<int>(Hash._GET_NUM_HEAD_OVERLAY_VALUES, _overlayIndex);
+                overlay.Value = styleCount <= 0 ? 255 : (overlay.Value == 255 || overlay.Value <= 0 ? styleCount - 1 : overlay.Value - 1);
+                Preview();
+                Notify("Overlay " + _overlayIndex + " style: " + overlay.Value);
+            });
             Add("Overlay Opacity", "Increase selected overlay opacity.", () =>
             {
                 var overlay = GetOverlay(_overlayIndex);
                 overlay.Opacity = overlay.Opacity >= 1f ? 0f : Math.Min(1f, overlay.Opacity + 0.1f);
+                Preview();
+                Notify("Overlay opacity: " + overlay.Opacity.ToString("0.0"));
+            });
+            Add("Overlay Opacity -", "Decrease selected overlay opacity.", () =>
+            {
+                var overlay = GetOverlay(_overlayIndex);
+                overlay.Opacity = overlay.Opacity <= 0f ? 1f : Math.Max(0f, overlay.Opacity - 0.1f);
                 Preview();
                 Notify("Overlay opacity: " + overlay.Opacity.ToString("0.0"));
             });
@@ -161,6 +197,13 @@ namespace SAFR.Characters
                 hair.Drawable = Next(hair.Drawable, 0, Math.Max(0, hairCount - 1));
                 Preview();
                 Notify("Hair drawable: " + hair.Drawable);
+            });
+            Add("Hair Style -", "Cycle available hair drawable indices backwards.", () =>
+            {
+                int hairCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, 2);
+                Hair.Drawable = Previous(Hair.Drawable, 0, Math.Max(0, hairCount - 1));
+                Preview();
+                Notify("Hair drawable: " + Hair.Drawable);
             });
             Add("Hair Color", "Cycle hair color palette.", () =>
             {
@@ -174,9 +217,29 @@ namespace SAFR.Characters
                 Preview();
                 Notify("Hair highlight: " + Hair.Highlight);
             });
+            Add("Hair Color -", "Cycle hair color palette backwards.", () =>
+            {
+                int count = Math.Max(0, Function.Call<int>(Hash._GET_NUM_HAIR_COLORS) - 1);
+                Hair.Color = Previous(Hair.Color, 0, count);
+                Preview();
+                Notify("Hair color: " + Hair.Color);
+            });
+            Add("Hair Highlight -", "Cycle hair highlight palette backwards.", () =>
+            {
+                int count = Math.Max(0, Function.Call<int>(Hash._GET_NUM_HAIR_COLORS) - 1);
+                Hair.Highlight = Previous(Hair.Highlight, 0, count);
+                Preview();
+                Notify("Hair highlight: " + Hair.Highlight);
+            });
             Add("Eye Color", "Cycle eye color palette.", () =>
             {
                 Appearance.EyeColor = Next(Appearance.EyeColor, 0, 31);
+                Preview();
+                Notify("Eye color: " + Appearance.EyeColor);
+            });
+            Add("Eye Color -", "Cycle eye color palette backwards.", () =>
+            {
+                Appearance.EyeColor = Previous(Appearance.EyeColor, 0, 31);
                 Preview();
                 Notify("Eye color: " + Appearance.EyeColor);
             });
@@ -195,11 +258,29 @@ namespace SAFR.Characters
                 Preview();
                 Notify("Component " + _componentIndex + " drawable: " + item.Drawable);
             });
+            Add("Clothing Drawable -", "Cycle drawable for selected component backwards.", () =>
+            {
+                var item = GetComponent(_componentIndex);
+                int count = Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, _componentIndex);
+                item.Drawable = Previous(item.Drawable, 0, Math.Max(0, count - 1));
+                int textures = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
+                item.Texture = Math.Min(item.Texture, Math.Max(0, textures - 1));
+                Preview();
+                Notify("Component " + _componentIndex + " drawable: " + item.Drawable);
+            });
             Add("Clothing Texture", "Cycle texture for selected component.", () =>
             {
                 var item = GetComponent(_componentIndex);
                 int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
                 item.Texture = Next(item.Texture, 0, Math.Max(0, textureCount - 1));
+                Preview();
+                Notify("Component " + _componentIndex + " texture: " + item.Texture);
+            });
+            Add("Clothing Texture -", "Cycle texture for selected component backwards.", () =>
+            {
+                var item = GetComponent(_componentIndex);
+                int count = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
+                item.Texture = Previous(item.Texture, 0, Math.Max(0, count - 1));
                 Preview();
                 Notify("Component " + _componentIndex + " texture: " + item.Texture);
             });
@@ -343,9 +424,19 @@ namespace SAFR.Characters
             return value >= max ? min : Math.Max(min, value + 1);
         }
 
+        private static int Previous(int value, int min, int max)
+        {
+            return value <= min ? max : Math.Max(min, value - 1);
+        }
+
         private static float NextFloat(float value, float min, float max, float step)
         {
             return value + step > max ? min : Math.Min(max, value + step);
+        }
+
+        private static float PreviousFloat(float value, float min, float max, float step)
+        {
+            return value - step < min ? max : Math.Max(min, value - step);
         }
 
         private static void Notify(string message)
