@@ -183,7 +183,7 @@ namespace SAFR.World
                 {
                     foreach (XmlNode pedNode in GetDirectChildren(pedsNode, "Ped"))
                     {
-                        var ped = new AgencyPedDefinition { Model = pedNode.InnerText.Trim() };
+                        var ped = new AgencyPedDefinition { Model = pedNode.InnerText.Trim(), Outfit = GetAttribute(pedNode, "outfit") };
                         if (pedNode.Attributes != null)
                         {
                             foreach (XmlAttribute attribute in pedNode.Attributes)
@@ -298,7 +298,7 @@ namespace SAFR.World
             if (container == null)
                 return result;
 
-            foreach (XmlNode node in container.SelectNodes("SpawnPoint"))
+            foreach (XmlNode node in GetDirectChildren(container, "SpawnPoint"))
             {
                 StationVector position;
                 float heading;
@@ -314,8 +314,8 @@ namespace SAFR.World
                     CultureInfo.InvariantCulture, out chance))
                     chance = 100;
 
-                XmlNode vehicle = node.SelectSingleNode("Vehicle");
-                XmlNode ped = node.SelectSingleNode("Ped");
+                XmlNode vehicle = GetDirectChildren(node, "Vehicle").FirstOrDefault();
+                XmlNode ped = GetDirectChildren(node, "Ped").FirstOrDefault();
                 result.Add(new AmbientSpawnDefinition
                 {
                     Chance = Math.Max(0, Math.Min(100, chance)),
@@ -401,8 +401,15 @@ namespace SAFR.World
 
         private static string GetAttribute(XmlNode node, string attributeName)
         {
-            XmlAttribute attribute = node.Attributes == null ? null : node.Attributes[attributeName];
-            return attribute == null ? null : attribute.Value;
+            if (node.Attributes == null)
+                return null;
+
+            foreach (XmlAttribute attribute in node.Attributes)
+            {
+                if (attribute.Name.Equals(attributeName, StringComparison.OrdinalIgnoreCase))
+                    return attribute.Value;
+            }
+            return null;
         }
 
         private static bool TryParseVector(string raw, out StationVector value)
