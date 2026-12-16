@@ -26,9 +26,10 @@ namespace SAFR.Characters
 
             ApplyFaceFeatures(ped, appearance.FaceFeatures);
             ApplyHeadOverlays(ped, appearance.HeadOverlays);
-            ApplyHair(ped, appearance.Hair);
             Function.Call(Hash._SET_PED_EYE_COLOR, ped.Handle, appearance.EyeColor);
             ApplyClothing(ped, character.Clothing);
+            // Hair is component 2, so apply it after the general clothing array.
+            ApplyHair(ped, appearance.Hair);
         }
 
         private static void ApplyFaceFeatures(Ped ped, float[] features)
