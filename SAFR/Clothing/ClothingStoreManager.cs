@@ -30,13 +30,14 @@ namespace SAFR.Clothing
         private readonly NativeMenu _editorMenu;
         private readonly NativeMenu _clothingMenu;
         private readonly NativeMenu _propsMenu;
-        private NativeMenu _presetMenu;
+        private readonly NativeMenu _presetMenu;
         private ClothingStoreLocation _nearbyStore;
         private CharacterClothing _originalClothing;
         private int _componentIndex = 11;
         private int _propIndex;
         private int _lastPromptTick;
         private bool _editorOpen;
+        private bool _returnToStoreAfterPresetSelection;
 
         public ClothingStoreManager(ObjectPool pool, CharacterService characters)
         {
@@ -48,23 +49,28 @@ namespace SAFR.Clothing
             _editorMenu = new NativeMenu("SAFR", "BUY CLOTHING", "Preview your look before purchase.");
             _clothingMenu = new NativeMenu("SAFR", "CLOTHING", "Browse component variations.");
             _propsMenu = new NativeMenu("SAFR", "PROPS & ACCESSORIES", "Browse wearable accessories.");
+            _presetMenu = new NativeMenu("SAFR", "OUTFIT PRESETS", "Select a saved outfit.");
             BuildStoreMenu();
             BuildEditorMenu();
             _pool.Add(_storeMenu);
             _pool.Add(_editorMenu);
             _pool.Add(_clothingMenu);
             _pool.Add(_propsMenu);
+            _pool.Add(_presetMenu);
         }
 
-        public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || _clothingMenu.Visible || _propsMenu.Visible || (_presetMenu != null && _presetMenu.Visible);
+        public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || _clothingMenu.Visible || _propsMenu.Visible || _presetMenu.Visible;
 
         public void Update(bool characterCreatorOpen)
         {
             if (_editorOpen && !_editorMenu.Visible && !_clothingMenu.Visible && !_propsMenu.Visible)
                 CancelPurchase();
 
-            if (_presetMenu != null && !_presetMenu.Visible && !_storeMenu.Visible && !_editorOpen)
+            if (!_presetMenu.Visible && !_storeMenu.Visible && !_editorOpen && _returnToStoreAfterPresetSelection)
+            {
+                _returnToStoreAfterPresetSelection = false;
                 _storeMenu.Visible = true;
+            }
 
             if (characterCreatorOpen || Game.IsPaused || _editorOpen || IsOpen)
                 return;
@@ -127,8 +133,8 @@ namespace SAFR.Clothing
             _editorMenu.Visible = false;
             _clothingMenu.Visible = false;
             _propsMenu.Visible = false;
-            if (_presetMenu != null)
-                _presetMenu.Visible = false;
+            _presetMenu.Visible = false;
+            _returnToStoreAfterPresetSelection = false;
 
             if (_editorOpen && _originalClothing != null)
                 _outfits.Apply(Game.Player.Character, _originalClothing);
@@ -395,8 +401,11 @@ namespace SAFR.Clothing
                 return;
             }
 
-            _presetMenu = new NativeMenu("SAFR", update ? "UPDATE CLOTHING" : "DELETE CLOTHING",
-                update ? "Choose the preset to replace with your current outfit." : "Choose the preset you want to delete.");
+            _presetMenu.Clear();
+            _presetMenu.Name = update ? "UPDATE CLOTHING" : "DELETE CLOTHING";
+            _presetMenu.Description = update
+                ? "Choose the preset to replace with your current outfit."
+                : "Choose the preset you want to delete.";
 
             foreach (var preset in character.OutfitPresets.ToList())
             {
@@ -442,8 +451,8 @@ namespace SAFR.Clothing
                 _presetMenu.Add(item);
             }
 
-            _pool.Add(_presetMenu);
             _storeMenu.Visible = false;
+            _returnToStoreAfterPresetSelection = true;
             _presetMenu.Visible = true;
         }
 
