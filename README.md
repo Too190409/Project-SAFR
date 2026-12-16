@@ -24,7 +24,8 @@ SAFR is under active development and is **not a release build**.
 - [x] Character creator organized into Heritage, Face & Overlays, and Hair & Eyes submenus
 - [x] Character clothing editing separated into dedicated clothing stores
 - [x] Live freemode ped preview camera
-- [x] Heritage, facial features, head overlays, hair, eye color, clothing and prop editing
+- [x] Heritage, facial features, head overlays, hair and eye color editing
+- [x] Clothing and prop editing moved into dedicated in-world stores
 - [x] Immediate appearance preview and XML save/cancel flow
 - [x] Drawable/texture selection bounded by the current ped variation counts
 - [ ] GTA Online-style visual heritage/face panels, fine-grained left/right sliders and creator polish
