@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using GTA;
 using GTA.Native;
+using SAFR.Core;
 
 namespace SAFR.World
 {
