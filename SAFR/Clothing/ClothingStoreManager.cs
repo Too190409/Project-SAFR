@@ -74,6 +74,7 @@ namespace SAFR.Clothing
             if (_returnToPresetList && !_presetActionMenu.Visible && !_presetMenu.Visible && !_storeMenu.Visible)
             {
                 _returnToPresetList = false;
+                _returnToStoreAfterPresetSelection = true;
                 _presetMenu.Visible = true;
             }
 
