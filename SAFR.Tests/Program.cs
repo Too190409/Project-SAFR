@@ -32,6 +32,29 @@ internal static class Program
                     </Agency>
                   </Agencies>");
 
+            File.WriteAllText(Path.Combine(SAFRPaths.CustomData, "agency_addons.xml"),
+                @"<Agencies>
+                    <Agency>
+                      <Name>Blaine County Sheriff's Office</Name>
+                      <ShortName>BCSO</ShortName>
+                      <ScriptName>bcso</ScriptName>
+                      <Parent>lspd</Parent>
+                      <TextureDictionary>CHAR_BCSO</TextureDictionary>
+                      <TextureName>CHAR_BCSO</TextureName>
+                      <Inventory>bcso_inventory</Inventory>
+                      <ExcludeFromBackupMenu>true</ExcludeFromBackupMenu>
+                      <BadgeModel>prop_badge_01</BadgeModel>
+                      <ShieldModel>prop_shield_01</ShieldModel>
+                      <EvidenceMarkerModel>prop_evidence_marker</EvidenceMarkerModel>
+                      <Loadout>
+                        <Name>County Patrol</Name>
+                        <Vehicles><Vehicle>sheriff</Vehicle><Vehicle>sheriff2</Vehicle></Vehicles>
+                        <Peds><Ped outfit=""bcso.deputy"" inventory=""standard"">mp_m_freemode_01</Ped></Peds>
+                        <NumPeds min=""2"" max=""4"" />
+                      </Loadout>
+                    </Agency>
+                  </Agencies>");
+
             File.WriteAllText(Path.Combine(SAFRPaths.Data, "stations.xml"),
                 @"<Stations>
                     <Station>
@@ -96,9 +119,31 @@ internal static class Program
             File.WriteAllText(Path.Combine(SAFRPaths.CustomData, "stations_broken.xml"), "<Stations><Station>");
 
             var stations = LspdfrStationCatalog.Load();
-            Assert(stations.Count == 3, "Expected two base/custom stations plus one override.");
+            Assert(stations.Count == 3, "Expected two base/custom stations plus one override; invalid coordinates must be rejected.");
+            var agencies = LspdfrStationCatalog.Agencies;
+            Assert(agencies.Count == 2, "Base and custom agency definitions were not both loaded.");
+            var lspd = agencies.Single(a => a.ScriptName == "lspd");
+            Assert(lspd.Name == "Los Santos Police Department" && lspd.ShortName == "LSPD",
+                "Base agency identity metadata parsing failed.");
+            Assert(lspd.Inventory == "default" && lspd.Loadouts.Count == 1 &&
+                   lspd.Loadouts[0].Name == "Patrol" && lspd.Loadouts[0].Vehicles.Single() == "police" &&
+                   lspd.Loadouts[0].MinimumPeds == 1 && lspd.Loadouts[0].MaximumPeds == 2,
+                "Base agency loadout metadata parsing failed.");
+            Assert(lspd.Loadouts[0].Peds.Single().Model == "mp_m_freemode_01" &&
+                   lspd.Loadouts[0].Peds.Single().Outfit == "patrol.male",
+                "Base agency ped/outfit parsing failed.");
+            var bcso = agencies.Single(a => a.ScriptName == "bcso");
+            Assert(bcso.Parent == "lspd" && bcso.TextureDictionary == "CHAR_BCSO" &&
+                   bcso.TextureName == "CHAR_BCSO" && bcso.ExcludeFromBackupMenu &&
+                   bcso.BadgeModel == "prop_badge_01" && bcso.ShieldModel == "prop_shield_01" &&
+                   bcso.EvidenceMarkerModel == "prop_evidence_marker",
+                "Custom agency metadata parsing failed.");
+            Assert(bcso.Loadouts.Single().Vehicles.Count == 2 &&
+                   bcso.Loadouts.Single().Peds.Single().Attributes["inventory"] == "standard" &&
+                   bcso.Loadouts.Single().MinimumPeds == 2 && bcso.Loadouts.Single().MaximumPeds == 4,
+                "Custom agency loadout, ped attributes or population bounds parsing failed.");
             var full = stations.Single(s => s.ScriptName == "base_full");
-            Assert(full.AgencyScriptName == "lspd", "Agency reference was not preserved.");
+            Assert(full.AgencyScriptName == "lspd" && full.Label == "Base Full Station (LSPD)", "Agency reference or agency short-name label was not preserved.");
             Assert(full.Position.X == 100f && full.Position.Y == 200f && full.Position.Z == 30f, "Position parsing failed.");
             Assert(full.Heading == 90f, "Heading parsing failed.");
             Assert(full.GaragePosition.Position.X == 101f && full.GaragePosition.Heading == 180f, "GaragePosition parsing failed.");
