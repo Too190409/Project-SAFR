@@ -65,7 +65,7 @@ namespace SAFR.World
             _suspect = created;
             _suspect.IsPersistent = true;
             Function.Call((Hash)0x58A850EAEE20FAA3, _suspect.Handle); // PLACE_ENTITY_ON_GROUND_PROPERLY
-            Function.Call((Hash)0xF1B9F16E, _suspect.Handle, true); // SET_BLOCKING_OF_NON_TEMPORARY_EVENTS
+            Function.Call((Hash)0x9F8AA94D6D97DBF4, _suspect.Handle, true); // SET_BLOCKING_OF_NON_TEMPORARY_EVENTS
             Function.Call((Hash)0xBB9CE077274F6A1B, _suspect.Handle, 8f, 10); // TASK_WANDER_STANDARD
 
             _blip = Function.Call<int>((Hash)0x23F74C2FDA6E7C61, _suspect.Handle); // ADD_BLIP_FOR_ENTITY
