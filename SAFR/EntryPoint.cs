@@ -28,6 +28,7 @@ namespace SAFR
         private readonly ArmoryService _armory;
         private readonly GarageService _garage;
         private readonly BackupService _backup;
+        private readonly CalloutService _callouts;
         private readonly CharacterService _characters;
         private readonly CharacterCreator _creator;
         private readonly DutyService _duty;
@@ -50,6 +51,7 @@ namespace SAFR
             _armory = new ArmoryService();
             _garage = new GarageService();
             _backup = new BackupService();
+            _callouts = new CalloutService();
             _clothingStores = new ClothingStoreManager(_uiPool, _characters, _duty);
             _worldBlips = new WorldBlipManager();
             _stationInteractions = new StationInteractionManager();
@@ -99,6 +101,13 @@ namespace SAFR
                 OpenArmory(null);
             };
 
+            var calloutItem = new NativeItem("Start Test Callout", "Start the initial Suspicious Person callout while on duty.");
+            calloutItem.Activated += (sender, args) =>
+            {
+                _mainMenu.Visible = false;
+                StartTestCallout();
+            };
+
             var backupItem = new NativeItem("Request Backup", "Request an agency backup unit while on duty.");
             backupItem.Activated += (sender, args) =>
             {
@@ -109,6 +118,7 @@ namespace SAFR
             _mainMenu.Add(dutyItem);
             _mainMenu.Add(armoryItem);
             _mainMenu.Add(backupItem);
+            _mainMenu.Add(calloutItem);
             _mainMenu.Add(characterItem);
             _mainMenu.Add(settingsItem);
 
@@ -240,6 +250,7 @@ namespace SAFR
             _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible ||
                 _lockerMenu.Visible || _agencyMenu.Visible || _armoryMenu.Visible || _garageMenu.Visible);
             _stationInteractions.Update(uiBlocked);
+            _callouts.Update(Game.Player.Character);
             _uiPool.Process();
         }
 
@@ -296,6 +307,15 @@ namespace SAFR
                 return;
             }
 
+            if (e.KeyCode == Keys.F7)
+            {
+                StartTestCallout();
+                return;
+            }
+
+            if (_callouts.HandleKeyDown(Game.Player.Character, e.KeyCode))
+                return;
+
             if (_stationInteractions.HandleKeyDown(e))
                 return;
 
@@ -351,6 +371,33 @@ namespace SAFR
                     return;
                 default:
                     return;
+            }
+        }
+
+        private void StartTestCallout()
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null || !_duty.IsOnDutyFor(character))
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Go on duty before accepting a callout.", 3500);
+                return;
+            }
+
+            if (_callouts.IsActive)
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: A callout is already active.", 3500);
+                return;
+            }
+
+            try
+            {
+                _callouts.StartSuspiciousPerson(Game.Player.Character);
+                Screen.ShowSubtitle("~g~SAFR DISPATCH~s~: Call received — Suspicious Person. Check the map.", 5000);
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Could not start test callout: " + ex);
+                Screen.ShowSubtitle("~r~SAFR~s~: Could not start callout. Check SAFR.log.", 4000);
             }
         }
 
@@ -652,6 +699,7 @@ namespace SAFR
         private void OnAborted(object sender, EventArgs e)
         {
             _clothingStores.Shutdown();
+            _callouts.Shutdown();
             CharacterData active = _characters.ActiveCharacter;
             bool wasOnDuty = _duty.IsOnDutyFor(active);
             _duty.Shutdown();
