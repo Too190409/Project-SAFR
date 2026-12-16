@@ -21,13 +21,18 @@ SAFR is under active development and is **not a release build**.
 - [x] Basic character menu with create/select flow and keyboard name input
 - [x] Freemode appearance application layer for saved face, hair, overlay and clothing data
 - [x] Character creator menu integrated with character create/select flow
-- [x] Character creator organized into Heritage, Face & Overlays, Hair & Eyes, and Clothing & Props submenus
+- [x] Character creator organized into Heritage, Face & Overlays, and Hair & Eyes submenus
+- [x] Character clothing editing separated into dedicated clothing stores
 - [x] Live freemode ped preview camera
 - [x] Heritage, facial features, head overlays, hair, eye color, clothing and prop editing
 - [x] Immediate appearance preview and XML save/cancel flow
 - [x] Drawable/texture selection bounded by the current ped variation counts
 - [ ] GTA Online-style visual heritage/face panels, fine-grained left/right sliders and creator polish
 - [ ] LSPDFR-compatible data readers (schemas must be verified against real source files)
+- [x] Clothing-store proximity interaction at the 14 standard vanilla shops
+- [x] Clothing/prop preview, purchase, character wallet and XML outfit presets
+- [x] Save, update and delete outfit presets per character
+- [ ] Clothing editor category panels, visual thumbnails, per-item pricing and saved-outfit wardrobe selection
 - [ ] Duty, stations, uniforms, inventory, backup and callout systems
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
 - [ ] Build verification and in-game testing
@@ -61,6 +66,14 @@ GTA V/
 ```
 
 The SAFR data directories are created automatically on first launch. Character data is stored as one XML file per character, named using the character's name plus a unique suffix. The character service enforces a maximum of four saved characters.
+
+## Clothing stores
+
+SAFR registers interaction points at the 14 standard vanilla Binco, Discount Store, Suburban and Ponsonbys locations. Walk to a store counter and press **E**. The store menu contains **Buy Clothing**, **Save Clothing**, **Delete Clothing** and **Update Clothing**. Clothing and props preview on the freemode ped, and the initial implementation charges a flat **$250 per outfit purchase** from the SAFR character wallet (new characters start with $5,000). This is a SAFR-owned wallet because SHVDN's built-in `Player.Money` only supports the three story protagonists, not the freemode character models used by SAFR.
+
+Outfit presets are stored inside each character XML file. Buy Clothing previews components and props; Purchase Outfit commits the current appearance and charges the wallet. Save Clothing stores a named preset. Update Clothing replaces the selected preset with the currently worn outfit after a new purchase. Delete Clothing removes the selected preset. Clothing editing has intentionally been moved out of Character Creator so new officers begin in the default freemode outfit.
+
+Store interaction coordinates are based on [GTATools' business location database](https://gtatools.net/tools/maps/business-location-db) and [GTA PRO's clothing-store list](https://gtapro.io/gta5/clothing-stores); locations are approximate interaction points and need in-game positioning validation.
 
 ## Character data
 
