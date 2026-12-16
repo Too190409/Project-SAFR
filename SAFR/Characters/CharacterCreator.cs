@@ -275,8 +275,11 @@ namespace SAFR.Characters
 
         private void CloseWithoutSaving()
         {
+            string id = _character == null ? null : _character.Id;
+            if (!string.IsNullOrWhiteSpace(id) && _service.Select(id))
+                CharacterAppearanceApplier.Apply(Game.Player.Character, _service.ActiveCharacter);
             Close();
-            Screen.ShowSubtitle("SAFR: Character creator closed. Unsaved changes were discarded from the file.", 3500);
+            Screen.ShowSubtitle("SAFR: Unsaved appearance changes discarded.", 3000);
         }
 
         private void Close()
