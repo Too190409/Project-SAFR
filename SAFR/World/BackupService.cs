@@ -5,6 +5,7 @@ using GTA;
 using GTA.Math;
 using GTA.Native;
 using SAFR.Core;
+using SAFR.Characters;
 
 namespace SAFR.World
 {
@@ -20,7 +21,7 @@ namespace SAFR.World
         private readonly Random _random = new Random();
         private readonly ArmoryService _armory = new ArmoryService();
 
-        public BackupRequestResult Request(Ped player, AgencyDefinition agency, IReadOnlyList<InventoryDefinition> inventories)
+        public BackupRequestResult Request(Ped player, AgencyDefinition agency, IReadOnlyList<InventoryDefinition> inventories, IReadOnlyList<UniformDefinition> uniforms)
         {
             if (player == null || !player.Exists())
                 throw new InvalidOperationException("Player ped is not available.");
@@ -85,6 +86,38 @@ namespace SAFR.World
                 officer.SetIntoVehicle(vehicle, seat);
                 Function.Call(Hash.SET_PED_AS_COP, officer.Handle, true);
                 Function.Call(Hash.SET_PED_KEEP_TASK, officer.Handle, true);
+
+                if (!string.IsNullOrWhiteSpace(pedDefinition.Outfit))
+                {
+                    try
+                    {
+                        CharacterGender gender = pedDefinition.Model.StartsWith("s_f_", StringComparison.OrdinalIgnoreCase) ||
+                            pedDefinition.Model.StartsWith("mp_f_", StringComparison.OrdinalIgnoreCase)
+                            ? CharacterGender.Female : CharacterGender.Male;
+                        var uniformProfile = new CharacterData { Agency = agency.ScriptName, Gender = gender };
+                        IReadOnlyList<UniformSelection> available = UniformCatalog.GetAvailable(uniforms, uniformProfile);
+                        string outfitReference = pedDefinition.Outfit.Trim();
+                        UniformSelection uniform = available.FirstOrDefault(x =>
+                            string.Equals(x.OutfitScriptName + "." + x.VariationScriptName,
+                                outfitReference, StringComparison.OrdinalIgnoreCase));
+                        if (uniform == null && outfitReference.IndexOf('.') < 0)
+                        {
+                            UniformSelection[] outfitVariations = available.Where(x =>
+                                string.Equals(x.OutfitScriptName, outfitReference, StringComparison.OrdinalIgnoreCase)).ToArray();
+                            if (outfitVariations.Length > 0)
+                                uniform = outfitVariations[_random.Next(outfitVariations.Length)];
+                        }
+                        if (uniform != null)
+                            CharacterAppearanceApplier.ApplyClothing(officer, uniform.Clothing);
+                        else
+                            SAFRLogger.Warn("Backup uniform '" + outfitReference + "' was not found for agency " +
+                                agency.ScriptName + " and model " + pedDefinition.Model + ".");
+                    }
+                    catch (Exception ex)
+                    {
+                        SAFRLogger.Warn("Could not apply backup uniform '" + pedDefinition.Outfit + "': " + ex.Message);
+                    }
+                }
 
                 string inventoryName;
                 if (!pedDefinition.Attributes.TryGetValue("inventory", out inventoryName) ||
