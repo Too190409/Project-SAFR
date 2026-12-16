@@ -1,6 +1,7 @@
 using System;
 using GTA;
 using GTA.Native;
+using SAFR.Core;
 
 namespace SAFR.Characters
 {
@@ -26,7 +27,7 @@ namespace SAFR.Characters
 
             ApplyFaceFeatures(ped, appearance.FaceFeatures);
             ApplyHeadOverlays(ped, appearance.HeadOverlays);
-            Function.Call(Hash._SET_PED_EYE_COLOR, ped.Handle, appearance.EyeColor);
+            Function.Call((Hash)SAFRNativeHashes.SetPedEyeColor, ped.Handle, appearance.EyeColor);
             ApplyClothing(ped, character.Clothing);
             // Hair is component 2, so apply it after the general clothing array.
             ApplyHair(ped, appearance.Hair);
@@ -41,7 +42,7 @@ namespace SAFR.Characters
             for (int i = 0; i < count; i++)
             {
                 float value = Clamp(features[i], -1f, 1f);
-                Function.Call(Hash._SET_PED_FACE_FEATURE, ped.Handle, i, value);
+                Function.Call((Hash)SAFRNativeHashes.SetPedFaceFeature, ped.Handle, i, value);
             }
         }
 
@@ -64,7 +65,7 @@ namespace SAFR.Characters
 
                 if (value != 255)
                 {
-                    Function.Call(Hash._SET_PED_HEAD_OVERLAY_COLOR,
+                    Function.Call((Hash)SAFRNativeHashes.SetPedHeadOverlayColor,
                         ped.Handle,
                         i,
                         overlay.ColorType,
@@ -82,7 +83,7 @@ namespace SAFR.Characters
             Function.Call(Hash.SET_PED_COMPONENT_VARIATION,
                 ped.Handle, 2, Math.Max(0, hair.Drawable), Math.Max(0, hair.Texture), 0);
 
-            Function.Call(Hash._SET_PED_HAIR_COLOR,
+            Function.Call((Hash)SAFRNativeHashes.SetPedHairColor,
                 ped.Handle, Math.Max(0, hair.Color), Math.Max(0, hair.Highlight));
         }
 
