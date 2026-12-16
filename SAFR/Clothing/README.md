@@ -1,0 +1,38 @@
+# SAFR Clothing Stores
+
+The clothing system is separate from Character Creator. New characters use the default freemode outfit, and players change clothing and props at in-world shops.
+
+## Store interaction
+
+- Walk within the interaction radius of a supported vanilla clothing shop.
+- Press **E** to open the store menu.
+- The menu provides **Buy Clothing**, **Save Clothing**, **Delete Clothing**, and **Update Clothing**.
+
+The current catalog contains the 14 standard vanilla Binco, Discount Store, Suburban and Ponsonbys branches. The interaction coordinates are approximate shop-floor points and should be validated in-game.
+
+## Purchase and wallet
+
+The initial implementation charges a flat **$250 per outfit purchase**. Each SAFR character has a separate persistent wallet; newly created characters start with **$5,000**. This is intentionally independent of SHVDN's built-in `Player.Money`, which only supports Michael, Franklin and Trevor rather than SAFR's freemode player models.
+
+The editor previews all 12 ped clothing components and 8 prop slots. The player can cancel to restore the original look, or purchase to save the new look as the character's current clothing.
+
+## Outfit presets
+
+Presets are stored inside the character XML document:
+
+- **Save Clothing** captures the currently worn components and props under a unique name.
+- **Update Clothing** replaces the selected preset with the currently worn look. Recommended flow: buy the replacement outfit first, then update the preset.
+- **Delete Clothing** requires typing DELETE to confirm removal.
+
+## Current limitations
+
+- The editor uses native LemonUI menus with drawable/texture cycling rather than thumbnail grids.
+- Purchase pricing is currently a flat outfit price, not per-item pricing.
+- There is not yet a dedicated saved-outfit wardrobe/wear action.
+- Store interaction points and camera presentation still need in-game validation.
+
+## Coordinate references
+
+The initial store coordinates were compiled from the community business-location database and the GTA V clothing-store index:
+- https://gtatools.net/tools/maps/business-location-db
+- https://gtapro.io/gta5/clothing-stores
