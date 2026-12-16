@@ -1,0 +1,182 @@
+<Outfits>
+	<Outfit>
+		<Name>Special Agent Suit</Name>
+		<ScriptName>doa_suit</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Suit</Name>
+				<ScriptName>m_suit</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="12" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="10" texture="0,3-5" />
+					<!--hand-->
+					<Component id="5" drawable="63" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="10" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="12" texture="5-8,13,15" />
+					<!--accs-->
+					<Component id="8" drawable="17" texture="0,1,3,6" />
+					<!--task-->
+					<Component id="9" drawable="49" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="4" texture="0-1,3-6" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Suit</Name>
+				<ScriptName>f_suit</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="7" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="3" texture="0,3-5" />
+					<!--hand-->
+					<Component id="5" drawable="63" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="27" texture="1" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="102" texture="0-4" />
+					<!--task-->
+					<Component id="9" drawable="49" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="23" texture="0,1,3,6" />	
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Special Agent</Name>
+		<ScriptName>doa_formal</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>formal</Name>			
+				<ScriptName>m_formal</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+				<!--berd-->
+				<Component id="1" drawable="0" texture="0" />
+				<!--uppr-->
+				<Component id="3" drawable="10" texture="0" />
+				<!--lowr-->
+				<Component id="4" drawable="10" texture="0,3-5" />
+				<!--hand-->
+				<Component id="5" drawable="62" texture="3,5-8" />
+				<!--feet-->
+				<Component id="6" drawable="10" texture="0" />
+				<!--teef-->
+				<Component id="7" drawable="6" texture="0" />
+				<!--accs-->
+				<Component id="8" drawable="70" texture="0" />
+				<!--task-->
+				<Component id="9" drawable="49" texture="0" />
+				<!--decl-->
+				<Component id="10" drawable="0" texture="0" />
+				<!--jbib-->
+				<Component id="11" drawable="20" texture="0,1,3,6" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>formal</Name>
+				<ScriptName>f_formal</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="3" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="3" texture="0,3-5" />
+					<!--hand-->
+					<Component id="5" drawable="0" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="27" texture="1" />
+					<!--teef-->
+					<Component id="7" drawable="6" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="15" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="49" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="16" texture="0,3-5" />	
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>DOA Windbreaker</Name>
+		<ScriptName>doa_windbreaker</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Windbreaker</Name>			
+				<ScriptName>m_windbreaker</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+				<!--berd-->
+				<Component id="1" drawable="16" texture="0" />
+				<!--uppr-->
+				<Component id="3" drawable="12" texture="0" />
+				<!--lowr-->
+				<Component id="4" drawable="10" texture="0,3-5" />
+				<!--hand-->
+				<Component id="5" drawable="55" texture="2" />
+				<!--feet-->
+				<Component id="6" drawable="10" texture="0" />
+				<!--teef-->
+				<Component id="7" drawable="6" texture="0" />
+				<!--accs-->
+				<Component id="8" drawable="17" texture="0,1,3,6" />
+				<!--task-->
+				<Component id="9" drawable="26" texture="6" />
+				<!--decl-->
+				<Component id="10" drawable="0" texture="0" />
+				<!--jbib-->
+				<Component id="11" drawable="76" texture="4" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>DOA Windbreaker</Name>
+				<ScriptName>f_windbreaker</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="7" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="3" texture="0,3-5" />
+					<!--hand-->
+					<Component id="5" drawable="55" texture="2" />
+					<!--feet-->
+					<Component id="6" drawable="27" texture="1" />
+					<!--teef-->
+					<Component id="7" drawable="6" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="17" texture="0-4" />
+					<!--task-->
+					<Component id="9" drawable="49" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="76" texture="4" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+</Outfits>	

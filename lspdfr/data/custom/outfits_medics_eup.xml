@@ -1,0 +1,345 @@
+<Outfits>
+	<Outfit>
+		<Name>LSFD EMT</Name>
+		<ScriptName>lsfd_emt</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>EMT Class B</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="86" texture="0" />
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="5" drawable="31" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="8" drawable="44" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="36" texture="0" />													
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Class C</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_emt_c</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="92" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="11" drawable="35" texture="0" /> <!-- jbib -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Jacket</Name>
+				<Base>m_base</Base>
+				<ScriptName>emt_jacket</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="88" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="0" texture="0" /> <!-- teeth -->
+					<Component id="9" drawable="10" texture="11" />
+					<Component id="11" drawable="71" texture="1" /> <!-- jbib -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Class B</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="101" texture="0" />
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="5" drawable="31" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="8" drawable="44" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="36" texture="0" />	
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Uniform Class C</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_emt_c</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="106" texture="0" /> <!--uppr-->
+					<Component id="7" drawable="14" texture="0-3" />
+					<Component id="11" drawable="35" texture="0" /> <!--jbib-->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Jacket</Name>
+				<Base>f_base</Base>
+				<ScriptName>emt_jacket</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="101" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="0" texture="0" /> <!-- teeth -->
+					<Component id="9" drawable="10" texture="11" />
+					<Component id="11" drawable="71" texture="1" /> <!-- jbib -->
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>LSCoFD EMT</Name>
+		<ScriptName>lscofd_emt</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>EMT Class B</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="86" texture="0" />
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="5" drawable="32" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="8" drawable="44" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="36" texture="3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Class C</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_emt_c</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="92" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="11" drawable="35" texture="3" /> <!-- jbib -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Jacket</Name>
+				<Base>m_base</Base>
+				<ScriptName>emt_jacket</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="88" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="0" texture="0" /> <!-- teeth -->
+					<Component id="9" drawable="10" texture="11" />
+					<Component id="11" drawable="69" texture="3" /> <!-- jbib -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Class B</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="101" texture="0" />
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="5" drawable="32" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="8" drawable="44" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="36" texture="3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Uniform Class C</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_emt_c</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="106" texture="0" /> <!--uppr-->
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="11" drawable="35" texture="2" /> <!--jbib-->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Jacket</Name>
+				<Base>f_base</Base>
+				<ScriptName>emt_jacket</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="101" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="0" texture="0" /> <!-- teeth -->
+					<Component id="9" drawable="10" texture="11" />
+					<Component id="11" drawable="69" texture="3" /> <!-- jbib -->
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>BCFD EMT</Name>
+		<ScriptName>bcfd_emt</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>EMT Uniform Class B</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="86" texture="0" />
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="5" drawable="33" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="8" drawable="44" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="36" texture="5" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Class C</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_emt_c</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="92" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="11" drawable="35" texture="5" /> <!-- jbib -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Jacket</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_emt_jacket</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="88" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="0" texture="0" /> <!-- teeth -->
+					<Component id="9" drawable="10" texture="11" />
+					<Component id="11" drawable="69" texture="4" /> <!-- jbib -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Uniform Class B</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="101" texture="0" />
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="5" drawable="33" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="8" drawable="44" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="36" texture="5" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Uniform Class C</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_emt_c</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="106" texture="0" /> <!--uppr-->
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="11" drawable="35" texture="5" /> <!--jbib-->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Jacket</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_emt_jacket</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="101" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="0" texture="0" /> <!-- teeth -->
+					<Component id="9" drawable="10" texture="11" />
+					<Component id="11" drawable="69" texture="4" /> <!-- jbib -->
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>MRSA EMT</Name>
+		<ScriptName>mrsa_emt</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>EMT Class B</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="86" texture="0" />
+					<Component id="4" drawable="19" texture="0" />
+					<Component id="5" drawable="27" texture="5" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="8" drawable="44" texture="0" />
+					<Component id="9" drawable="13" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="33" texture="6" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Class C</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_emt_c</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="92" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="11" drawable="32" texture="6" /> <!-- jbib -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Jacket</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_emt_jacket</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="88" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="0" texture="0" /> <!-- teeth -->
+					<Component id="9" drawable="10" texture="12" />
+					<Component id="11" drawable="71" texture="0" /> <!-- jbib -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Class B</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="101" texture="0" />
+					<Component id="4" drawable="19" texture="0" />
+					<Component id="5" drawable="27" texture="5" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="48" texture="0-3" />
+					<Component id="8" drawable="44" texture="0" />
+					<Component id="9" drawable="13" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="33" texture="6" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Uniform Class C</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_emt_c</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="106" texture="0" /> <!--uppr-->
+					<Component id="11" drawable="32" texture="6" /> <!--jbib-->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>EMT Jacket</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_emt_jacket</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="101" texture="0" /> <!-- uppr -->
+					<Component id="7" drawable="0" texture="0" /> <!-- teeth -->
+					<Component id="9" drawable="10" texture="12" />
+					<Component id="11" drawable="71" texture="0" /> <!-- jbib -->
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+</Outfits>	

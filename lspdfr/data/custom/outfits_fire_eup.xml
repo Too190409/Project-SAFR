@@ -1,0 +1,392 @@
+<Outfits>
+	<Outfit>
+		<Name>LSFD Firefighter</Name>
+		<ScriptName>lsfd_fire</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Turnouts</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="32" texture="0" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="0" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="25" texture="0" />
+					<Component id="11" drawable="82" texture="0" />	
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>SCBA</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_scba</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="96" texture="0" />
+					<Component id="8" drawable="88" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="14" texture="0" />
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Turnouts</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="32" texture="0" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="0" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="25" texture="0" />
+					<Component id="11" drawable="82" texture="0" />	
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>SCBA</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_scba</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="111" texture="0" />
+					<Component id="8" drawable="88" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="14" texture="0" />				
+				</Props>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>LSFD First Responder</Name>
+		<ScriptName>lsfd_fr</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Bunker Pants</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="32" texture="0" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="41" texture="0" />
+					<Component id="8" drawable="89" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="25" texture="13" />											
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fire Tee</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_tee</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="7" drawable="0" texture="0" />											
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="0" />
+				</Props>				
+			</Variation>
+			<Variation>
+				<Name>Bunker Pants</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="14" texture="0" />
+					<Component id="4" drawable="32" texture="0" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="41" texture="0" />
+					<Component id="8" drawable="89" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="25" texture="6" />										
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fire Tee</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_tee</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="7" drawable="0" texture="0" />									
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="0" />
+				</Props>				
+			</Variation>
+		</Variations>
+	</Outfit>				
+	<Outfit>
+		<Name>LSCoFD Firefighter</Name>
+		<ScriptName>lscofd_fire</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Turnouts</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="32" texture="1" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="0" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="25" texture="1" />
+					<Component id="11" drawable="82" texture="1" />												
+				</Components>	
+			</Variation>
+			<Variation>
+				<Name>SCBA</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_scba</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="96" texture="0" />
+					<Component id="8" drawable="88" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="14" texture="3" />			
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Turnouts</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="32" texture="1" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="0" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="25" texture="1" />
+					<Component id="11" drawable="82" texture="1" />											
+				</Components>	
+			</Variation>
+			<Variation>
+				<Name>SCBA</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_scba</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="111" texture="0" />
+					<Component id="8" drawable="88" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="14" texture="3" />
+				</Props>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>LSCoFD First Responder</Name>
+		<ScriptName>lscofd_fr</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Bunker Pants</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="32" texture="1" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="41" texture="0" />
+					<Component id="8" drawable="89" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="25" texture="12" />											
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fire Tee</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_tee</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="7" drawable="0" texture="0" />									
+				</Components>				
+			</Variation>
+			<Variation>
+				<Name>Bunker Pants</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="14" texture="0" />
+					<Component id="4" drawable="32" texture="1" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="41" texture="0" />
+					<Component id="8" drawable="89" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="25" texture="7" />										
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fire Tee</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_tee</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="4" drawable="3" texture="3" />
+					<Component id="7" drawable="0" texture="0" />									
+				</Components>				
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>BCFD Firefighter</Name>
+		<ScriptName>bcfd_fire</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Turnouts</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="32" texture="1" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="0" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="25" texture="2" />
+					<Component id="11" drawable="82" texture="1" />												
+				</Components>				
+			</Variation>
+			<Variation>
+				<Name>SCBA</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_scba</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="96" texture="0" />
+					<Component id="8" drawable="88" texture="0-1" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="14" texture="5" />					
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Turnouts</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="32" texture="1" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="0" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="25" texture="2" />
+					<Component id="11" drawable="82" texture="1" />												
+				</Components>				
+			</Variation>
+			<Variation>
+				<Name>SCBA</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_scba</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="111" texture="0" />
+					<Component id="8" drawable="88" texture="0-1" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="14" texture="5" />				
+				</Props>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>BCFD First Responder</Name>
+		<ScriptName>bcfd_fr</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Bunker Pants</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="32" texture="1" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="41" texture="0" />
+					<Component id="8" drawable="89" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="25" texture="11" />											
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fire Tee</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_tee</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="4" drawable="18" texture="4" />
+					<Component id="7" drawable="0" texture="0" />									
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="1" />
+				</Props>				
+			</Variation>
+			<Variation>
+				<Name>Bunker Pants</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="14" texture="0" />
+					<Component id="4" drawable="32" texture="1" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="41" texture="0" />
+					<Component id="8" drawable="89" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="25" texture="8" />										
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fire Tee</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_tee</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="4" drawable="3" texture="3" />
+					<Component id="7" drawable="0" texture="0" />									
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="1" />
+				</Props>				
+			</Variation>
+		</Variations>
+	</Outfit>
+</Outfits>	

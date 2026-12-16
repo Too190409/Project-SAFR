@@ -1,0 +1,208 @@
+<Outfits>
+	<Outfit>
+		<Name>NYSP Class A</Name>
+		<ScriptName>nysp_class_a</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="5" />
+					<Component id="5" drawable="22" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="66" texture="1" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="31" texture="16" />
+				</Components>
+				<props>
+					<Prop id="0" drawable="13" texture="2" />
+				</props>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="5" />
+					<Component id="5" drawable="22" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="66" texture="1" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="31" texture="16" />
+				</Components>
+				<props>
+					<Prop id="0" drawable="13" texture="2" />
+				</props>
+			</Variation>
+		</Variations>
+	</Outfit>
+		<Outfit>
+		<Name>NYSP Class B</Name>
+		<ScriptName>nysp_class_b</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="5" />
+					<Component id="5" drawable="22" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="66" texture="1" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="38" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="5" />
+					<Component id="5" drawable="22" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="66" texture="1" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="38" texture="0" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+		<Outfit>
+		<Name>NYSP Class C</Name>
+		<ScriptName>nysp_class_c</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="11" texture="0" />
+					<Component id="4" drawable="20" texture="5" />
+					<Component id="5" drawable="22" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="66" texture="1" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="29" texture="17" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="11" texture="0" />
+					<Component id="4" drawable="20" texture="5" />
+					<Component id="5" drawable="22" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="66" texture="1" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="29" texture="17" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>NYSP Coat</Name>
+		<ScriptName>nysp_coat</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Coat</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="17" texture="0" />
+					<Component id="3" drawable="44" texture="0" />
+					<Component id="4" drawable="20" texture="5" />
+					<Component id="5" drawable="22" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="66" texture="1" />
+					<Component id="9" drawable="13" texture="2" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="73" texture="5" />						
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="2" texture="0" />
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Parka</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_parka</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="4" drawable="22" texture="0" />
+					<Component id="6" drawable="22" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="58" texture="0" />
+					<Component id="11" drawable="60" texture="0" />				
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="3" texture="1" />
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Coat</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="17" texture="0" />
+					<Component id="3" drawable="36" texture="0" />
+					<Component id="4" drawable="20" texture="5" />
+					<Component id="5" drawable="22" texture="0" />
+					<Component id="6" drawable="21" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="66" texture="1" />
+					<Component id="9" drawable="13" texture="2" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="73" texture="5" />	
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="2" texture="0" />
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Parka</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_parka</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="4" drawable="22" texture="0" />
+					<Component id="6" drawable="22" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="58" texture="0" />
+					<Component id="11" drawable="60" texture="0" />				
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="3" texture="1" />
+				</Props>
+			</Variation>
+		</Variations>
+	</Outfit>
+</Outfits>	

@@ -1,0 +1,764 @@
+<Outfits>
+	<Outfit>
+		<Name>RHPD Class A</Name>
+		<ScriptName>rhpd_class_a</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="14" texture="0-3" />
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<Component id="11" drawable="31" texture="13" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_sgt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_lieutenant</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="9" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="3" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="14" texture="0-3" />
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<Component id="11" drawable="31" texture="13" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_sgt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_lieutenant</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="9" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="3" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+		<Outfit>
+		<Name>RHPD Class B</Name>
+		<ScriptName>rhpd_class_b</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="14" texture="0-3" />
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<Component id="11" drawable="30" texture="13" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_sgt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_lieutenant</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="10" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="3" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="14" texture="0-3" />
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<Component id="11" drawable="30" texture="13" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_sgt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_lieutenant</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="10" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="3" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+		<Outfit>
+		<Name>RHPD Class C</Name>
+		<ScriptName>rhpd_class_c</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="11" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="14" texture="0-3" />
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<Component id="11" drawable="29" texture="13" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_sgt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_lieutenant</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="10" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="11" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="14" texture="0-3" />
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<Component id="11" drawable="29" texture="13" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_sgt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_lieutenant</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="10" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="3" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>RHPD Jacket</Name>
+		<ScriptName>rhpd_jacket</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Unbuttoned</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="9" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="10" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="67" texture="7" />						
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Tie</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_tie</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="9" drawable="11" texture="0" />
+					<Component id="11" drawable="67" texture="7" />					
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Unbuttoned</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="9" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="10" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="67" texture="7" />	
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Tie</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_tie</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="9" drawable="11" texture="0" />
+					<Component id="11" drawable="67" texture="7" />					
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>RHPD Raincoat</Name>
+		<ScriptName>rhpd_raincoat</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Unbuttoned</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="9" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="10" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="70" texture="8" />						
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Tie</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_tie</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="9" drawable="11" texture="0" />					
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Unbuttoned</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="9" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="0" />
+					<Component id="5" drawable="20" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="103" texture="0" />
+					<Component id="9" drawable="10" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="70" texture="8" />				
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Tie</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_tie</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="9" drawable="11" texture="0" />						
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>RHPD Motorcycle Class A</Name>
+		<ScriptName>rhpd_motor_a</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="22" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="20" texture="17" />
+					<!--hand-->
+					<Component id="5" drawable="20" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="28" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="2" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="103" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="14" texture="0-3" />
+					<!--decl-->
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<!--jbib-->
+					<Component id="11" drawable="31" texture="13" />	
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="33" texture="1" /> <!--p_head-->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_sgt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_lieutenant</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="9" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="3" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="20" texture="17" />
+					<!--hand-->
+					<Component id="5" drawable="20" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="28" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="2" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="103" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="14" texture="0-3" />
+					<!--decl-->
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<!--jbib-->
+					<Component id="11" drawable="31" texture="13" />
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="33" texture="1" /> <!--p_head-->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_sgt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_lieutenant</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="9" texture="0" /> <!-- decal -->
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>RHPD Motorcycle Class B</Name>
+		<ScriptName>rhpd_motor_b</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="22" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="20" texture="17" />
+					<!--hand-->
+					<Component id="5" drawable="20" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="28" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="2" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="103" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="14" texture="0-3" />
+					<!--decl-->
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<!--jbib-->
+					<Component id="11" drawable="30" texture="13" />
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="33" texture="1" /> <!--p_head-->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_sgt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_lieutenant</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="10" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="3" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="20" texture="17" />
+					<!--hand-->
+					<Component id="5" drawable="20" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="28" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="2" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="103" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="14" texture="0-3" />
+					<!--decl-->
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<!--jbib-->
+					<Component id="11" drawable="30" texture="13" />
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="33" texture="1" /> <!--p_head-->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_sgt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_lieutenant</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="10" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+		<Outfit>
+		<Name>RHPD Motorcycle Class C</Name>
+		<ScriptName>rhpd_motor_c</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="26" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="20" texture="17" />
+					<!--hand-->
+					<Component id="5" drawable="20" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="28" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="2" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="103" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="14" texture="0-3" />
+					<!--decl-->
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<!--jbib-->
+					<Component id="11" drawable="29" texture="13" />
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="33" texture="1" /> <!--p_head-->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_sgt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_lieutenant</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="10" drawable="10" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="28" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="20" texture="17" />
+					<!--hand-->
+					<Component id="5" drawable="20" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="28" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="2" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="103" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="14" texture="0-3" />
+					<!--decl-->
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<!--jbib-->
+					<Component id="11" drawable="29" texture="13" />
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="33" texture="1" /> <!--p_head-->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Sergeant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_sgt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="7" texture="13" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Lieutenant</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_lieutenant</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="10" drawable="10" texture="0" /> <!-- decal -->
+					<Component id="9" drawable="14" texture="0-3" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>RHPD Bicycle Uniform</Name>
+		<ScriptName>rhpd_bicycle</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Polo</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="16" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="12" texture="2" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="2" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="106" texture="0" />
+					<Component id="9" drawable="13" texture="1-2" />
+					<Component id="10" drawable="4" texture="7" />
+					<Component id="11" drawable="26" texture="5" />								
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="29" texture="0" />	
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Utility</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_cycle</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="16" texture="0" />
+					<Component id="3" drawable="11" texture="0" />
+					<Component id="4" drawable="17" texture="6" />
+					<Component id="5" drawable="29" texture="6" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="106" texture="0" />
+					<Component id="9" drawable="14" texture="1-2" />
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<Component id="11" drawable="40" texture="6" />								
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="29" texture="0" />	
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Polo</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="16" texture="0" />
+					<Component id="3" drawable="14" texture="0" />
+					<Component id="4" drawable="14" texture="2" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="10" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="106" texture="0" />
+					<Component id="9" drawable="13" texture="1-2" />
+					<Component id="10" drawable="4" texture="7" />
+					<Component id="11" drawable="26" texture="5" />				
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="29" texture="0" />
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>BDU</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_cycle</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="16" texture="0" />
+					<Component id="3" drawable="11" texture="0" />
+					<Component id="4" drawable="17" texture="6" />
+					<Component id="5" drawable="29" texture="6" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="106" texture="0" />
+					<Component id="9" drawable="14" texture="1-2" />
+					<Component id="10" drawable="7" texture="0,11,12,14" />
+					<Component id="11" drawable="40" texture="6" />					
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="29" texture="0" />
+				</Props>
+			</Variation>
+		</Variations>
+	</Outfit>
+</Outfits>	

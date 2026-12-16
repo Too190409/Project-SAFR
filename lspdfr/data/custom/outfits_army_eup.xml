@@ -1,0 +1,428 @@
+<Outfits>
+	<Outfit>
+		<Name>USAF Military Police</Name>
+		<ScriptName>usaf_mp</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Battle Dress</Name>
+				<ScriptName>m_usaf_mp</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="17" texture="15" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="8" texture="0" />
+					<Component id="8" drawable="41" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="20" texture="2" />
+					<Component id="11" drawable="55" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="28" texture="0" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Duty Dress</Name>
+				<Base>m_usaf_mp</Base>
+				<ScriptName>m_usaf_mp2</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="17" texture="15" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="17" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="51" texture="25" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>USAF Class A</Name>
+				<ScriptName>m_usaf_a</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="1" />
+					<Component id="5" drawable="27" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="8" texture="0" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="31" texture="21" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="11" texture="1" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>USAF Class B</Name>
+				<Base>m_usaf_a</Base>
+				<ScriptName>m_usaf_b</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="16" texture="4" />
+					<Component id="5" drawable="29" texture="15" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="8" texture="0" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="13" texture="0-3" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="30" texture="21" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="11" texture="1" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>USAF Class C</Name>
+				<Base>m_usaf_a</Base>
+				<ScriptName>m_usaf_c</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="11" texture="0" />
+					<Component id="4" drawable="16" texture="4" />
+					<Component id="5" drawable="29" texture="15" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="8" texture="0" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="13" texture="0-3" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="29" texture="21" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="11" texture="1" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Battle Dress</Name>
+				<ScriptName>f_usaf_mp</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="17" texture="15" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="8" texture="0" />
+					<Component id="8" drawable="41" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="20" texture="2" />
+					<Component id="11" drawable="55" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="28" texture="0" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Duty Dress</Name>
+				<Base>f_usaf_mp</Base>
+				<ScriptName>f_usaf_mp2</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="17" texture="15" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="17" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="51" texture="25" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>USAF Class A</Name>
+				<ScriptName>f_usaf_a</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="20" texture="1" />
+					<Component id="5" drawable="27" texture="0" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="8" texture="0" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="31" texture="21" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="11" texture="1" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>USAF Class B</Name>
+				<Base>f_usaf_a</Base>
+				<ScriptName>f_usaf_b</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="4" texture="0" />
+					<Component id="4" drawable="16" texture="4" />
+					<Component id="5" drawable="29" texture="15" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="8" texture="0" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="13" texture="0-3" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="30" texture="21" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="11" texture="1" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>USAF Class C</Name>
+				<Base>f_usaf_a</Base>
+				<ScriptName>f_usaf_c</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="11" texture="0" />
+					<Component id="4" drawable="16" texture="4" />
+					<Component id="5" drawable="29" texture="15" />
+					<Component id="6" drawable="18" texture="0" />
+					<Component id="7" drawable="8" texture="0" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="13" texture="0-3" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="29" texture="21" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="11" texture="1" /> <!-- p_head -->
+				</Props>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>National Guard</Name>
+		<ScriptName>sang_combat</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Battle Dress</Name>
+				<ScriptName>m_battle</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="17" texture="15" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="18" texture="1-2" />
+					<Component id="7" drawable="0" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="20" texture="1" />
+					<Component id="11" drawable="54" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="28" texture="1" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Operational Dress</Name>
+				<Base>m_battle</Base>
+				<ScriptName>m_combat</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="2" texture="1" />
+					<Component id="3" drawable="141" texture="19" />
+					<Component id="4" drawable="27" texture="6" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="18" texture="3" />
+					<Component id="7" drawable="35" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="30" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="51" texture="25" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="41" texture="1" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_glasses -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Battle Dress</Name>
+				<ScriptName>f_battle</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="17" texture="15" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="18" texture="1-2" />
+					<Component id="7" drawable="0" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="0" texture="0" />
+					<Component id="10" drawable="20" texture="1" />
+					<Component id="11" drawable="54" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="28" texture="1" /> <!-- p_head -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Operational Dress</Name>
+				<Base>f_battle</Base>
+				<ScriptName>f_combat</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="2" texture="1" />
+					<Component id="3" drawable="190" texture="19" />
+					<Component id="4" drawable="27" texture="6" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="18" texture="3" />
+					<Component id="7" drawable="35" texture="0" />
+					<Component id="8" drawable="15" texture="0" />
+					<Component id="9" drawable="30" texture="0" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="51" texture="25" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="41" texture="1" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_glasses -->
+				</Props>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>US Coast Guard</Name>
+		<ScriptName>uscg_mp</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Boatswain</Name>
+				<ScriptName>m_uscg_mp</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="17" texture="16" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="20" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="43" texture="0" />
+					<Component id="9" drawable="32" texture="5" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="25" texture="25" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="3" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_eyes -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Duty Watch</Name>
+				<Base>m_uscg_mp</Base>
+				<ScriptName>m_uscg_mp_b</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="9" drawable="21" texture="6" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="3" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_eyes -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Boarding Party</Name>
+				<Base>m_uscg_mp</Base>
+				<ScriptName>m_uscg_mp_c</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="5" drawable="73" texture="1" />
+					<Component id="9" drawable="21" texture="6" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="37" texture="10" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_eyes -->
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>K9 Officer</Name>
+				<Base>m_uscg_mp</Base>
+				<ScriptName>m_uscg_mp_k9</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="1" drawable="10" texture="0" />
+					<Component id="5" drawable="66" texture="0,1,3" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="17" texture="9" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="3" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_eyes -->
+				</Props>
+			</Variation>			
+			<Variation>
+				<Name>Boatswain</Name>
+				<ScriptName>f_uscg_mp</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="17" texture="16" />
+					<Component id="5" drawable="0" texture="0" />
+					<Component id="6" drawable="20" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="43" texture="0" />
+					<Component id="9" drawable="32" texture="5" />
+					<Component id="10" drawable="0" texture="0" />
+					<Component id="11" drawable="25" texture="25" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="3" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_eyes -->					
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Sentry</Name>
+				<Base>f_uscg_mp</Base>
+				<ScriptName>f_uscg_mp_b</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="9" drawable="21" texture="6" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="3" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_eyes -->					
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Boarding Party</Name>
+				<Base>f_uscg_mp</Base>
+				<ScriptName>f_uscg_mp_c</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="5" drawable="73" texture="1" />
+					<Component id="9" drawable="21" texture="6" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="37" texture="10" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_eyes -->					
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>K9 Officer</Name>
+				<Base>f_uscg_mp</Base>
+				<ScriptName>f_uscg_mp_k9</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="1" drawable="10" texture="0" />
+					<Component id="5" drawable="66" texture="0,1,3" />
+					<Component id="8" drawable="38" texture="0" />
+					<Component id="9" drawable="17" texture="9" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="10" texture="3" /> <!-- p_head -->
+					<Prop id="1" drawable="17" texture="0" /> <!-- p_eyes -->					
+				</Props>
+			</Variation>			
+		</Variations>
+	</Outfit>
+</Outfits>	

@@ -1,0 +1,184 @@
+<PoliceStations>
+	<Station>
+		<Name>Rockford Hills Police Station</Name>
+		<Agency>rhpd</Agency>
+		<ScriptName>rockfordPol</ScriptName>
+		<Position>-561.65f, -131.65f, 38.21f</Position>
+		<Heading>20f</Heading>
+		<GaragePosition>-571.2919f, -143.5269f, 37.07582f; 22f</GaragePosition>
+		<GarageSpawnPosition>-575.2366f, -150.0565f, 37.53278f; 202f</GarageSpawnPosition>
+	</Station>
+	<Station>
+		<Name>Mission Row Police Station</Name>
+		<Agency>lspd</Agency>
+		<ScriptName>downtownInterior</ScriptName>
+		<Position>460.3052f, -990.7862f, 30.68962f</Position>
+		<Heading>266f</Heading>
+		<GaragePosition>434.0721f, -1014.013f, 28.7524f; 90f</GaragePosition>
+		<GarageSpawnPosition>435.76f, -1017.744f, 28.48f; 90f</GarageSpawnPosition>
+		<DropOffPosition>477f, -1023f, 28.1f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>La Mesa SAHP Station</Name>
+		<Agency>sahp</Agency>
+		<ScriptName>laMesaPol</ScriptName>
+		<Position>826.8f, -1290f, 28.24f</Position>
+		<Heading>270f</Heading>
+		<GaragePosition>871.0622f, -1350.213f, 26.30929f; 90f</GaragePosition>
+		<GarageSpawnPosition>859.6852f, -1342.589f, 25.63685f; 90f</GarageSpawnPosition>
+		<DropOffPosition>854.8022f, -1280.427f, 26.12246f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Vinewood Police Station</Name>
+		<Agency>lspd</Agency>
+		<ScriptName>vinewoodPol</ScriptName>
+		<Position>638.5f, 1.75f, 82.8f</Position>
+		<Heading>70f</Heading>
+		<GaragePosition>528.2743f, -26.18892f, 70.62952f; 210f</GaragePosition>
+		<GarageSpawnPosition>534.696f, -26.82411f, 70.24203f; 210f</GarageSpawnPosition>
+		<DropOffPosition>535.2194f, -28.05378f, 70.88766f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Vespucci Police Station</Name>
+		<Agency>lspd</Agency>
+		<ScriptName>vespucciPol</ScriptName>
+		<Position>-1108.18f, -845.18f, 19.32f</Position>
+		<Heading>305f</Heading>
+		<GaragePosition>-1123.17f, -838.1166f, 13.36657f; 130f</GaragePosition>
+		<GarageSpawnPosition>-1123.946f, -845.0295f, 13.03633f; 128f</GarageSpawnPosition>
+		<DropOffPosition>-1041.937f, -850.0535f, 4.494214f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Davis Sheriff's Station</Name>
+		<Agency>lssd</Agency>
+		<ScriptName>davisSheriff</ScriptName>
+		<Position>360.97f, -1584.70f, 29.29f</Position>
+		<Heading>230f</Heading>
+		<GaragePosition>378.4163f, -1629.533f, 28.44473f; 320f</GaragePosition>
+		<GarageSpawnPosition>384.5281f, -1622.423f, 28.89813f; 320f</GarageSpawnPosition>
+		<DropOffPosition>375.4977f, -1611.772f, 28.91472f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Los Santos International Airport Police Station</Name>
+		<Agency>lsia</Agency>
+		<ScriptName>lsxAirport</ScriptName>
+		<Position>-864.61f, -2408.92f, 14.03f</Position>
+		<Heading>60f</Heading>
+		<GaragePosition>-887.7394f, -2373.455f, 14.02436f; 140f</GaragePosition>
+		<GarageSpawnPosition>-897.2624f, -2384.005f, 13.5493f; 148f</GarageSpawnPosition>
+		<DropOffPosition>-864.7288f, -2363.617f, 13.42871f</DropOffPosition>
+		<PrisonBusPosition>-861.2222f, -2346.491f, 14.21414f</PrisonBusPosition>
+		<PrisonBusHeading>86f</PrisonBusHeading>
+	</Station>
+	<Station>
+		<Name>Beaver Bush Ranger Station</Name>
+		<Agency>sasp</Agency>
+		<ScriptName>beaverRanger</ScriptName>
+		<Position>379.31f, 792.06f, 190.41f</Position>
+		<Heading>0f</Heading>
+		<GarageSpawnPosition>374.1241f, 794.1288f, 186.9931f; 180.731f</GarageSpawnPosition>
+		<DropOffPosition>374.354f, 797.4448f, 187.0224f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Sandy Shores Sheriff's Station</Name>
+		<Agency>bcso</Agency>
+		<ScriptName>sandySheriff</ScriptName>
+		<Position>1848.73f, 3689.98f, 34.27f</Position>
+		<Heading>28f</Heading>
+		<GarageSpawnPosition>1854.31f, 3675.401f, 33.33306f; 210f</GarageSpawnPosition>
+		<DropOffPosition>1851f, 3711.92f, 33.17f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Paleto Bay Sheriff's Office</Name>
+		<Agency>bcso</Agency>
+		<ScriptName>paletoSheriff</ScriptName>
+		<Position>-448.22f, 6008.23f, 31.72f</Position>
+		<Heading>135f</Heading>
+		<GarageSpawnPosition>-438.5157f, 6028.824f, 30.94723f; 31f</GarageSpawnPosition>
+		<PrisonBusPosition>-458.7579f, 6019.035f, 31.59949f</PrisonBusPosition>
+		<PrisonBusHeading>314f</PrisonBusHeading>
+		<DropOffPosition>-452.7f, 5998f, 31.4f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Bolingbroke Penitentiary</Name>
+		<Agency>saspa</Agency>
+		<ScriptName>prison</ScriptName>
+		<Position>1846.49f, 2585.95f, 45.67f</Position>
+		<Heading>90f</Heading>
+		<GaragePosition>1832.694f, 2541.851f, 45.8806f; 265.7523f</GaragePosition>
+		<GarageSpawnPosition>1843.097f, 2541.564f, 45.33268f; 270.4938f</GarageSpawnPosition>
+		<DropOffPosition>1799.567f, 2605.321f, 45.18894f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Del Perro Police Station</Name>
+		<Agency>dppd</Agency>
+		<ScriptName>delperroPol</ScriptName>
+		<Position>-1632.1453f, -1015.5528f, 13.1259f</Position>
+		<Heading>136f</Heading>
+		<GarageSpawnPosition>-1625.348f, -1013.786f, 12.72369f; 319.7585f</GarageSpawnPosition>
+		<DropOffPosition>-1609.299f, -1031.409f, 12.7016f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Vespucci Beach Police Station</Name>
+		<Agency>lspd</Agency>
+		<ScriptName>vespucciBeachPol</ScriptName>
+		<Position>-1319.4854f, -1529.4604f, 4.4169f</Position>
+		<Heading>90f</Heading>
+		<GarageSpawnPosition>-1304.706f, -1527.434f, 3.932895f; 339.167f</GarageSpawnPosition>
+		<DropOffPosition>-1329.945f, -1510.473f, 3.918717f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Raton Canyon Ranger Office</Name>
+		<Agency>sasp</Agency>
+		<ScriptName>ratonRanger</ScriptName>
+		<Position>-1490.354f, 4981.426f, 63.35838f</Position>
+		<Heading>260f</Heading>
+		<GarageSpawnPosition>-1496.92f, 4981.339f, 62.97062f; 88.22649f</GarageSpawnPosition>
+		<DropOffPosition>-1489.175f, 4986.154f, 62.83609f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>FIB Headquarters</Name>
+		<Agency>fib</Agency>
+		<ScriptName>fibhq</ScriptName>
+		<Position>142.2847f, -769.2435f, 45.75203f</Position>
+		<Heading>250f</Heading>
+		<GarageSpawnPosition>169f, -721f, 33.1319f; 248f</GarageSpawnPosition>
+		<DropOffPosition>169f, -721f, 33.1319f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>IAA Headquarters</Name>
+		<Agency>iaa</Agency>
+		<ScriptName>iaahq</ScriptName>
+		<Position>139.8609f, -613.8039f, 44.2187f</Position>
+		<Heading>255f</Heading>
+	</Station>
+	<Station>
+		<Name>NOOSE Headquarters</Name>
+		<Agency>noose</Agency>
+		<ScriptName>noose</ScriptName>
+		<Position>2475.666f, -384.1182f, 94.39658f</Position>
+		<Heading>90f</Heading>
+		<GaragePosition>2521.545f, -455.8247f, 92.9928f; 0f</GaragePosition>
+		<GarageSpawnPosition>2536.448f, -459.2241f, 92.6545f; 312.9541f</GarageSpawnPosition>
+		<DropOffPosition>2449.566f, -384.3846f, 92.60203f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Port Of Los Santos Police Station</Name>
+		<Agency>lspp</Agency>
+		<ScriptName>lsPort</ScriptName>
+		<Position>-331.6671f, -2792.725f, 5.17735f</Position>
+		<Heading>270f</Heading>
+		<GarageSpawnPosition>-318.6482f, -2763.934f, 5.000236f; 88f</GarageSpawnPosition>
+		<DropOffPosition>-314.3963f, -2779.048f, 4.606776f</DropOffPosition>
+	</Station>
+	<Station>
+		<Name>Fort Zancudo USAF SF Station</Name>
+		<Agency>usaf</Agency>
+		<ScriptName>fortZancudoPol</ScriptName>
+		<Position>-2406.576f, 3251.4128f, 34.7965f</Position>
+		<Heading>-270f</Heading>
+		<GaragePosition>-2418.263f, 3328.6882f, 32.8289f; -90f</GaragePosition>
+		<GarageSpawnPosition>-2404.022f, 3322.769f, 32.33647f; 242.7831f</GarageSpawnPosition>
+		<DropOffPosition>-2421.988f, 3275.0188f, 32.8301f</DropOffPosition>
+	</Station>		
+</PoliceStations>

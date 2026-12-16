@@ -1,0 +1,1232 @@
+<!--
+These are the outfits that can be used as a template when creating a new non-freemode character.
+Please use preset_ as the prefix for their script names to easily distinguish them from freemode outfits.
+While these outfits can theoretically be used for agency outfits on non-freemode peds, it is not recommended.
+ -->
+<Outfits>
+	<Outfit>
+		<Name>Class C</Name>
+		<ScriptName>preset_white_class_c</ScriptName>
+
+		<Variations>
+			<!-- Complete Class C base and Ronson identity -->
+			<Variation>
+				<Name>Ronson</Name>
+				<ScriptName>m_base</ScriptName>
+
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="0" texture="0-1" />
+					<Component id="2" drawable="6" texture="3-4" />
+					<Component id="5" drawable="0" texture="0" />
+
+					<!-- Class C clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="1" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="2" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Sherman</Name>
+				<ScriptName>m_head_01_hair_04</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="1" texture="0-2" />
+					<Component id="2" drawable="4" texture="1-4" />
+					<Component id="5" drawable="0" texture="5" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Schmidt</Name>
+				<ScriptName>m_head_02_hair_02</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="2" texture="0-2" />
+					<Component id="2" drawable="2" texture="3-5" />
+					<Component id="5" drawable="0" texture="2" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Ronson</Name>
+				<ScriptName>m_head_03_hair_03</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="3" texture="0-2" />
+					<Component id="2" drawable="3" texture="0-5" />
+					<Component id="5" drawable="0" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Murray</Name>
+				<ScriptName>m_head_04_hair_04</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="4" texture="0-2" />
+					<Component id="2" drawable="4" texture="3" />
+					<Component id="5" drawable="0" texture="7" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Cooper</Name>
+				<ScriptName>m_head_14_hair_07</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="14" texture="0" />
+					<Component id="2" drawable="7" texture="1-5" />
+					<Component id="5" drawable="0" texture="6" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Johnson</Name>
+				<ScriptName>m_head_15_hair_09</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="15" texture="0-2" />
+					<Component id="2" drawable="9" texture="5" />
+					<Component id="5" drawable="0" texture="1" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+    <Outfit>
+		<Name>Class B</Name>
+		<ScriptName>preset_white_class_b</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Ronson</Name>
+                <ScriptName>m_base</ScriptName>
+                <Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="0" texture="0-1" />
+					<Component id="2" drawable="6" texture="3-4" />
+					<Component id="5" drawable="0" texture="0" />
+					<!-- Class B clothing -->
+                    <Component id="1" drawable="0" texture="0"/>
+                    <Component id="3" drawable="0" texture="0"/>
+                    <Component id="4" drawable="0" texture="0"/>			
+					<Component id="6" drawable="0" texture="0" />
+                    <Component id="7" drawable="1" texture="0"/>					
+                    <Component id="8" drawable="0" texture="0"/>				
+                    <Component id="9" drawable="1" texture="0"/>				
+                    <Component id="10" drawable="1" texture="0"/>
+                    <Component id="11" drawable="1" texture="0"/>
+                </Components>
+            </Variation>
+			<Variation>
+				<Name>Sherman</Name>
+				<ScriptName>m_head_01_hair_04</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="1" texture="0-2" />
+					<Component id="2" drawable="4" texture="1-4" />
+					<Component id="5" drawable="0" texture="5" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Schmidt</Name>
+				<ScriptName>m_head_02_hair_02</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="2" texture="0-2" />
+					<Component id="2" drawable="2" texture="3-5" />
+					<Component id="5" drawable="0" texture="2" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Ronson</Name>
+				<ScriptName>m_head_03_hair_03</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="3" texture="0-2" />
+					<Component id="2" drawable="3" texture="0-5" />
+					<Component id="5" drawable="0" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Murray</Name>
+				<ScriptName>m_head_04_hair_04</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="4" texture="0-2" />
+					<Component id="2" drawable="4" texture="3" />
+					<Component id="5" drawable="0" texture="7" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Cooper</Name>
+				<ScriptName>m_head_14_hair_07</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="14" texture="0" />
+					<Component id="2" drawable="7" texture="1-5" />
+					<Component id="5" drawable="0" texture="6" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Johnson</Name>
+				<ScriptName>m_head_15_hair_09</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="15" texture="0-2" />
+					<Component id="2" drawable="9" texture="5" />
+					<Component id="5" drawable="0" texture="1" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>	
+    <Outfit>
+		<Name>Class A</Name>
+		<ScriptName>preset_white_class_a</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Ronson</Name>
+                <ScriptName>m_base</ScriptName>
+                <Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="0" texture="0-1" />
+					<Component id="2" drawable="6" texture="3-4" />
+					<Component id="5" drawable="0" texture="0" />				
+					<!-- Class A clothing -->
+                    <Component id="1" drawable="0" texture="0"/>
+                    <Component id="3" drawable="0" texture="0"/>
+                    <Component id="4" drawable="0" texture="0"/>				
+					<Component id="6" drawable="0" texture="0" />
+                    <Component id="7" drawable="1" texture="0"/>					
+                    <Component id="8" drawable="0" texture="0"/>				
+                    <Component id="9" drawable="1" texture="0"/>				
+                    <Component id="10" drawable="1" texture="0-5"/>
+                    <Component id="11" drawable="0" texture="0"/>
+                </Components>
+                <Props>
+					<Prop id="0" drawable="0" texture="0" />
+                </Props>
+            </Variation>
+			<Variation>
+				<Name>Sherman</Name>
+				<ScriptName>m_head_01_hair_04</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="1" texture="0-2" />
+					<Component id="2" drawable="4" texture="1-4" />
+					<Component id="5" drawable="0" texture="5" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Schmidt</Name>
+				<ScriptName>m_head_02_hair_02</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="2" texture="0-2" />
+					<Component id="2" drawable="2" texture="3-5" />
+					<Component id="5" drawable="0" texture="2" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Ronson</Name>
+				<ScriptName>m_head_03_hair_03</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="3" texture="0-2" />
+					<Component id="2" drawable="3" texture="0-5" />
+					<Component id="5" drawable="0" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Murray</Name>
+				<ScriptName>m_head_04_hair_04</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="4" texture="0-2" />
+					<Component id="2" drawable="4" texture="3" />
+					<Component id="5" drawable="0" texture="7" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Cooper</Name>
+				<ScriptName>m_head_14_hair_07</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="14" texture="0" />
+					<Component id="2" drawable="7" texture="1-5" />
+					<Component id="5" drawable="0" texture="6" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Johnson</Name>
+				<ScriptName>m_head_15_hair_09</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="15" texture="0-2" />
+					<Component id="2" drawable="9" texture="5" />
+					<Component id="5" drawable="0" texture="1" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class C</Name>
+		<ScriptName>preset_black_class_c</ScriptName>
+
+		<Variations>
+			<!-- Complete Class C base and Tenpenny identity -->
+			<Variation>
+				<Name>Tenpenny</Name>
+				<ScriptName>m_base</ScriptName>
+
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="5" texture="2" />
+					<Component id="2" drawable="1" texture="1" />
+					<Component id="5" drawable="0" texture="3" />
+
+					<!-- Class C clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="1" texture="1" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="2" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Murray</Name>
+				<ScriptName>m_head_06_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="6" texture="0-1" />
+					<Component id="5" drawable="0" texture="7" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Johnson</Name>
+				<ScriptName>m_head_07_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="7" texture="0-2" />
+					<Component id="5" drawable="0" texture="1" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class B</Name>
+		<ScriptName>preset_black_class_b</ScriptName>
+
+		<Variations>
+			<Variation>
+				<Name>Tenpenny</Name>
+				<ScriptName>m_base</ScriptName>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="5" texture="2" />
+					<Component id="2" drawable="1" texture="1" />
+					<Component id="5" drawable="0" texture="3" />
+
+					<!-- Class B clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="1" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0" />
+					<Component id="11" drawable="1" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Murray</Name>
+				<ScriptName>m_head_06_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="6" texture="0-1" />
+					<Component id="5" drawable="0" texture="7" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Johnson</Name>
+				<ScriptName>m_head_07_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="7" texture="0-2" />
+					<Component id="5" drawable="0" texture="1" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class A</Name>
+		<ScriptName>preset_black_class_a</ScriptName>
+
+		<Variations>
+			<Variation>
+				<Name>Tenpenny</Name>
+				<ScriptName>m_base</ScriptName>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="5" texture="2" />
+					<Component id="2" drawable="1" texture="1" />
+					<Component id="5" drawable="0" texture="3" />
+
+					<!-- Class A clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="1" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0-5" />
+					<Component id="11" drawable="0" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="0" texture="0" />
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Murray</Name>
+				<ScriptName>m_head_06_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="6" texture="0-1" />
+					<Component id="5" drawable="0" texture="7" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Johnson</Name>
+				<ScriptName>m_head_07_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="7" texture="0-2" />
+					<Component id="5" drawable="0" texture="1" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class C</Name>
+		<ScriptName>preset_lat_class_c</ScriptName>
+
+		<Variations>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>m_base</ScriptName>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="9" texture="0-3" />
+					<Component id="2" drawable="5" texture="1" />
+					<Component id="5" drawable="0" texture="9" />
+
+					<!-- Class C clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="1" texture="3" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="2" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Vasquez</Name>
+				<ScriptName>m_head_10_hair_07</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="10" texture="1" />
+					<Component id="2" drawable="7" texture="3" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>m_head_11_hair_06</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="11" texture="0-5" />
+					<Component id="2" drawable="6" texture="3" />
+					<Component id="5" drawable="0" texture="9" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Vasquez</Name>
+				<ScriptName>m_head_13_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="13" texture="0-2" />
+					<Component id="2" drawable="1" texture="0-3" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class B</Name>
+		<ScriptName>preset_lat_class_b</ScriptName>
+
+		<Variations>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>m_base</ScriptName>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="9" texture="0-3" />
+					<Component id="2" drawable="5" texture="1" />
+					<Component id="5" drawable="0" texture="9" />
+
+					<!-- Class B clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="3" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0" />
+					<Component id="11" drawable="1" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Vasquez</Name>
+				<ScriptName>m_head_10_hair_07</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="10" texture="1" />
+					<Component id="2" drawable="7" texture="3" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>m_head_11_hair_06</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="11" texture="0-5" />
+					<Component id="2" drawable="6" texture="3" />
+					<Component id="5" drawable="0" texture="9" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Vasquez</Name>
+				<ScriptName>m_head_13_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="13" texture="0-2" />
+					<Component id="2" drawable="1" texture="0-3" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class A</Name>
+		<ScriptName>preset_lat_class_a</ScriptName>
+
+		<Variations>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>m_base</ScriptName>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="9" texture="0-3" />
+					<Component id="2" drawable="5" texture="1" />
+					<Component id="5" drawable="0" texture="9" />
+
+					<!-- Class A clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="3" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0-5" />
+					<Component id="11" drawable="0" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="0" texture="0" />
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Vasquez</Name>
+				<ScriptName>m_head_10_hair_07</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="10" texture="1" />
+					<Component id="2" drawable="7" texture="3" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>m_head_11_hair_06</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="11" texture="0-5" />
+					<Component id="2" drawable="6" texture="3" />
+					<Component id="5" drawable="0" texture="9" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Vasquez</Name>
+				<ScriptName>m_head_13_hair_01</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="13" texture="0-2" />
+					<Component id="2" drawable="1" texture="0-3" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class C</Name>
+		<ScriptName>preset_chi_class_c</ScriptName>
+
+		<Variations>
+			<Variation>
+				<Name>Chen</Name>
+				<ScriptName>m_base</ScriptName>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="8" texture="0-2" />
+					<Component id="2" drawable="8" texture="3" />
+					<Component id="5" drawable="0" texture="4" />
+
+					<!-- Class C clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="1" texture="2" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="2" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Chen</Name>
+				<ScriptName>m_head_12_hair_09</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="12" texture="0-2" />
+					<Component id="2" drawable="9" texture="4" />
+					<Component id="5" drawable="0" texture="4" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class B</Name>
+		<ScriptName>preset_chi_class_b</ScriptName>
+
+		<Variations>
+			<Variation>
+				<Name>Chen</Name>
+				<ScriptName>m_base</ScriptName>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="8" texture="0-2" />
+					<Component id="2" drawable="8" texture="3" />
+					<Component id="5" drawable="0" texture="4" />
+
+					<!-- Class B clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="2" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0" />
+					<Component id="11" drawable="1" texture="0" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Chen</Name>
+				<ScriptName>m_head_12_hair_09</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="12" texture="0-2" />
+					<Component id="2" drawable="9" texture="4" />
+					<Component id="5" drawable="0" texture="4" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class A</Name>
+		<ScriptName>preset_chi_class_a</ScriptName>
+
+		<Variations>
+			<Variation>
+				<Name>Chen</Name>
+				<ScriptName>m_base</ScriptName>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="8" texture="0-2" />
+					<Component id="2" drawable="8" texture="3" />
+					<Component id="5" drawable="0" texture="4" />
+
+					<!-- Class A clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="2" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0-5" />
+					<Component id="11" drawable="0" texture="0" />
+				</Components>
+				<Props>
+					<Prop id="0" drawable="0" texture="0" />
+				</Props>
+			</Variation>
+			<Variation>
+				<Name>Chen</Name>
+				<ScriptName>m_head_12_hair_09</ScriptName>
+				<Base>m_base</Base>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="12" texture="0-2" />
+					<Component id="2" drawable="9" texture="4" />
+					<Component id="5" drawable="0" texture="4" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	
+	<Outfit>
+		<Name>Class A</Name>
+		<ScriptName>preset_f_white_class_a</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Jerningan</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="0" texture="0-2" />
+					<Component id="2" drawable="0" texture="0-3" />
+					<Component id="5" drawable="0" texture="0" />
+
+					<!-- Class A clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="0" texture="0" />
+				</Components>
+                <Props>
+					<Prop id="0" drawable="0" texture="0" />
+                </Props>
+            </Variation>
+			<Variation>
+				<Name>Parker</Name>
+				<ScriptName>f_head_03_hair_01</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="3" texture="0-2" />
+					<Component id="2" drawable="0" texture="1" />
+					<Component id="5" drawable="0" texture="4" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fisher</Name>
+				<ScriptName>f_head_07_hair_00</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="7" texture="0-2" />
+					<Component id="2" drawable="0" texture="2" />
+					<Component id="5" drawable="0" texture="5" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+    <Outfit>
+		<Name>Class B</Name>
+		<ScriptName>preset_f_white_class_b</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Jerningan</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="0" texture="0-2" />
+					<Component id="2" drawable="0" texture="0-3" />
+					<Component id="5" drawable="0" texture="0" />
+
+					<!-- Class B clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="0" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="1" texture="0" />
+				</Components>
+            </Variation>
+			<Variation>
+				<Name>Parker</Name>
+				<ScriptName>f_head_03_hair_01</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="3" texture="0-2" />
+					<Component id="2" drawable="0" texture="1" />
+					<Component id="5" drawable="0" texture="4" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fisher</Name>
+				<ScriptName>f_head_07_hair_00</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="7" texture="0-2" />
+					<Component id="2" drawable="0" texture="2" />
+					<Component id="5" drawable="0" texture="5" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+    <Outfit>
+		<Name>Class C</Name>
+		<ScriptName>preset_f_white_class_c</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Jerningan</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="0" texture="0-2" />
+					<Component id="2" drawable="0" texture="0-3" />
+					<Component id="5" drawable="0" texture="0" />
+
+					<!-- Class C clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="1" texture="0" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0-5" />
+					<Component id="11" drawable="2" texture="0" />
+				</Components>
+            </Variation>
+			<Variation>
+				<Name>Parker</Name>
+				<ScriptName>f_head_03_hair_01</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="3" texture="0-2" />
+					<Component id="2" drawable="0" texture="1" />
+					<Component id="5" drawable="0" texture="4" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Fisher</Name>
+				<ScriptName>f_head_07_hair_00</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="7" texture="0-2" />
+					<Component id="2" drawable="0" texture="2" />
+					<Component id="5" drawable="0" texture="5" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+
+	<Outfit>
+		<Name>Class A</Name>
+		<ScriptName>preset_f_black_class_a</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Bullock</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="1" texture="0-1" />
+					<Component id="2" drawable="2" texture="0-1" />
+					<Component id="5" drawable="0" texture="9" />
+
+					<!-- Class A clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="1" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="0" texture="0" />
+				</Components>
+                <Props>
+					<Prop id="0" drawable="0" texture="0" />
+                </Props>
+            </Variation>
+		</Variations>
+	</Outfit>
+    <Outfit>
+		<Name>Class B</Name>
+		<ScriptName>preset_f_black_class_b</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Bullock</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="1" texture="0-1" />
+					<Component id="2" drawable="2" texture="0-1" />
+					<Component id="5" drawable="0" texture="9" />
+
+					<!-- Class B clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="1" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="1" texture="0" />
+				</Components>
+            </Variation>
+		</Variations>
+	</Outfit>
+    <Outfit>
+		<Name>Class C</Name>
+		<ScriptName>preset_f_black_class_c</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Bullock</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="1" texture="0-1" />
+					<Component id="2" drawable="2" texture="0-1" />
+					<Component id="5" drawable="0" texture="9" />
+
+					<!-- Class C clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="1" texture="1" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0-5" />
+					<Component id="11" drawable="2" texture="0" />
+				</Components>
+            </Variation>
+		</Variations>
+	</Outfit>
+
+	<Outfit>
+		<Name>Class A</Name>
+		<ScriptName>preset_f_lat_class_a</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Vasquez</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="2" texture="0-3" />
+					<Component id="2" drawable="3" texture="2" />
+					<Component id="5" drawable="0" texture="2" />
+
+					<!-- Class A clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="3" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="0" texture="0" />
+				</Components>
+                <Props>
+					<Prop id="0" drawable="0" texture="0" />
+                </Props>
+            </Variation>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>f_head_04_hair_03</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="4" texture="0-1" />
+					<Component id="2" drawable="3" texture="2" />
+					<Component id="5" drawable="0" texture="3" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+    <Outfit>
+		<Name>Class B</Name>
+		<ScriptName>preset_f_lat_class_b</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Vasquez</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="2" texture="0-3" />
+					<Component id="2" drawable="3" texture="2" />
+					<Component id="5" drawable="0" texture="2" />
+
+					<!-- Class B clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="3" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="1" texture="0" />
+				</Components>
+            </Variation>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>f_head_04_hair_03</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="4" texture="0-1" />
+					<Component id="2" drawable="1" texture="2" />
+					<Component id="5" drawable="0" texture="3" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>	
+    <Outfit>
+		<Name>Class C</Name>
+		<ScriptName>preset_f_lat_class_c</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Vasquez</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="2" texture="0-3" />
+					<Component id="2" drawable="3" texture="2" />
+					<Component id="5" drawable="0" texture="2" />
+
+					<!-- Class C clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="1" texture="3" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0-5" />
+					<Component id="11" drawable="2" texture="0" />
+				</Components>
+            </Variation>
+			<Variation>
+				<Name>Gomez</Name>
+				<ScriptName>f_head_04_hair_03</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="4" texture="0-1" />
+					<Component id="2" drawable="1" texture="2" />
+					<Component id="5" drawable="0" texture="3" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>Class A</Name>
+		<ScriptName>preset_f_chi_class_a</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Chen</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="6" texture="0-1" />
+					<Component id="2" drawable="6" texture="0-1" />
+					<Component id="5" drawable="0" texture="1" />
+
+					<!-- Class A clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="2" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="0" texture="0" />
+				</Components>
+                <Props>
+					<Prop id="0" drawable="0" texture="0" />
+                </Props>
+            </Variation>
+			<Variation>
+				<Name>Tang</Name>
+				<ScriptName>f_head_05_hair_05</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="5" texture="0-1" />
+					<Component id="2" drawable="5" texture="0" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+    <Outfit>
+		<Name>Class B</Name>
+		<ScriptName>preset_f_chi_class_b</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Chen</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="6" texture="0-1" />
+					<Component id="2" drawable="6" texture="0-1" />
+					<Component id="5" drawable="0" texture="1" />
+
+					<!-- Class B clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="0" texture="2" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="0" texture="0-5" />
+					<Component id="11" drawable="1" texture="0" />
+				</Components>
+            </Variation>
+			<Variation>
+				<Name>Tang</Name>
+				<ScriptName>f_head_05_hair_05</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="5" texture="0-1" />
+					<Component id="2" drawable="5" texture="0" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>	
+    <Outfit>
+		<Name>Class C</Name>
+		<ScriptName>preset_f_chi_class_c</ScriptName>
+		<Variations>
+            <Variation>
+                <Name>Chen</Name>
+                <ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="6" texture="0-1" />
+					<Component id="2" drawable="6" texture="0-1" />
+					<Component id="5" drawable="0" texture="1" />
+
+					<!-- Class C clothing -->
+					<Component id="1" drawable="0" texture="0" />
+					<Component id="3" drawable="1" texture="2" />
+					<Component id="4" drawable="0" texture="0" />
+					<Component id="6" drawable="0" texture="0" />
+					<Component id="7" drawable="1" texture="0" />
+					<Component id="8" drawable="0" texture="0" />
+					<Component id="9" drawable="1" texture="0" />
+					<Component id="10" drawable="1" texture="0-5" />
+					<Component id="11" drawable="2" texture="0" />
+				</Components>
+            </Variation>
+			<Variation>
+				<Name>Tang</Name>
+				<ScriptName>f_head_05_hair_05</ScriptName>
+				<Base>f_base</Base>
+				<Gender>female</Gender>
+				<Components>
+					<!-- Ped identity -->
+					<Component id="0" drawable="5" texture="0-1" />
+					<Component id="2" drawable="5" texture="" />
+					<Component id="5" drawable="0" texture="8" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>		
+</Outfits>

@@ -1,0 +1,18 @@
+<PoliceStations>
+	<Station>
+		<Name>Raton Canyon Ranger Office</Name>
+		<Agency>sasp</Agency>
+		<ScriptName>ratonRanger</ScriptName>
+		<Position>-1490.42f, 4981.43f, 63.36f</Position>
+		<Heading>276</Heading>
+		<GarageSpawnPosition>-1494.64f, 4971.41f, 63.79f; 171f</GarageSpawnPosition>
+	</Station>
+	<Station>
+		<Name>Senora Ranger Station</Name>
+		<Agency>sasp</Agency>
+		<ScriptName>senoraRanger</ScriptName>
+		<Position>1738.43, 3028.94f, 63.15f</Position>
+		<Heading>163</Heading>
+		<GarageSpawnPosition>1736.82, 3040.25f, 61.25f; 85f</GarageSpawnPosition>
+	</Station>
+</PoliceStations>

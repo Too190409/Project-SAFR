@@ -1,0 +1,1247 @@
+<Agencies>
+	<Agency>
+		<Name>Los Santos Police Department</Name>
+		<ShortName>LSPD</ShortName>
+		<ScriptName>lspd</ScriptName>
+		<Inventory>patrol_stun</Inventory>
+		<BadgeModel>prop_lspd_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_LSPD</TextureName>
+		<Loadout chance="90">
+			<Name>Patrol</Name>
+			<Inventory>patrol_stun</Inventory>
+			<Vehicles>
+				<Vehicle chance="5" pax="1" pax_chance="30">POLICE</Vehicle>
+				<Vehicle chance="10" pax="1" pax_chance="30">POLICE2</Vehicle>
+				<Vehicle chance="3" pax="1" pax_chance="30">POLICE3</Vehicle>
+				<Vehicle chance="15" pax="1" pax_chance="30">POLTERMINUS</Vehicle>
+				<Vehicle chance="25" pax="1" pax_chance="30">polcaracara</Vehicle>
+				<Vehicle chance="25" pax="1" pax_chance="30">polcoquette4</Vehicle>
+				<Vehicle chance="5" is_mp="true" use_modkit_liveries="true" livery_multi="1,2,3,4,5">police5</Vehicle>
+				<Vehicle chance="4" is_mp="true" use_modkit_liveries="true" livery_multi="1">polbuffalo</Vehicle>
+				<Vehicle chance="8" is_mp="true" use_modkit_liveries="true" livery_multi="1">polbuffalo6</Vehicle>				
+			</Vehicles>
+			<Peds>
+				<!-- 60% chance of male peds -->		
+				<Ped chance="5">s_m_y_cop_02</Ped>
+				<Ped chance="10" outfit="lspd_class_a.m_base">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="5" outfit="lspd_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="20" outfit="lspd_class_b.m_base">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="5" outfit="lspd_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="20" outfit="lspd_class_c.m_base">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="5" outfit="lspd_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				<!-- 40% chance of female peds -->
+				<Ped chance="1">s_f_y_cop_01</Ped>
+				<Ped chance="5" outfit="lspd_class_a.f_base">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="1" outfit="lspd_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="9" outfit="lspd_class_b.f_base">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="1" outfit="lspd_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="10" outfit="lspd_class_c.f_base">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="3" outfit="lspd_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+				
+				
+				<!-- for outfits selection -->				
+				<Ped chance="0" outfit="lspd_jacket">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_jacket">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_coat">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_coat">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_raincoat">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_raincoat">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_k9_b">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_k9_b">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_k9_c">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_k9_c">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_dirtbike" inventory="patrol_eup">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_dirtbike" inventory="patrol_eup">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_gang">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lspd_gang">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsTransport</Flag>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout chance="5">
+			<Name>Motor Unit</Name>
+			<Inventory>biker</Inventory>
+			<Vehicles>
+				<Vehicle>policeb</Vehicle>
+				<Vehicle is_mp="true" use_modkit_liveries="true" livery_multi="1">policeb2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="15" outfit="lspd_motor_a.m_base">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="5" outfit="lspd_motor_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="20" outfit="lspd_motor_b.m_base">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="5" outfit="lspd_motor_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="20" outfit="lspd_motor_c.m_base">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="5" outfit="lspd_motor_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="5" outfit="lspd_motor_a.f_base">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="1" outfit="lspd_motor_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="9" outfit="lspd_motor_b.f_base">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="2" outfit="lspd_motor_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="10" outfit="lspd_motor_c.f_base">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="3" outfit="lspd_motor_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="1" max="1" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout chance="5">
+			<Name>Cycle Unit</Name>
+			<Vehicles>
+				<Vehicle>rhpdscorcher</Vehicle>
+				<Vehicle>dppdb</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="70" outfit="lspd_bicycle">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="30" outfit="lspd_bicycle">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+			</Peds>
+			<NumPeds min="1" max="1" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout chance="5">
+			<Name>Detectives</Name>
+			<Inventory>default</Inventory>
+			<Vehicles>
+				<Vehicle>police4</Vehicle>
+				<Vehicle>polbuffalo2</Vehicle>
+			</Vehicles>
+				<Peds>
+					<!-- 60% chance of male peds -->
+					<Ped chance="5" outfit="lspd_suit" inventory="detective_eup">mp_m_freemode_01</Ped> 
+					<Ped chance="10" outfit="lspd_formal" inventory="detective_eup">mp_m_freemode_01</Ped>
+					<Ped chance="10" outfit="lspd_plainjacket" inventory="detective_eup">mp_m_freemode_01</Ped>
+					<Ped chance="10" outfit="lspd_investigation" inventory="detectiveraid_eup">mp_m_freemode_01</Ped> 					
+					<Ped chance="5" outfit="lspd_desk" inventory="detectiveraid_eup">mp_m_freemode_01</Ped> 					
+					<Ped chance="10" outfit="lspd_field" inventory="detectiveraid_eup">mp_m_freemode_01</Ped> 					
+					<Ped chance="10" outfit="ged_plain" inventory="detectiveraid_eup">mp_m_freemode_01</Ped> 					
+					<!-- 40% chance of female peds --> 
+					<Ped chance="5" outfit="lspd_suit" inventory="detective_eup">mp_f_freemode_01</Ped> 
+					<Ped chance="5" outfit="lspd_formal" inventory="detective_eup">mp_f_freemode_01</Ped>
+					<Ped chance="5" outfit="lspd_plainjacket" inventory="detective_eup">mp_f_freemode_01</Ped>
+					<Ped chance="5" outfit="lspd_investigation" inventory="detective_eup">mp_f_freemode_01</Ped>
+					<Ped chance="5" outfit="lspd_desk" inventory="detective_eup">mp_f_freemode_01</Ped>
+					<Ped chance="5" outfit="lspd_field" inventory="detective_eup">mp_f_freemode_01</Ped>
+					<Ped chance="10" outfit="ged_plain" inventory="detective_eup">mp_f_freemode_01</Ped>
+				</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>	
+		</Loadout>
+		<Loadout chance="5">
+			<Name>Gang Enforcement Detail</Name>
+			<Inventory>patrol</Inventory>
+			<Vehicles>
+				<Vehicle>police4</Vehicle>
+				<Vehicle>polbuffalo2</Vehicle>
+			</Vehicles>
+				<Peds>
+					<!-- 70% chance of male peds -->			
+					<Ped chance="70" outfit="ged_tac" inventory="detective_eup">mp_m_freemode_01</Ped> 				
+					<!-- 30% chance of female peds --> 
+					<Ped chance="30" outfit="ged_tac" inventory="detective_eup">mp_f_freemode_01</Ped> 
+				</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>	
+		</Loadout>
+	</Agency>	
+	<Agency>
+		<Name>LSPD Special Weapons And Tactics</Name>
+		<ShortName>LSPD SWAT</ShortName>
+		<ScriptName>lspd_swat</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>lspd</Parent>
+		<Loadout>
+			<Name>SWAT</Name>
+			<Vehicles>
+				<Vehicle>riot</Vehicle>
+				<Vehicle>poltarv</Vehicle>
+				<Vehicle>riot3</Vehicle>
+				<Vehicle>centurion</Vehicle>
+				<Vehicle>centurionlspd</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="90" outfit="lspd_swat">mp_m_freemode_01</Ped>
+				<Ped chance="10" outfit="lspd_swat">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>SWAT</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>LSPD Air Support Unit</Name>
+		<ShortName>LSPD ASU</ShortName>
+		<ScriptName>lspd_asu</ScriptName>
+		<Inventory>default</Inventory>
+		<Parent>lspd</Parent>
+		<Loadout>
+			<Name>Air Unit</Name>
+			<Vehicles>
+				<Vehicle>polmav</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="80" outfit="lspd_pilot">mp_m_freemode_01</Ped>
+				<Ped chance="20" outfit="lspd_pilot">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>Los Santos County Sheriff's Dept.</Name>
+		<ShortName>LSSD</ShortName>
+		<ScriptName>lssd</ScriptName>
+		<Inventory>patrol_stun</Inventory>
+		<BadgeModel>prop_lssd_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_LSSD</TextureName>
+		<Loadout chance="95">
+			<Name>Patrol</Name>
+			<Vehicles>
+				<Vehicle chance="15" pax="1" pax_chance="30">SHERIFF</Vehicle>
+				<Vehicle chance="25" pax="1" pax_chance="30">SHERIFF2</Vehicle>
+				<Vehicle chance="30" pax="1" pax_chance="30">SHERIFFSCOUT</Vehicle>
+				<Vehicle chance="15" is_mp="true" use_modkit_liveries="true" livery_multi="9">police5</Vehicle>
+				<Vehicle is_mp="true" use_modkit_liveries="true" livery_multi="9">polbuffalo</Vehicle>
+				<Vehicle is_mp="true" use_modkit_liveries="true" livery_multi="7,8">polbuffalo6</Vehicle>
+				<Vehicle is_mp="true" use_modkit_liveries="true" livery_multi="3,4" extra_1="true" extra_2="false" extra_3="false">poldorado</Vehicle>
+				<Vehicle is_mp="true" use_modkit_liveries="true" livery_multi="9,10">polcaracara</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="15" outfit="lssd_class_a.m_base">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="5" outfit="lssd_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="20" outfit="lssd_class_b.m_base">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="5" outfit="lssd_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="20" outfit="lssd_class_c.m_base">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="5" outfit="lssd_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="5" outfit="lssd_class_a.f_base">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="1" outfit="lssd_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="9" outfit="lssd_class_b.f_base">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="2" outfit="lssd_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="10" outfit="lssd_class_c.f_base">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="3" outfit="lssd_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+												
+				<!-- for outfits selection -->
+				<Ped chance="0" outfit="lssd_traffic_a">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_traffic_a">mp_f_freemode_01</Ped>	
+				<Ped chance="0" outfit="lssd_jacket">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_jacket">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_coat">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_coat">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_raincoat">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_raincoat">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_k9_b">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_k9_b">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_k9_c">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_k9_c">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_dirtbike">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_dirtbike">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_gang">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="lssd_gang">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsTransport</Flag>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout chance="5">
+			<Name>Motor Unit</Name>
+			<Inventory>biker</Inventory>
+			<Vehicles>
+				<Vehicle is_mp="true" use_modkit_liveries="true" livery_multi="4,5">policeb2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="15" outfit="lssd_motor_a.m_base">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="5" outfit="lssd_motor_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="20" outfit="lssd_motor_b.m_base">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="5" outfit="lssd_motor_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="20" outfit="lssd_motor_c.m_base">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="5" outfit="lssd_motor_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="5" outfit="lssd_motor_a.f_base">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="1" outfit="lssd_motor_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="9" outfit="lssd_motor_b.f_base">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="2" outfit="lssd_motor_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="10" outfit="lssd_motor_c.f_base">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="3" outfit="lssd_motor_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="1" max="1" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout chance="5">
+			<Name>Cycle Unit</Name>
+			<Vehicles>
+				<Vehicle>scorcher</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="70" outfit="lssd_bicycle">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="30" outfit="lssd_bicycle">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+			</Peds>
+			<NumPeds min="1" max="1" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout>
+			<Name chance="5">Detectives</Name>
+			<Inventory>default</Inventory>
+			<Vehicles>
+				<Vehicle pax="1" pax_chance="30">SHERIFFDET2</Vehicle>
+				<Vehicle>SHERIFFDET</Vehicle>
+			</Vehicles>
+				<Peds>
+					<!-- 70% chance of male peds -->
+					<Ped chance="20" outfit="lssd_suit" inventory="detective_eup">mp_m_freemode_01</Ped> 
+					<Ped chance="20" outfit="lssd_formal" inventory="detective_eup">mp_m_freemode_01</Ped>
+					<Ped chance="30" outfit="lssd_windbreaker" inventory="detective_eup">mp_m_freemode_01</Ped> 					
+					<!-- 30% chance of female peds --> 
+					<Ped chance="5" outfit="lssd_suit" inventory="detective_eup">mp_f_freemode_01</Ped> 
+					<Ped chance="5" outfit="lssd_formal" inventory="detective_eup">mp_f_freemode_01</Ped>
+					<Ped chance="20" outfit="lssd_windbreaker" inventory="detective_eup">mp_f_freemode_01</Ped>
+				</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout>
+			<Name>Transport Unit</Name>
+			<Vehicles>
+				<Vehicle>sheriff2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="15" outfit="lssd_class_a.m_base">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="5" outfit="lssd_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="20" outfit="lssd_class_b.m_base">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="5" outfit="lssd_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="20" outfit="lssd_class_c.m_base">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="5" outfit="lssd_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				<Ped chance="5" outfit="lssd_class_a.f_base">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="1" outfit="lssd_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="9" outfit="lssd_class_b.f_base">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="2" outfit="lssd_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="10" outfit="lssd_class_c.f_base">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="3" outfit="lssd_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsTransport</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>LSSD Special Weapons And Tactics</Name>
+		<ShortName>LSSD SWAT</ShortName>
+		<ScriptName>lssd_swat</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>lssd</Parent>
+		<Loadout>
+			<Name>SEB</Name>
+			<Vehicles>
+				<Vehicle>riot</Vehicle>
+				<Vehicle>sherifftarv</Vehicle>
+				<Vehicle>riot3</Vehicle>
+				<Vehicle>centurion</Vehicle>
+				<Vehicle>centurionlssd</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="90" outfit="lssd_swat">mp_m_freemode_01</Ped>
+				<Ped chance="10" outfit="lssd_swat">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>SWAT</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>LSSD Air Support Unit</Name>
+		<ShortName>LSSD ASU</ShortName>
+		<ScriptName>lssd_asu</ScriptName>
+		<Inventory>default</Inventory>
+		<Parent>lssd</Parent>
+		<Loadout>
+			<Name>Air Unit</Name>
+			<Vehicles>
+				<Vehicle livery="1" pax="1" pax_chance="100">SHERIFFMAV</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="80" outfit="lssd_pilot">mp_m_freemode_01</Ped>
+				<Ped chance="20" outfit="lssd_pilot">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>San Andreas Highway Patrol</Name>
+		<ShortName>SAHP</ShortName>
+		<ScriptName>sahp</ScriptName>
+		<Inventory>patrol_stun</Inventory>
+		<BadgeModel>prop_sahp_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_SAHP</TextureName>
+		<Loadout chance="75">
+			<Name>Patrol Unit</Name>
+			<Vehicles>
+				  <Vehicle chance="10" pax="1" pax_chance="30">HWAYCAR</Vehicle>
+				  <Vehicle chance="20" pax="1" pax_chance="30" extra_1="true">HWAYCAR2</Vehicle>
+				  <Vehicle chance="20" pax="1" pax_chance="30" extra_2="true">HWAYCAR2</Vehicle>
+				  <Vehicle chance="25" pax="1" pax_chance="30" extra_1="true" extra_12="true">HWAYCAR3</Vehicle>
+				  <Vehicle chance="25" pax="1" pax_chance="30" extra_1="true">HWAYCAR4</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="15" outfit="sahp_class_a.m_base">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="5" outfit="sahp_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="20" outfit="sahp_class_b.m_base">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="5" outfit="sahp_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="20" outfit="sahp_class_c.m_base">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="5" outfit="sahp_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="5" outfit="sahp_class_a.f_base">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="1" outfit="sahp_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="9" outfit="sahp_class_b.f_base">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="2" outfit="sahp_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="10" outfit="sahp_class_c.f_base">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="3" outfit="sahp_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+				
+				<!-- for outfits selection -->
+				<Ped chance="0" outfit="sahp_cve_b">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_cve_b">mp_f_freemode_01</Ped>				
+				<Ped chance="0" outfit="sahp_cve_c">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_cve_c">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_jacket">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_jacket">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_raincoat">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_raincoat">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_coat">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_coat">mp_m_freemode_01</Ped>			
+				<Ped chance="0" outfit="sahp_k9_b">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_k9_b">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_k9_c">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_k9_c">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_suit" inventory="detective_eup">mp_m_freemode_01</Ped> 
+				<Ped chance="0" outfit="sahp_casual" inventory="detective_eup">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_windbreaker" inventory="detective_eup">mp_m_freemode_01</Ped> 					
+				<Ped chance="0" outfit="sahp_suit" inventory="detective_eup">mp_f_freemode_01</Ped> 
+				<Ped chance="0" outfit="sahp_casual" inventory="detective_eup">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_windbreaker" inventory="detective_eup">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_gang">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sahp_gang">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="1" max="1" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout chance="25">
+			<Name>Motor Unit</Name>
+			<Inventory>biker</Inventory>
+			<Vehicles>
+				<Vehicle is_mp="true" use_modkit_liveries="true" livery_multi="3">policeb2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="15" outfit="sahp_motor_a.m_base">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="5" outfit="sahp_motor_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="20" outfit="sahp_motor_b.m_base">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="5" outfit="sahp_motor_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="20" outfit="sahp_motor_c.m_base">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="5" outfit="sahp_motor_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="5" outfit="sahp_motor_a.f_base">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="1" outfit="sahp_motor_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="9" outfit="sahp_motor_b.f_base">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="2" outfit="sahp_motor_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="10" outfit="sahp_motor_c.f_base">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="3" outfit="sahp_motor_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="1" max="1" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>SAHP Special Weapons And Tactics</Name>
+		<ShortName>SAHP SWAT</ShortName>
+		<ScriptName>sahp_swat</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>sahp</Parent>
+		<Loadout>
+			<Name>Tactical Unit</Name>
+			<Vehicles>
+				<Vehicle>riot</Vehicle>
+				<Vehicle>poltarv</Vehicle>
+				<Vehicle>riot3</Vehicle>
+				<Vehicle>centurion</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="40" outfit="sahp_swat">mp_m_freemode_01</Ped>
+				<Ped chance="2" outfit="sahp_swat">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>SAHP Air Support Unit</Name>
+		<ShortName>SAHP ASU</ShortName>
+		<ScriptName>sahp_asu</ScriptName>
+		<Inventory>default</Inventory>
+		<Parent>sahp</Parent>
+		<Loadout>
+			<Name>Air Unit</Name>
+			<Vehicles>
+				<Vehicle>hwaymav</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="80" outfit="sahp_pilot">mp_m_freemode_01</Ped>
+				<Ped chance="20" outfit="sahp_pilot">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>North Yankton State Patrol</Name>
+		<ShortName>NYSP</ShortName>
+		<ScriptName>nysp</ScriptName>
+		<Inventory>patrol</Inventory>
+		<BadgeModel>prop_nysp_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_NYSP</TextureName>
+		<Loadout>
+			<Name>Patrol Unit</Name>
+			<Vehicles>
+				<Vehicle>policeold1</Vehicle>
+				<Vehicle>policeold2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="0" outfit="nysp_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="5" outfit="nysp_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="0" outfit="nysp_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				<Ped chance="0" outfit="nysp_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="5" outfit="nysp_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="0" outfit="nysp_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+				<Ped chance="65" outfit="nysp_coat">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				<Ped chance="25" outfit="nysp_coat">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>RespondsAsTransport</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>NYSP Special Weapons And Tactics</Name>
+		<ShortName>NYSP</ShortName>
+		<ScriptName>nysp_swat</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>nysp</Parent>
+		<Loadout>
+			<Name>SWAT</Name>
+			<Vehicles>
+				<Vehicle>policeold1</Vehicle>
+				<Vehicle>policeold2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="0" outfit="nysp_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="5" outfit="nysp_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="0" outfit="nysp_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				<Ped chance="0" outfit="nysp_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="5" outfit="nysp_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="0" outfit="nysp_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+				<Ped chance="65" outfit="nysp_coat">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				<Ped chance="25" outfit="nysp_coat">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>SWAT</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>San Andreas State Parks</Name>
+		<ShortName>SASP</ShortName>
+		<ScriptName>sasp</ScriptName>
+		<Inventory>patrol_stun</Inventory>
+		<BadgeModel>prop_sasp_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_SASP</TextureName>
+		<Loadout>
+			<Name>Park Rangers</Name>
+			<Vehicles>
+				<Vehicle>pranger</Vehicle>
+				<Vehicle>spranger</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="15" outfit="sasp_class_a.m_base">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="5" outfit="sasp_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="20" outfit="sasp_class_b.m_base">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="5" outfit="sasp_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="20" outfit="sasp_class_c.m_base">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="5" outfit="sasp_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="5" outfit="sasp_class_a.f_base">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="1" outfit="sasp_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+				<Ped chance="9" outfit="sasp_class_b.f_base">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="2" outfit="sasp_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+				<Ped chance="10" outfit="sasp_class_c.f_base">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="3" outfit="sasp_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+				
+				<!-- for outfits selection -->
+				<Ped chance="0" outfit="sasp_jacket">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sasp_jacket">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sasp_ljacket">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sasp_ljacket">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sasp_lcoat">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sasp_lcoat">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="sasp_coat">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="sasp_coat">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout chance="5">
+			<Name>Harbor Unit</Name>
+			<Vehicles>
+				<Vehicle>seashark2</Vehicle>
+				<Vehicle>dinghy3</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="70" outfit="sasp_harbor.m_base">mp_m_freemode_01</Ped> <!-- Harbor outfit (Base) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="30" outfit="sasp_harbor">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="1" max="1" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>Ntl. Office of Security Enforcement</Name>
+		<ShortName>NOOSE</ShortName>
+		<ScriptName>noose</ScriptName>
+		<Inventory>patrol</Inventory>
+		<BadgeModel>prop_pia_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_NOOSE</TextureName>
+		<Loadout>
+			<Name>Police</Name>
+			<Vehicles>
+				<Vehicle>noosesep4</Vehicle>
+				<Vehicle>noosesep5</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="35" outfit="sep_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit -->
+				<Ped chance="35" outfit="sep_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="15" outfit="sep_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit -->
+				<Ped chance="15" outfit="sep_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit -->
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>SpawnsAmbiently</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>NOOSE Tactical Response Team</Name>
+		<ShortName>NOOSE</ShortName>
+		<ScriptName>noose_tru</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>noose</Parent>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_NOOSE</TextureName>
+		<Loadout>
+			<Name>Tactical Response Team</Name>
+			<Vehicles>
+				<Vehicle>noosetru3</Vehicle>
+				<Vehicle>noosetru</Vehicle>
+				<Vehicle>riot</Vehicle>
+				<Vehicle>noosetru2</Vehicle>
+				<Vehicle>centurion</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="90" outfit="noose_swat">mp_m_freemode_01</Ped>
+				<Ped chance="10" outfit="noose_swat">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>SWAT</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>NOOSE Air Support Unit</Name>
+		<ShortName>NOOSE</ShortName>
+		<ScriptName>noose_asu</ScriptName>
+		<Parent>noose</Parent>
+		<Inventory>default</Inventory>
+		<Loadout>
+			<Name>Air Unit</Name>
+			<Vehicles>
+				<Vehicle>nooseair</Vehicle>
+				<Vehicle>nooseair2</Vehicle>
+				<Vehicle>nooseair3</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="90" outfit="noose_swat">mp_m_freemode_01</Ped>
+				<Ped chance="10" outfit="noose_swat">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>    <!-- Makes the unit eligible to be called as either Code 2, Code 3 or Pursuit backup. -->
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>NOOSE Patriotism and Immigration Authority</Name>
+		<ShortName>PIA</ShortName>
+		<ScriptName>noose_pia</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>noose</Parent>
+		<Loadout>
+			<Name>PIA</Name>
+			<Vehicles>
+				<Vehicle>noosepia2</Vehicle>
+				<Vehicle>noosepia3</Vehicle>
+				<Vehicle>noosepia4</Vehicle>
+				<Vehicle>noosecar</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="1" outfit="pia_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit -->
+				<Ped chance="35" outfit="pia_class_b.m_vest">mp_m_freemode_01</Ped> <!-- Class B outfit -->
+				<Ped chance="34" outfit="pia_class_c.m_vest">mp_m_freemode_01</Ped> <!-- Class C outfit -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="1" outfit="pia_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit -->
+				<Ped chance="15" outfit="pia_class_b.f_vest">mp_f_freemode_01</Ped> <!-- Class B outfit -->
+				<Ped chance="14" outfit="pia_class_c.f_vest">mp_f_freemode_01</Ped> <!-- Class C outfit -->
+				
+				<!-- for outfits selection -->
+				<Ped chance="0" outfit="bp_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit -->
+				<Ped chance="0" outfit="bp_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit -->
+				<Ped chance="0" outfit="bp_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit -->
+				<Ped chance="0" outfit="bp_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit -->
+				<Ped chance="0" outfit="pia_suit" inventory="detective_eup">mp_m_freemode_01</Ped> 
+				<Ped chance="0" outfit="pia_formal" inventory="detective_eup">mp_m_freemode_01</Ped>
+				<Ped chance="0" outfit="pia_windbreaker" inventory="detective_eup">mp_m_freemode_01</Ped> 				
+				<Ped chance="0" outfit="pia_suit" inventory="detective_eup">mp_f_freemode_01</Ped> 
+				<Ped chance="0" outfit="pia_formal" inventory="detective_eup">mp_f_freemode_01</Ped>
+				<Ped chance="0" outfit="pia_windbreaker" inventory="detective_eup">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>SpawnsAmbiently</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>Federal Investigation Bureau</Name>
+		<ShortName>FIB</ShortName>
+		<ScriptName>fib</ScriptName>
+		<Inventory>default</Inventory>
+		<BadgeModel>prop_fibb_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_FIB</TextureName>
+		<Loadout>
+			<Name>Agents</Name>
+			<Vehicles>
+				<Vehicle>fbi</Vehicle>
+				<Vehicle>fbi2</Vehicle>
+			</Vehicles>
+				<Peds>
+					<!-- 70% chance of male peds -->
+					<Ped chance="20" outfit="fib_suit" inventory="detective_eup">mp_m_freemode_01</Ped> 
+					<Ped chance="20" outfit="fib_formal" inventory="detective_eup">mp_m_freemode_01</Ped>
+					<Ped chance="30" outfit="fib_windbreaker" inventory="detective_eup">mp_m_freemode_01</Ped> 					
+					<!-- 30% chance of female peds --> 
+					<Ped chance="5" outfit="fib_suit" inventory="detective_eup">mp_f_freemode_01</Ped> 
+					<Ped chance="5" outfit="fib_formal" inventory="detective_eup">mp_f_freemode_01</Ped>
+					<Ped chance="20" outfit="fib_windbreaker" inventory="detective_eup">mp_f_freemode_01</Ped>
+				</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>FIB Hostage Rescue Team</Name>
+		<ShortName>FIB HRT</ShortName>
+		<ScriptName>fib_swat</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>fib</Parent>
+		<Loadout>
+			<Name>Tactical Unit</Name>
+			<Vehicles>
+				<Vehicle>fbi2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="90" outfit="fib_swat">mp_m_freemode_01</Ped>
+				<Ped chance="10" outfit="fib_swat">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>SWAT</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>FIB Police</Name>
+		<ShortName>FIBP</ShortName>
+		<ScriptName>fib_police</ScriptName>
+		<Inventory>patrol</Inventory>
+		<Parent>fib</Parent>
+		<Loadout>
+			<Name>Officers</Name>
+			<Vehicles>
+				<Vehicle>fbi</Vehicle>
+				<Vehicle>fbi</Vehicle>				
+			</Vehicles>
+		<Peds>
+			<!-- 70% chance of male peds -->
+			<Ped chance="5" outfit="fibp_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+			<Ped chance="30" outfit="fibp_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+			<Ped chance="35" outfit="fibp_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+			<!-- 30% chance of female peds --> 
+			<Ped chance="5" outfit="fibp_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Any variation) -->
+			<Ped chance="10" outfit="fibp_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+			<Ped chance="10" outfit="fibp_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->
+			<!-- for outfits selection -->
+			<Ped chance="0" outfit="fibp_k9_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+			<Ped chance="0" outfit="fibp_k9_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Any variation) -->
+			<Ped chance="0" outfit="fibp_k9_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Any variation) -->
+			<Ped chance="0" outfit="fibp_k9_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Any Variation) -->				
+		</Peds>
+		<NumPeds min="1" max="2" />
+		<Flags>
+            <Flag>RespondsAsTransport</Flag> 
+            <Flag>RespondsAsBackup</Flag>
+			<Flag>SpawnsAmbiently</Flag>
+          </Flags>		
+	</Loadout>
+	</Agency>
+	<Agency>
+		<Name>U.S Army</Name>
+		<ShortName>Army</ShortName>
+		<ScriptName>army</ScriptName>
+		<Inventory>swat</Inventory>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_NATIONAL_GUARD</TextureName>
+		<Loadout>
+			<Name>National Guard</Name>
+			<Vehicles>
+				<Vehicle>crusader</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="90" outfit="sang_combat">mp_m_freemode_01</Ped>
+				<Ped chance="10" outfit="sang_combat">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>SWAT</Flag>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+		<Agency>
+		<Name>U.S Air Force Security Forces</Name>
+		<ShortName>Air Force</ShortName>
+		<ScriptName>usaf</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>army</Parent>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_USAFSF</TextureName>
+		<Loadout>
+			<Name>National Guard</Name>
+			<Vehicles>
+				<Vehicle>afpolice</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="90" outfit="usaf_mp">mp_m_freemode_01</Ped>
+				<Ped chance="10" outfit="usaf_mp">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>SpawnsAmbiently</Flag>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>RespondsAsTransport</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>United States Coast Guard</Name>
+		<ShortName>USCG</ShortName>
+		<ScriptName>uscg</ScriptName>
+		<Inventory>swat</Inventory>
+		<Parent>army</Parent>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_USCG</TextureName>
+		<Loadout>
+			<Name>Coast Guard</Name>
+			<Vehicles>
+				<Vehicle>crusader</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="90" outfit="uscg_mp">mp_m_freemode_01</Ped>
+				<Ped chance="10" outfit="uscg_mp">mp_f_freemode_01</Ped>
+			</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>SpawnsAmbiently</Flag>
+				<Flag>RespondsAsBackup</Flag>
+				<Flag>RespondsAsTransport</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>	
+	<Agency>
+		<Name>Los Santos Fire Department (EMS)</Name>
+		<ShortName>LSFD</ShortName>
+		<ScriptName>lsfd</ScriptName>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_LSFD</TextureName>
+		<Loadout>
+			<Name>Rescue Ambulance</Name>
+			<Vehicles>
+				<Vehicle chance="60" livery="4">SANDBULANCE</Vehicle>
+				<Vehicle chance="40" livery="1">AMBULANCE</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="60" outfit="lsfd_emt">mp_m_freemode_01</Ped> <!-- EMT/Paramedic outfit (Any Variation) -->
+				<Ped chance="40" outfit="lsfd_emt">mp_f_freemode_01</Ped> <!-- EMT/Paramedic outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>Los Santos Fire Department (Fire)</Name>
+		<ShortName>LSFD</ShortName>
+		<ScriptName>lsfd_fire</ScriptName>
+		<Parent>lsfd</Parent>
+		<Loadout>
+			<Name>Fire Truck</Name>
+			<Vehicles>
+				<Vehicle chance="50" livery="1" pax="5" pax_chance="100" extra_3="true" extra_11="true">FIRETRUK3</Vehicle>
+				<Vehicle chance="50" livery="2" pax="5" pax_chance="100" extra_3="true" extra_11="true">FIRETRUK3</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="50" outfit="lsfd_fire.m_base">mp_m_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="10" outfit="lsfd_fr">mp_m_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="30" outfit="lsfd_fire.f_base">mp_f_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="10" outfit="lsfd_fr">mp_f_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout>
+			<Name>Fire Truck (SCBA)</Name>
+			<Vehicles>
+				<Vehicle chance="50" livery="1" pax="5" pax_chance="100" extra_3="true" extra_11="true">FIRETRUK3</Vehicle>
+				<Vehicle chance="50" livery="2" pax="5" pax_chance="100" extra_3="true" extra_11="true">FIRETRUK3</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="60" outfit="lsfd_fire.m_scba">mp_m_freemode_01</Ped> <!-- Fire outfit (SCBA) -->
+				<Ped chance="40" outfit="lsfd_fire.f_scba">mp_f_freemode_01</Ped> <!-- Fire outfit (SCBA) -->
+			</Peds>
+			<NumPeds min="4" max="6" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>    <!-- Makes the unit eligible to be called as either Code 2, Code 3 or Pursuit backup. -->
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>Los Santos County Fire Department (EMS)</Name>
+		<ShortName>LSCoFD</ShortName>
+		<ScriptName>lscofd</ScriptName>	
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_LSCOFD</TextureName>
+		<Loadout>
+			<Name>Rescue Ambulance</Name>
+			<Vehicles>
+				<Vehicle chance="60" livery="4">SANDBULANCE</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="60" outfit="lscofd_emt">mp_m_freemode_01</Ped> <!-- EMT/Paramedic outfit (Any Variation) -->
+				<Ped chance="40" outfit="lscofd_emt">mp_f_freemode_01</Ped> <!-- EMT/Paramedic outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>	
+	<Agency>
+		<Name>Los Santos County Fire Department (Fire)</Name>
+		<ShortName>LSCoFD</ShortName>
+		<ScriptName>lscofd_fire</ScriptName>
+		<Parent>lscofd</Parent>
+		<Loadout>
+			<Name>Fire Truck</Name>
+			<Vehicles>
+				<Vehicle chance="100" livery="3" pax="5" pax_chance="100" extra_3="true" extra_11="true">FIRETRUK3</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="50" outfit="lscofd_fire.m_base">mp_m_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="10" outfit="lscofd_fr">mp_m_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="30" outfit="lscofd_fire.f_base">mp_f_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="10" outfit="lscofd_fr">mp_f_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+			</Peds>
+			<NumPeds min="4" max="4" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout>
+			<Name>Fire Truck (SCBA)</Name>
+			<Vehicles>
+				<Vehicle chance="100" livery="3" pax="5" pax_chance="100" extra_3="true" extra_11="true">FIRETRUK3</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="60" outfit="lscofd_fire.m_scba">mp_m_freemode_01</Ped> <!-- Fire outfit (Bunker pants) -->
+				<Ped chance="40" outfit="lscofd_fire.f_scba">mp_f_freemode_01</Ped> <!-- Fire outfit (Bunker pants) -->
+			</Peds>
+			<NumPeds min="4" max="6" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>Blaine County Fire Department (EMS)</Name>
+		<ShortName>BCFD</ShortName>
+		<ScriptName>bcfd</ScriptName>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_BCFD</TextureName>
+		<Loadout>
+			<Name>Ambulance Rescue</Name>
+			<Vehicles>
+				<Vehicle chance="60" livery="3">SANDBULANCE</Vehicle>
+				<Vehicle chance="60" livery="2">SANDBULANCE</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="60" outfit="bcfd_emt">mp_m_freemode_01</Ped> <!-- EMT/Paramedic outfit (Any Variation) -->
+				<Ped chance="40" outfit="bcfd_emt">mp_f_freemode_01</Ped> <!-- EMT/Paramedic outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>Blaine County Fire Department</Name>
+		<ShortName>BCFD</ShortName>
+		<ScriptName>bcfd_fire</ScriptName>
+		<Parent>bcfd</Parent>		
+		<Loadout>
+			<Name>Fire Truck</Name>
+			<Vehicles>
+				<Vehicle chance="100" livery="1" pax="5" pax_chance="100" extra_11="true">FIRETRUK2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="50" outfit="bcfd_fire.m_base">mp_m_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="10" outfit="bcfd_fr">mp_m_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="30" outfit="bcfd_fire.f_base">mp_f_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+				<Ped chance="10" outfit="bcfd_fr">mp_f_freemode_01</Ped> <!-- Fire outfit (Turnouts) -->
+			</Peds>
+			<NumPeds min="2" max="4" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+		<Loadout>
+			<Name>Fire Truck (SCBA)</Name>
+			<Vehicles>
+				<Vehicle chance="100" livery="1" pax="5" pax_chance="100" extra_11="true">FIRETRUK2</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="60" outfit="bcfd_fire.m_scba">mp_m_freemode_01</Ped> <!-- Fire outfit (SCBA) -->
+				<Ped chance="40" outfit="bcfd_fire.f_scba">mp_f_freemode_01</Ped> <!-- Fire outfit (SCBA) -->
+			</Peds>
+			<NumPeds min="4" max="6" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>    <!-- Makes the unit eligible to be called as either Code 2, Code 3 or Pursuit backup. -->
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>Medical Response San Andreas</Name>
+		<ShortName>MRSA</ShortName>
+		<ScriptName>mrsa</ScriptName>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_MRSA</TextureName>
+		<Loadout>
+			<Name>Ambulance</Name>
+			<Vehicles>
+				<Vehicle livery="0">ambulance</Vehicle>
+				<Vehicle chance="60" livery="5">SANDBULANCE</Vehicle>
+			</Vehicles>
+			<Peds>
+				<Ped chance="60" outfit="mrsa_emt">mp_m_freemode_01</Ped> <!-- EMT/Paramedic outfit (Any Variation) -->
+				<Ped chance="40" outfit="mrsa_emt">mp_f_freemode_01</Ped> <!-- EMT/Paramedic outfit (Any Variation) -->
+			</Peds>
+			<NumPeds min="2" max="2" />
+			<Flags>
+				<Flag>RespondsAsBackup</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<!-- The following agencies do not respond as backup and are only used for the ped/vehicle selection when going on duty. -->
+		<Agency>
+		<Name>Drug Observation Agency</Name>
+		<ShortName>DOA</ShortName>
+		<ScriptName>doa</ScriptName>
+		<Inventory>default</Inventory>
+		<BadgeModel>prop_doa_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_DOA</TextureName>
+		<Loadout>
+			<Name>Agents</Name>
+				<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="20" outfit="doa_suit" inventory="detective_eup">mp_m_freemode_01</Ped> 
+				<Ped chance="20" outfit="doa_formal" inventory="detective_eup">mp_m_freemode_01</Ped>
+				<Ped chance="30" outfit="doa_windbreaker" inventory="detective_eup">mp_m_freemode_01</Ped>
+ 					
+				<!-- 30% chance of female peds --> 
+				<Ped chance="5" outfit="doa_suit" inventory="detective_eup">mp_f_freemode_01</Ped> 
+				<Ped chance="5" outfit="doa_formal" inventory="detective_eup">mp_f_freemode_01</Ped>
+				<Ped chance="20" outfit="doa_windbreaker" inventory="detective_eup">mp_f_freemode_01</Ped>
+				</Peds>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>San Andreas State Prison Authority</Name>
+		<ShortName>SASPA</ShortName>
+		<ScriptName>saspa</ScriptName>
+		<Inventory>patrol</Inventory>
+		<BadgeModel>prop_saspa_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_SASPA</TextureName>
+		<Loadout>
+			<Name>Corrections</Name>
+			<Vehicles>
+				<Vehicle chance="30" livery="1" pax="1" pax_chance="100">SADCRNSCOUT</Vehicle>
+				<Vehicle chance="10" livery="1" pax="1" pax_chance="100">SADCRRUMPO</Vehicle>
+				<Vehicle chance="10" livery="1" pax="1" pax_chance="100">SADCRSTANIER</Vehicle>
+				<Vehicle chance="30" livery="1" pax="1" pax_chance="100">SADCRTORRENCE</Vehicle>
+				<Vehicle chance="20" livery="1" pax="1" pax_chance="100">SADCRTORRSLICK</Vehicle>
+			</Vehicles>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="35" outfit="saspa_class_b.m_armed" inventory="patrolstun_eup">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="35" outfit="saspa_class_c.m_armed" inventory="patrolstun_eup">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				
+				<!-- 30% chance of female peds -->
+				<Ped chance="15" outfit="saspa_class_b.f_armed" inventory="patrolstun_eup">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="15" outfit="saspa_class_c.f_armed" inventory="patrolstun_eup">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				
+				<!-- For outfits selection -->
+				<Ped chance="0" outfit="saspa_class_a">mp_m_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="0" outfit="saspa_class_b">mp_m_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="0" outfit="saspa_class_c">mp_m_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="0" outfit="saspa_jumpsuit">mp_m_freemode_01</Ped> <!-- Jumpsuit (Base) -->
+				<Ped chance="0" outfit="saspa_class_a">mp_f_freemode_01</Ped> <!-- Class A outfit (Base) -->
+				<Ped chance="0" outfit="saspa_class_b">mp_f_freemode_01</Ped> <!-- Class B outfit (Base) -->
+				<Ped chance="0" outfit="saspa_class_c">mp_f_freemode_01</Ped> <!-- Class C outfit (Base) -->
+				<Ped chance="0" outfit="saspa_jumpsuit">mp_f_freemode_01</Ped> <!-- Jumpsuit (Base) -->
+			</Peds>
+			<NumPeds min="1" max="2" />
+			<Flags>
+				<Flag>SpawnsAmbiently</Flag>
+			</Flags>
+		</Loadout>
+	</Agency>
+	<Agency>
+		<Name>International Affairs Agency</Name>
+		<ShortName>IAA</ShortName>
+		<ScriptName>iaa</ScriptName>
+		<Inventory>default</Inventory>
+		<BadgeModel>prop_iaa_badge</BadgeModel>
+		<TextureDictionary>eup_agency</TextureDictionary>
+		<TextureName>EUP_IAA</TextureName>
+		<Loadout>
+			<Name>Agents</Name>
+			<Peds>
+				<!-- 70% chance of male peds -->
+				<Ped chance="35" outfit="iaa_suit" inventory="detective_eup">mp_m_freemode_01</Ped> 
+				<Ped chance="35" outfit="iaa_casual" inventory="detective_eup">mp_m_freemode_01</Ped>
+ 					
+				<!-- 30% chance of female peds --> 
+				<Ped chance="15" outfit="iaa_suit" inventory="detective_eup">mp_f_freemode_01</Ped> 
+				<Ped chance="15" outfit="iaa_casual" inventory="detective_eup">mp_f_freemode_01</Ped>
+			</Peds>
+		</Loadout>
+	</Agency>
+</Agencies>

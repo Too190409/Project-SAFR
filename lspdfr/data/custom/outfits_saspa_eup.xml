@@ -1,0 +1,372 @@
+<Outfits>
+	<Outfit>
+		<Name>SASPA Class A</Name>
+		<ScriptName>saspa_class_a</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="4" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="20" texture="8" />
+					<!--hand-->
+					<Component id="5" drawable="15" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="18" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="79" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="0" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="31" texture="9" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="3" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="20" texture="8" />
+					<!--hand-->
+					<Component id="5" drawable="15" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="18" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="79" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="0" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="31" texture="9" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>SASPA Class B</Name>
+		<ScriptName>saspa_class_b</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="4" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="16" texture="9" />
+					<!--hand-->
+					<Component id="5" drawable="15" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="18" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="79" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="0" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="30" texture="9" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_belt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="8" drawable="40" texture="0" />				
+					<Component id="9" drawable="13" texture="0" />					
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Armed Officer</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_armed</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="5" drawable="66" texture="2" />		
+					<Component id="7" drawable="2" texture="0" />						
+					<Component id="8" drawable="45" texture="1" />		
+					<Component id="9" drawable="25" texture="8" />						
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="3" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="16" texture="9" />
+					<!--hand-->
+					<Component id="5" drawable="15" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="18" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="79" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="0" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="30" texture="9" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_belt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="8" drawable="40" texture="0" />				
+					<Component id="9" drawable="13" texture="0" />						
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Armed Officer</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_armed</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="5" drawable="66" texture="2" />		
+					<Component id="7" drawable="2" texture="0" />						
+					<Component id="8" drawable="45" texture="1" />		
+					<Component id="9" drawable="25" texture="8" />	
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>SASPA Class C</Name>
+		<ScriptName>saspa_class_c</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="11" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="16" texture="9" />
+					<!--hand-->
+					<Component id="5" drawable="15" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="18" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="79" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="0" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="29" texture="9" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_belt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="8" drawable="40" texture="0" />				
+					<Component id="9" drawable="13" texture="2" />					
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Armed Officer</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_armed</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<Component id="5" drawable="66" texture="2" />		
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="45" texture="1" />		
+					<Component id="9" drawable="25" texture="8" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="11" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="16" texture="9" />
+					<!--hand-->
+					<Component id="5" drawable="15" texture="0" />
+					<!--feet-->
+					<Component id="6" drawable="18" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="79" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="0" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="29" texture="9" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_belt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="8" drawable="40" texture="0" />				
+					<Component id="9" drawable="13" texture="0" />					
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>Armed Officer</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_armed</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<Component id="5" drawable="66" texture="2" />		
+					<Component id="7" drawable="2" texture="0" />
+					<Component id="8" drawable="45" texture="1" />		
+					<Component id="9" drawable="25" texture="8" />
+				</Components>
+			</Variation>
+		</Variations>
+	</Outfit>
+	<Outfit>
+		<Name>SASPA Jumpsuit</Name>
+		<ScriptName>saspa_jumpsuit</ScriptName>
+		<Variations>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<ScriptName>m_base</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="4" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="17" texture="9" />
+					<!--hand-->
+					<Component id="5" drawable="29" texture="5" />
+					<!--feet-->
+					<Component id="6" drawable="18" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="39" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="0" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="39" texture="2" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>CRT</Name>
+				<Base>m_base</Base>
+				<ScriptName>m_crt</ScriptName>
+				<Gender>male</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="60" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="17" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="26" texture="2" />
+					<!--task-->
+					<Component id="9" drawable="27" texture="0" /> 
+					<!--jbib-->
+					<Component id="11" drawable="47" texture="0" />
+				</Components>
+				<Props>	
+					<Prop id="0" drawable="44" texture="1" /><!--p_head-->
+				</Props>			   													
+			</Variation>
+			<Variation>
+				<Name>Correctional Officer</Name>
+				<ScriptName>f_base</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="0" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="3" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="17" texture="9" />
+					<!--hand-->
+					<Component id="5" drawable="29" texture="5" />
+					<!--feet-->
+					<Component id="6" drawable="18" texture="0" />
+					<!--teef-->
+					<Component id="7" drawable="0" texture="0" />
+					<!--accs-->
+					<Component id="8" drawable="39" texture="0" />
+					<!--task-->
+					<Component id="9" drawable="0" texture="0" />
+					<!--decl-->
+					<Component id="10" drawable="0" texture="0" />
+					<!--jbib-->
+					<Component id="11" drawable="39" texture="2" />
+				</Components>
+			</Variation>
+			<Variation>
+				<Name>CRT</Name>
+				<Base>f_base</Base>
+				<ScriptName>f_crt</ScriptName>
+				<Gender>female</Gender>
+				<Components>
+					<!--berd-->
+					<Component id="1" drawable="60" texture="0" />
+					<!--uppr-->
+					<Component id="3" drawable="18" texture="0" />
+					<!--lowr-->
+					<Component id="4" drawable="26" texture="2" />
+					<!--task-->
+					<Component id="9" drawable="27" texture="0" /> 
+					<!--jbib-->
+					<Component id="11" drawable="46" texture="0" />
+				</Components>
+				<Props>		
+					<Prop id="0" drawable="44" texture="1" /> <!--p_head-->
+				</Props>
+			</Variation>			  		   
+		</Variations>
+	</Outfit>
+</Outfits>	
