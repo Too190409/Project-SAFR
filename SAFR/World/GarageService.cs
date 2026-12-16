@@ -28,7 +28,7 @@ namespace SAFR.World
             if (!model.Request(10000) || !model.IsLoaded)
                 throw new InvalidOperationException("Vehicle model '" + vehicleName + "' could not be loaded.");
 
-            Vehicle vehicle = World.CreateVehicle(model, new Vector3(
+            Vehicle vehicle = GTA.World.CreateVehicle(model, new Vector3(
                 spawn.Position.X, spawn.Position.Y, spawn.Position.Z));
             model.MarkAsNoLongerNeeded();
 
