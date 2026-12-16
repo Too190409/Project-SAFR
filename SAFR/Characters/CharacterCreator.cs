@@ -39,8 +39,6 @@ namespace SAFR.Characters
 
         public void Shutdown()
         {
-            if (Game.Player.Character.Exists())
-                Function.Call(Hash.FREEZE_ENTITY_POSITION, Game.Player.Character.Handle, false);
             _menu.Visible = false;
             StopPreviewCamera();
             if (Game.Player.Character.Exists())
@@ -300,6 +298,8 @@ namespace SAFR.Characters
         {
             _menu.Visible = false;
             StopPreviewCamera();
+            if (Game.Player.Character.Exists())
+                Function.Call(Hash.FREEZE_ENTITY_POSITION, Game.Player.Character.Handle, false);
             _isOpen = false;
             _character = null;
         }
