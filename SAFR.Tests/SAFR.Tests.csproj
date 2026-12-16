@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../SAFR/World/LspdfrStationCatalog.cs" Link="World/LspdfrStationCatalog.cs" />
+    <Compile Include="../SAFR/Characters/DutyProfileState.cs" Link="Characters/DutyProfileState.cs" />
     <Compile Include="../SAFR/Characters/CharacterData.cs" Link="Characters/CharacterData.cs" />
     <Compile Include="../SAFR/Characters/CharacterProfileState.cs" Link="Characters/CharacterProfileState.cs" />
     <Compile Include="../SAFR/Characters/OutfitPreset.cs" Link="Characters/OutfitPreset.cs" />
