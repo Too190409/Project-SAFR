@@ -51,7 +51,8 @@ namespace SAFR.Characters
                 Gender = gender,
                 Model = gender == CharacterGender.Female ? "mp_f_freemode_01" : "mp_m_freemode_01",
                 DateOfBirth = new DateTime(1995, 1, 1),
-                Agency = "LSPD"
+                Agency = "LSPD",
+                Cash = 5000
             };
 
             _repository.Save(character);
