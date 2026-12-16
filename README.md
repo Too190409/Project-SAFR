@@ -34,7 +34,7 @@ SAFR is under active development and is **not a release build**.
 - [x] Clothing/prop preview, purchase, character wallet and XML outfit presets
 - [x] Save, update and delete outfit presets per character
 - [x] Clothing-store map blips for all 14 vanilla stores
-- [x] Configurable agency map blips loaded from agency.xml and Custom/agency.xml
+- [x] LSPDFR-compatible agency and station XML readers for agency map blips
 - [ ] Clothing thumbnail previews, branded item catalogs and store-tier pricing
 - [ ] Duty, stations, uniforms, inventory, backup and callout systems
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
@@ -65,8 +65,10 @@ GTA V/
         ├── audio/
         ├── Data/
         │   ├── agency.xml
+        │   ├── stations.xml
         │   └── Custom/
-        │       └── agency.xml (optional override/additions)
+        │       ├── agency_*.xml
+        │       └── stations_*.xml
         └── Logs/
 ```
 
@@ -85,17 +87,9 @@ Store interaction coordinates are based on [GTATools' business location database
 
 ## Agency map blips
 
-Agency blips are loaded at startup from `scripts/SAFR/Data/agency.xml`. Additional entries or overrides can be placed in `scripts/SAFR/Data/Custom/agency.xml`; custom entries with the same `id` replace the base entry. Each `<Agency>` supports `id`, `name`, `x`, `y`, and `z` attributes (or matching child elements). Coordinates are GTA world coordinates, not latitude/longitude.
+SAFR uses the LSPDFR 0.4 XML layout. Agency definitions are read from `Data/agency.xml` and matching `Data/Custom/agency*.xml` files. Station locations and coordinates are read from `Data/stations.xml` and matching `Data/Custom/stations*.xml` files. The station's `Agency` value is matched to the agency's `ScriptName`; each station blip uses the station's `Name` and `Position`. Custom entries with the same `ScriptName` override base entries.
 
-Example:
-
-```xml
-<Agencies>
-  <Agency id="lspd_mission_row" name="Mission Row Police Department" x="441.2" y="-981.9" z="30.7" />
-</Agencies>
-```
-
-The base `agency.xml` is an empty template so SAFR does not invent station locations. Agency blips use a police-station icon and are short-range. Invalid entries are skipped and logged.
+This separation follows LSPDFR's schema: `agency.xml` defines the organization, while `stations.xml` defines station `Position` and `Heading`. SAFR accepts the standard comma-separated XYZ Position string, including LSPDFR's optional `f` suffix. See `SAFR/Data/Custom/README.md` for examples.
 
 ## Character data
 
