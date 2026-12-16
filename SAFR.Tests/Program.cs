@@ -425,7 +425,15 @@ internal static class Program
         {
             FirstName = "Uniform",
             LastName = "Test",
-            DutyUniform = new CharacterClothing()
+            DutyUniform = new CharacterClothing(),
+            ProfileState = new CharacterProfileState
+            {
+                InventoryPreset = "swat",
+                Weapons = new System.Collections.Generic.List<OwnedWeaponData>
+                {
+                    new OwnedWeaponData { WeaponHash = "WEAPON_CARBINERIFLE", Ammo = 120, Equipped = true }
+                }
+            }
         };
         current.Clothing.Components[11] = new VariationData { Id = 11, Drawable = 7, Texture = 2, Palette = 0 };
         current.DutyUniform.Components[11] = new VariationData { Id = 11, Drawable = 3, Texture = 1, Palette = 0 };
@@ -437,6 +445,12 @@ internal static class Program
         Assert(roundTrip.DutyUniform.Components[11].Drawable == 3, "Duty uniform did not survive XML round-trip.");
         Assert(roundTrip.Clothing.Components[11].Drawable != roundTrip.DutyUniform.Components[11].Drawable,
             "Duty uniform must remain separate from off-duty clothing.");
+        Assert(roundTrip.ProfileState.InventoryPreset == "swat" &&
+               roundTrip.ProfileState.Weapons.Count == 1 &&
+               roundTrip.ProfileState.Weapons[0].WeaponHash == "WEAPON_CARBINERIFLE" &&
+               roundTrip.ProfileState.Weapons[0].Ammo == 120 &&
+               roundTrip.ProfileState.Weapons[0].Equipped,
+            "Selected inventory and SAFR-owned weapon state did not survive XML round-trip.");
     }
 
     private static void Assert(bool condition, string message)
