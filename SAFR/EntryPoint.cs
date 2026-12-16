@@ -2,6 +2,7 @@ using System;
 using System.Windows.Forms;
 using GTA;
 using GTA.UI;
+using Screen = GTA.UI.Screen;
 using LemonUI;
 using LemonUI.Menus;
 using SAFR.Characters;
