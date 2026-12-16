@@ -132,7 +132,7 @@ namespace SAFR.Characters
             Add("Overlay Style", "Cycle style; 255 means no overlay.", () =>
             {
                 var overlay = GetOverlay(_overlayIndex);
-                overlay.Value = overlay.Value >= 30 || overlay.Value == 255 ? 0 : overlay.Value + 1;
+                int styleCount = Function.Call<int>(Hash._GET_NUM_HEAD_OVERLAY_VALUES, _overlayIndex);\n                overlay.Value = styleCount <= 0 || overlay.Value >= styleCount - 1 || overlay.Value == 255 ? 0 : overlay.Value + 1;
                 Preview();
                 Notify("Overlay " + _overlayIndex + " style: " + (overlay.Value == 255 ? "None" : overlay.Value.ToString()));
             });
@@ -146,19 +146,19 @@ namespace SAFR.Characters
             Add("Hair Style", "Cycle available hair drawable indices.", () =>
             {
                 var hair = Hair;
-                hair.Drawable = Next(hair.Drawable, 0, Math.Max(0, Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, 2) - 1));
+                int hairCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, 2);\n                hair.Drawable = Next(hair.Drawable, 0, Math.Max(0, hairCount - 1));
                 Preview();
                 Notify("Hair drawable: " + hair.Drawable);
             });
             Add("Hair Color", "Cycle hair color palette.", () =>
             {
-                Hair.Color = Next(Hair.Color, 0, 63);
+                Hair.Color = Next(Hair.Color, 0, Math.Max(0, Function.Call<int>(Hash._GET_NUM_HAIR_COLORS) - 1));
                 Preview();
                 Notify("Hair color: " + Hair.Color);
             });
             Add("Hair Highlight", "Cycle hair highlight palette.", () =>
             {
-                Hair.Highlight = Next(Hair.Highlight, 0, 63);
+                Hair.Highlight = Next(Hair.Highlight, 0, Math.Max(0, Function.Call<int>(Hash._GET_NUM_HAIR_COLORS) - 1));
                 Preview();
                 Notify("Hair highlight: " + Hair.Highlight);
             });
