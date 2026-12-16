@@ -243,19 +243,73 @@ namespace SAFR.Characters
             }
         }
 
-        private static void ResolveBaseVariations(IEnumerable<UniformDefinition> definitions)
+        private sealed class VariationReference
         {
-            var all = definitions.SelectMany(o => o.Variations.Select(v => new { Outfit = o, Variation = v })).ToList();
-            foreach (var item in all)
-                Resolve(item.Outfit, item.Variation, all);
+            public UniformDefinition Outfit { get; set; }
+            public UniformVariation Variation { get; set; }
         }
 
-        private static bool Resolve(
-            UniformDefinition outfit,
-            UniformVariation variation,
-            IList<dynamic> unused)
+        private static void ResolveBaseVariations(IEnumerable<UniformDefinition> definitions)
         {
-            return variation.IsResolved;
+            var all = definitions.SelectMany(o => o.Variations.Select(v =>
+                new VariationReference { Outfit = o, Variation = v })).ToList();
+
+            foreach (VariationReference item in all)
+                Resolve(item, all);
+        }
+
+        private static bool Resolve(VariationReference item, IList<VariationReference> all)
+        {
+            UniformVariation variation = item.Variation;
+            if (variation.IsResolved)
+                return true;
+            if (variation.IsResolving)
+            {
+                SAFRLogger.Warn("Circular base reference detected for uniform variation '" + variation.Name + "'.");
+                return false;
+            }
+
+            variation.IsResolving = true;
+            if (!string.IsNullOrWhiteSpace(variation.BaseReference))
+            {
+                string reference = variation.BaseReference.Trim();
+                VariationReference parent = all.FirstOrDefault(x =>
+                    string.Equals(x.Variation.ScriptName, reference, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(x.Outfit.ScriptName + "." + x.Variation.ScriptName,
+                        reference, StringComparison.OrdinalIgnoreCase));
+
+                if (parent == null || !Resolve(parent, all))
+                {
+                    variation.IsResolving = false;
+                    SAFRLogger.Warn("Could not resolve base variation '" + reference +
+                        "' for '" + item.Outfit.ScriptName + "." + variation.ScriptName + "'.");
+                    return false;
+                }
+
+                CharacterClothing merged = DutyProfileState.Clone(parent.Variation.Clothing);
+                for (int i = 0; i < variation.Clothing.Components.Length; i++)
+                    if (variation.Clothing.Components[i] != null)
+                        merged.Components[i] = ClonePart(variation.Clothing.Components[i]);
+                for (int i = 0; i < variation.Clothing.Props.Length; i++)
+                    if (variation.Clothing.Props[i] != null)
+                        merged.Props[i] = ClonePart(variation.Clothing.Props[i]);
+                variation.Clothing = merged;
+            }
+
+            variation.IsResolving = false;
+            variation.IsResolved = true;
+            return true;
+        }
+
+        private static VariationData ClonePart(VariationData part)
+        {
+            return new VariationData
+            {
+                Id = part.Id,
+                Drawable = part.Drawable,
+                Texture = part.Texture,
+                Palette = part.Palette
+            };
         }
 
         private static string GetAgencyFromFileName(string path)
