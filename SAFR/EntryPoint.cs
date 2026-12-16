@@ -328,10 +328,14 @@ namespace SAFR
                     {
                         try
                         {
+                            bool agencyChanged = !string.Equals(character.Agency, selected.ScriptName, StringComparison.OrdinalIgnoreCase);
                             character.Agency = selected.ScriptName;
+                            if (agencyChanged)
+                                character.DutyUniform = null;
                             _characters.Save(character);
                             Screen.ShowSubtitle("~g~SAFR~s~: Agency set to " + selected.Name + ".", 3500);
                             _agencyMenu.Visible = false;
+                            _characterMenu.Visible = true;
                         }
                         catch (Exception ex)
                         {
@@ -344,7 +348,7 @@ namespace SAFR
             }
 
             var back = new NativeItem("Back", "Return to character management.");
-            back.Activated += (sender, args) => _agencyMenu.Visible = false;
+            back.Activated += (sender, args) => { _agencyMenu.Visible = false; _characterMenu.Visible = true; };
             _agencyMenu.Add(back);
             _characterMenu.Visible = false;
             _agencyMenu.Visible = true;
