@@ -121,7 +121,7 @@ namespace SAFR.Clothing
                 return;
             }
 
-            if (_editorMenu.Visible || _clothingMenu.Visible || _propsMenu.Visible || (_presetMenu != null && _presetMenu.Visible))
+            if (_editorMenu.Visible || _clothingMenu.Visible || _propsMenu.Visible || _presetMenu.Visible || _presetActionMenu.Visible)
                 return;
 
             if (_nearbyStore == null)
