@@ -200,30 +200,66 @@ namespace SAFR.Clothing
             for (int i = 0; i < ComponentNames.Length; i++)
             {
                 int component = i;
-                AddEditorAction(_clothingMenu, ComponentNames[component], "Select this clothing component.", () =>
+                var categoryMenu = new NativeMenu("SAFR", ComponentNames[component].ToUpperInvariant(),
+                    "Browse " + ComponentNames[component].ToLowerInvariant() + " variations.");
+                AddEditorAction(categoryMenu, "Previous Style", "Preview the previous clothing drawable.", () =>
                 {
                     _componentIndex = component;
-                    Notify("Selected: " + ComponentNames[_componentIndex]);
+                    ChangeComponentDrawable(-1);
                 });
+                AddEditorAction(categoryMenu, "Next Style", "Preview the next clothing drawable.", () =>
+                {
+                    _componentIndex = component;
+                    ChangeComponentDrawable(1);
+                });
+                AddEditorAction(categoryMenu, "Previous Texture", "Preview the previous texture variation.", () =>
+                {
+                    _componentIndex = component;
+                    ChangeComponentTexture(-1);
+                });
+                AddEditorAction(categoryMenu, "Next Texture", "Preview the next texture variation.", () =>
+                {
+                    _componentIndex = component;
+                    ChangeComponentTexture(1);
+                });
+                _clothingMenu.AddSubMenu(categoryMenu);
+                _pool.Add(categoryMenu);
             }
-            AddEditorAction(_clothingMenu, "Previous Clothing", "Preview the previous drawable.", () => ChangeComponentDrawable(-1));
-            AddEditorAction(_clothingMenu, "Next Clothing", "Preview the next drawable.", () => ChangeComponentDrawable(1));
-            AddEditorAction(_clothingMenu, "Previous Texture", "Preview the previous texture.", () => ChangeComponentTexture(-1));
-            AddEditorAction(_clothingMenu, "Next Texture", "Preview the next texture.", () => ChangeComponentTexture(1));
 
             for (int i = 0; i < PropNames.Length; i++)
             {
                 int prop = i;
-                AddEditorAction(_propsMenu, PropNames[prop], "Select this accessory slot.", () =>
+                var propMenu = new NativeMenu("SAFR", PropNames[prop].ToUpperInvariant(),
+                    "Browse " + PropNames[prop].ToLowerInvariant() + " variations.");
+                AddEditorAction(propMenu, "Remove Accessory", "Remove this accessory from your character.", () =>
                 {
                     _propIndex = prop;
-                    Notify("Selected prop: " + PropNames[_propIndex]);
+                    Function.Call(Hash.CLEAR_PED_PROP, Game.Player.Character.Handle, prop);
+                    Notify(PropNames[prop] + " removed.");
                 });
+                AddEditorAction(propMenu, "Previous Style", "Preview the previous accessory drawable.", () =>
+                {
+                    _propIndex = prop;
+                    ChangePropDrawable(-1);
+                });
+                AddEditorAction(propMenu, "Next Style", "Preview the next accessory drawable.", () =>
+                {
+                    _propIndex = prop;
+                    ChangePropDrawable(1);
+                });
+                AddEditorAction(propMenu, "Previous Texture", "Preview the previous texture variation.", () =>
+                {
+                    _propIndex = prop;
+                    ChangePropTexture(-1);
+                });
+                AddEditorAction(propMenu, "Next Texture", "Preview the next texture variation.", () =>
+                {
+                    _propIndex = prop;
+                    ChangePropTexture(1);
+                });
+                _propsMenu.AddSubMenu(propMenu);
+                _pool.Add(propMenu);
             }
-            AddEditorAction(_propsMenu, "Previous Prop", "Preview the previous prop drawable.", () => ChangePropDrawable(-1));
-            AddEditorAction(_propsMenu, "Next Prop", "Preview the next prop drawable.", () => ChangePropDrawable(1));
-            AddEditorAction(_propsMenu, "Previous Prop Texture", "Preview the previous prop texture.", () => ChangePropTexture(-1));
-            AddEditorAction(_propsMenu, "Next Prop Texture", "Preview the next prop texture.", () => ChangePropTexture(1));
 
             _editorMenu.AddSubMenu(_clothingMenu);
             _editorMenu.AddSubMenu(_propsMenu);
