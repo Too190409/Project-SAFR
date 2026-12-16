@@ -637,7 +637,7 @@ namespace SAFR.Clothing
                 try
                 {
                     CharacterClothing current = _outfits.CaptureCurrent(Game.Player.Character);
-                    if (!ClothingMatches(character.Clothing, current))
+                    if (!ClothingMatches(DutyProfileState.GetOutfit(character, _duty.IsOnDutyFor(character)), current))
                     {
                         Notify("Buy your clothing changes before updating a saved preset.");
                         return;
