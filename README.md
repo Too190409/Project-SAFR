@@ -33,6 +33,8 @@ SAFR is under active development and is **not a release build**.
 - [x] Clothing-store proximity interaction at the 14 standard vanilla shops
 - [x] Clothing/prop preview, purchase, character wallet and XML outfit presets
 - [x] Save, update and delete outfit presets per character
+- [x] Clothing-store map blips for all 14 vanilla stores
+- [x] Configurable agency map blips loaded from agency.xml and Custom/agency.xml
 - [ ] Clothing thumbnail previews, branded item catalogs and store-tier pricing
 - [ ] Duty, stations, uniforms, inventory, backup and callout systems
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
@@ -62,7 +64,9 @@ GTA V/
         ├── callouts/
         ├── audio/
         ├── Data/
+        │   ├── agency.xml
         │   └── Custom/
+        │       └── agency.xml (optional override/additions)
         └── Logs/
 ```
 
@@ -77,6 +81,21 @@ Store prices and interaction range can be adjusted in `scripts/SAFR/settings.ini
 Outfit presets are stored inside each character XML file. Buy Clothing previews components and props; Purchase Outfit commits the current appearance and charges $50 for each changed clothing component and $25 for each changed prop. Save Clothing stores a named preset. Update Clothing opens saved presets with **Wear Outfit** and **Update From Current Outfit** actions. Delete Clothing removes the selected preset. Clothing editing has intentionally been moved out of Character Creator so new officers begin in the default freemode outfit.
 
 Store interaction coordinates are based on [GTATools' business location database](https://gtatools.net/tools/maps/business-location-db) and [GTA PRO's clothing-store list](https://gtapro.io/gta5/clothing-stores); locations are approximate interaction points and need in-game positioning validation.
+
+
+## Agency map blips
+
+Agency blips are loaded at startup from `scripts/SAFR/Data/agency.xml`. Additional entries or overrides can be placed in `scripts/SAFR/Data/Custom/agency.xml`; custom entries with the same `id` replace the base entry. Each `<Agency>` supports `id`, `name`, `x`, `y`, and `z` attributes (or matching child elements). Coordinates are GTA world coordinates, not latitude/longitude.
+
+Example:
+
+```xml
+<Agencies>
+  <Agency id="lspd_mission_row" name="Mission Row Police Department" x="441.2" y="-981.9" z="30.7" />
+</Agencies>
+```
+
+The base `agency.xml` is an empty template so SAFR does not invent station locations. Agency blips use a police-station icon and are short-range. Invalid entries are skipped and logged.
 
 ## Character data
 
