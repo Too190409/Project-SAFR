@@ -169,7 +169,8 @@ internal static class Program
                 "Optional SAFR interaction points must remain absent when omitted.");
 
             TestCharacterSchemaMigration(root);
-            Console.WriteLine("PASS: station XML parser and character persistence regression tests.");
+            TestDutyProfileIsolation();
+            Console.WriteLine("PASS: station XML, character persistence and duty profile regression tests.");
             return 0;
         }
         catch (Exception ex)
@@ -182,6 +183,37 @@ internal static class Program
             try { if (Directory.Exists(root)) Directory.Delete(root, true); }
             catch { }
         }
+    }
+
+    private static void TestDutyProfileIsolation()
+    {
+        var character = new CharacterData
+        {
+            FirstName = "Duty",
+            LastName = "Isolation",
+            Clothing = new CharacterClothing()
+        };
+        character.Clothing.Components[11] = new VariationData { Id = 11, Drawable = 12, Texture = 1 };
+
+        Assert(DutyProfileState.EnsureDutyUniform(character), "First duty activation should create a uniform snapshot.");
+        Assert(!DutyProfileState.EnsureDutyUniform(character), "Existing duty uniform must not be overwritten.");
+        Assert(character.DutyUniform.Components[11].Drawable == 12, "Initial duty uniform should clone the civilian outfit.");
+        Assert(!ReferenceEquals(character.Clothing, character.DutyUniform), "Civilian and duty outfits must be separate objects.");
+
+        var dutyOutfit = DutyProfileState.Clone(character.DutyUniform);
+        dutyOutfit.Components[11].Drawable = 4;
+        DutyProfileState.SetOutfit(character, true, dutyOutfit);
+        Assert(character.DutyUniform.Components[11].Drawable == 4, "On-duty outfit changes must update DutyUniform.");
+        Assert(character.Clothing.Components[11].Drawable == 12, "On-duty outfit changes must not overwrite civilian clothing.");
+
+        var civilianOutfit = DutyProfileState.Clone(character.Clothing);
+        civilianOutfit.Components[11].Drawable = 9;
+        DutyProfileState.SetOutfit(character, false, civilianOutfit);
+        Assert(character.Clothing.Components[11].Drawable == 9, "Off-duty outfit changes must update Clothing.");
+        Assert(character.DutyUniform.Components[11].Drawable == 4, "Off-duty outfit changes must not overwrite DutyUniform.");
+        Assert(DutyProfileState.GetOutfit(character, true).Components[11].Drawable == 4 &&
+               DutyProfileState.GetOutfit(character, false).Components[11].Drawable == 9,
+            "Active outfit resolution returned the wrong profile outfit.");
     }
 
     private static void TestCharacterSchemaMigration(string root)
