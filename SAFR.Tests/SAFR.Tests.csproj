@@ -7,6 +7,12 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="../lspdfr/data/**/*.xml">
+      <Link>LSPDFR/data/%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
     <Compile Include="../SAFR/World/LspdfrStationCatalog.cs" Link="World/LspdfrStationCatalog.cs" />
     <Compile Include="../SAFR/Characters/UniformCatalog.cs" Link="Characters/UniformCatalog.cs" />
     <Compile Include="../SAFR/Characters/DutyProfileState.cs" Link="Characters/DutyProfileState.cs" />
