@@ -400,7 +400,8 @@ namespace SAFR
 
             try
             {
-                ArmoryResult result = _armory.Issue(Game.Player.Character, inventory);
+                ArmoryResult result = _armory.Issue(Game.Player.Character, inventory,
+                    character.ProfileState == null ? null : character.ProfileState.Weapons);
                 if (character.ProfileState == null)
                     character.ProfileState = new CharacterProfileState();
                 character.ProfileState.InventoryPreset = inventory.ScriptName;
@@ -452,7 +453,8 @@ namespace SAFR
                     {
                         try
                         {
-                            ArmoryResult result = _armory.Issue(Game.Player.Character, selected);
+                            ArmoryResult result = _armory.Issue(Game.Player.Character, selected,
+                                character.ProfileState == null ? null : character.ProfileState.Weapons);
                             if (character.ProfileState == null)
                                 character.ProfileState = new CharacterProfileState();
                             character.ProfileState.InventoryPreset = selected.ScriptName;
