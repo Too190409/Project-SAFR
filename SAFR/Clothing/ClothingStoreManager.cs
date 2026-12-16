@@ -1,0 +1,389 @@
+using System;
+using System.Linq;
+using System.Windows.Forms;
+using GTA;
+using GTA.Native;
+using GTA.UI;
+using LemonUI;
+using LemonUI.Menus;
+using SAFR.Characters;
+using SAFR.Core;
+
+namespace SAFR.Clothing
+{
+    internal sealed class ClothingStoreManager
+    {
+        private const float InteractionRadius = 2.0f;
+        private const int OutfitPurchasePrice = 250;
+
+        private static readonly string[] ComponentNames =
+        {
+            "Face / Mask", "Hair", "Arms", "Legs", "Bags", "Shoes",
+            "Accessories", "Undershirt", "Body / Torso", "Armor", "Decals", "Top"
+        };
+
+        private readonly ObjectPool _pool;
+        private readonly CharacterService _characters;
+        private readonly OutfitService _outfits;
+        private readonly NativeMenu _storeMenu;
+        private readonly NativeMenu _editorMenu;
+        private NativeMenu _presetMenu;
+        private ClothingStoreLocation _nearbyStore;
+        private CharacterClothing _originalClothing;
+        private int _componentIndex = 11;
+        private int _propIndex;
+        private int _lastPromptTick;
+        private bool _editorOpen;
+
+        public ClothingStoreManager(ObjectPool pool, CharacterService characters)
+        {
+            _pool = pool ?? throw new ArgumentNullException(nameof(pool));
+            _characters = characters ?? throw new ArgumentNullException(nameof(characters));
+            _outfits = new OutfitService(characters);
+
+            _storeMenu = new NativeMenu("SAFR", "CLOTHING STORE", "Choose what you want to do.");
+            _editorMenu = new NativeMenu("SAFR", "BUY CLOTHING", "Preview clothing and accessories before purchase.");
+            BuildStoreMenu();
+            BuildEditorMenu();
+            _pool.Add(_storeMenu);
+            _pool.Add(_editorMenu);
+        }
+
+        public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || (_presetMenu != null && _presetMenu.Visible);
+
+        public void Update()
+        {
+            if (Game.IsPaused || _editorOpen || IsOpen)
+                return;
+
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null || !Game.Player.Character.Exists())
+            {
+                _nearbyStore = null;
+                return;
+            }
+
+            var playerPosition = Game.Player.Character.Position;
+            _nearbyStore = ClothingStoreCatalog.All
+                .OrderBy(store => store.Position.DistanceTo(playerPosition))
+                .FirstOrDefault(store => store.Position.DistanceTo(playerPosition) <= InteractionRadius);
+
+            if (_nearbyStore != null)
+            {
+                int now = Environment.TickCount;
+                if (unchecked(now - _lastPromptTick) >= 1000)
+                {
+                    Screen.ShowSubtitle("Press ~INPUT_CONTEXT~ to browse ~b~" + _nearbyStore.Name + "~s~.", 1100);
+                    _lastPromptTick = now;
+                }
+            }
+        }
+
+        public void HandleKeyDown(KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.E || Game.IsPaused)
+                return;
+
+            if (_storeMenu.Visible)
+            {
+                _storeMenu.Visible = false;
+                return;
+            }
+
+            if (_editorMenu.Visible || (_presetMenu != null && _presetMenu.Visible))
+                return;
+
+            if (_nearbyStore == null)
+                return;
+
+            if (_characters.ActiveCharacter == null)
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Select a character before using clothing stores.", 3000);
+                return;
+            }
+
+            _storeMenu.Title = _nearbyStore.Name.ToUpperInvariant();
+            _storeMenu.Visible = true;
+            SAFRLogger.Info("Opened clothing store: " + _nearbyStore.Name);
+        }
+
+        public void Shutdown()
+        {
+            _storeMenu.Visible = false;
+            _editorMenu.Visible = false;
+            if (_presetMenu != null)
+                _presetMenu.Visible = false;
+
+            if (_editorOpen && _originalClothing != null)
+                _outfits.Apply(Game.Player.Character, _originalClothing);
+
+            _editorOpen = false;
+            _nearbyStore = null;
+        }
+
+        private void BuildStoreMenu()
+        {
+            AddStoreAction("Buy Clothing", "Browse and purchase clothing and props.", BeginPurchase);
+            AddStoreAction("Save Clothing", "Save your current outfit as a named preset.", SaveCurrentPreset);
+            AddStoreAction("Delete Clothing", "Delete one of your saved outfit presets.", () => OpenPresetSelection(false));
+            AddStoreAction("Update Clothing", "Replace a saved preset with your current outfit.", () => OpenPresetSelection(true));
+        }
+
+        private void AddStoreAction(string title, string description, Action action)
+        {
+            var item = new NativeItem(title, description);
+            item.Activated += (sender, args) => action();
+            _storeMenu.Add(item);
+        }
+
+        private void BuildEditorMenu()
+        {
+            AddEditorAction("Clothing Slot", "Cycle the clothing component being edited.", () =>
+            {
+                _componentIndex = (_componentIndex + 1) % 12;
+                Notify("Selected: " + ComponentNames[_componentIndex]);
+            });
+            AddEditorAction("Previous Clothing", "Preview the previous drawable.", () => ChangeComponentDrawable(-1));
+            AddEditorAction("Next Clothing", "Preview the next drawable.", () => ChangeComponentDrawable(1));
+            AddEditorAction("Previous Texture", "Preview the previous texture.", () => ChangeComponentTexture(-1));
+            AddEditorAction("Next Texture", "Preview the next texture.", () => ChangeComponentTexture(1));
+            AddEditorAction("Prop Slot", "Cycle hats, glasses, ears, watches and bracelets.", () =>
+            {
+                _propIndex = (_propIndex + 1) % 8;
+                Notify("Selected prop slot: " + _propIndex);
+            });
+            AddEditorAction("Previous Prop", "Preview the previous prop drawable.", () => ChangePropDrawable(-1));
+            AddEditorAction("Next Prop", "Preview the next prop drawable.", () => ChangePropDrawable(1));
+            AddEditorAction("Previous Prop Texture", "Preview the previous prop texture.", () => ChangePropTexture(-1));
+            AddEditorAction("Next Prop Texture", "Preview the next prop texture.", () => ChangePropTexture(1));
+            AddEditorAction("Purchase Outfit  -  $250", "Pay for the current preview and keep it on your character.", PurchaseCurrentOutfit);
+            AddEditorAction("Cancel", "Discard the preview and restore your previous outfit.", CancelPurchase);
+        }
+
+        private void AddEditorAction(string title, string description, Action action)
+        {
+            var item = new NativeItem(title, description);
+            item.Activated += (sender, args) => action();
+            _editorMenu.Add(item);
+        }
+
+        private void BeginPurchase()
+        {
+            if (_characters.ActiveCharacter == null)
+                return;
+
+            _originalClothing = _outfits.CaptureCurrent(Game.Player.Character);
+            _componentIndex = 11;
+            _propIndex = 0;
+            _editorOpen = true;
+            _storeMenu.Visible = false;
+            _editorMenu.Visible = true;
+            Notify("Preview clothing. Purchase to keep changes, or Cancel to restore.");
+        }
+
+        private void ChangeComponentDrawable(int direction)
+        {
+            Ped ped = Game.Player.Character;
+            int count = Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, ped.Handle, _componentIndex);
+            if (count <= 0)
+                return;
+
+            int current = Function.Call<int>(Hash.GET_PED_DRAWABLE_VARIATION, ped.Handle, _componentIndex);
+            int next = Wrap(current + direction, count);
+            int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, ped.Handle, _componentIndex, next);
+            int texture = textureCount <= 0 ? 0 : Math.Min(Function.Call<int>(Hash.GET_PED_TEXTURE_VARIATION, ped.Handle, _componentIndex), textureCount - 1);
+            Function.Call(Hash.SET_PED_COMPONENT_VARIATION, ped.Handle, _componentIndex, next, texture, 0);
+            Notify(ComponentNames[_componentIndex] + ": " + next + " / texture " + texture);
+        }
+
+        private void ChangeComponentTexture(int direction)
+        {
+            Ped ped = Game.Player.Character;
+            int drawable = Function.Call<int>(Hash.GET_PED_DRAWABLE_VARIATION, ped.Handle, _componentIndex);
+            int count = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, ped.Handle, _componentIndex, drawable);
+            if (count <= 0)
+                return;
+
+            int current = Function.Call<int>(Hash.GET_PED_TEXTURE_VARIATION, ped.Handle, _componentIndex);
+            int next = Wrap(current + direction, count);
+            Function.Call(Hash.SET_PED_COMPONENT_VARIATION, ped.Handle, _componentIndex, drawable, next, 0);
+            Notify(ComponentNames[_componentIndex] + " texture: " + next);
+        }
+
+        private void ChangePropDrawable(int direction)
+        {
+            Ped ped = Game.Player.Character;
+            int count = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_DRAWABLE_VARIATIONS, ped.Handle, _propIndex);
+            int current = Function.Call<int>(Hash.GET_PED_PROP_INDEX, ped.Handle, _propIndex);
+            int next = current + direction;
+
+            if (next < -1)
+                next = count - 1;
+            if (next >= count)
+                next = -1;
+
+            if (next < 0)
+                Function.Call(Hash.CLEAR_PED_PROP, ped.Handle, _propIndex);
+            else
+            {
+                int textures = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_TEXTURE_VARIATIONS, ped.Handle, _propIndex, next);
+                Function.Call(Hash.SET_PED_PROP_INDEX, ped.Handle, _propIndex, next, 0, true);
+                if (textures <= 0)
+                    Function.Call(Hash.CLEAR_PED_PROP, ped.Handle, _propIndex);
+            }
+
+            Notify("Prop " + _propIndex + ": " + next);
+        }
+
+        private void ChangePropTexture(int direction)
+        {
+            Ped ped = Game.Player.Character;
+            int drawable = Function.Call<int>(Hash.GET_PED_PROP_INDEX, ped.Handle, _propIndex);
+            if (drawable < 0)
+                return;
+
+            int count = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_TEXTURE_VARIATIONS, ped.Handle, _propIndex, drawable);
+            if (count <= 0)
+                return;
+
+            int current = Function.Call<int>(Hash.GET_PED_PROP_TEXTURE_INDEX, ped.Handle, _propIndex);
+            int next = Wrap(current + direction, count);
+            Function.Call(Hash.SET_PED_PROP_INDEX, ped.Handle, _propIndex, drawable, next, true);
+            Notify("Prop texture: " + next);
+        }
+
+        private void PurchaseCurrentOutfit()
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null)
+                return;
+
+            if (character.Cash < OutfitPurchasePrice)
+            {
+                Notify("Not enough SAFR cash. Balance: $" + character.Cash);
+                return;
+            }
+
+            try
+            {
+                character.Cash -= OutfitPurchasePrice;
+                character.Clothing = _outfits.CaptureCurrent(Game.Player.Character);
+                _characters.Save(character);
+                _originalClothing = null;
+                _editorOpen = false;
+                _editorMenu.Visible = false;
+                Notify("Purchase complete. Remaining balance: $" + character.Cash);
+                SAFRLogger.Info("Purchased clothing outfit for " + character.DisplayName + ". Balance: " + character.Cash);
+            }
+            catch (Exception ex)
+            {
+                character.Cash += OutfitPurchasePrice;
+                SAFRLogger.Error("Clothing purchase failed: " + ex);
+                Notify("Purchase failed. Check SAFR.log.");
+            }
+        }
+
+        private void CancelPurchase()
+        {
+            if (_originalClothing != null)
+                _outfits.Apply(Game.Player.Character, _originalClothing);
+
+            _originalClothing = null;
+            _editorOpen = false;
+            _editorMenu.Visible = false;
+            _storeMenu.Visible = true;
+            Notify("Purchase cancelled. Previous outfit restored.");
+        }
+
+        private void SaveCurrentPreset()
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null)
+                return;
+
+            Screen.ShowSubtitle("Enter a name for this outfit preset.", 2500);
+            string name = Game.GetUserInput("Outfit name");
+            if (string.IsNullOrWhiteSpace(name))
+                return;
+
+            try
+            {
+                var preset = _outfits.SavePreset(character, name, _outfits.CaptureCurrent(Game.Player.Character));
+                Notify("Saved outfit: " + preset.Name);
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Could not save outfit preset: " + ex);
+                Notify(ex.Message);
+            }
+        }
+
+        private void OpenPresetSelection(bool update)
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null || character.OutfitPresets == null || character.OutfitPresets.Count == 0)
+            {
+                Notify("You have no saved outfit presets.");
+                return;
+            }
+
+            _presetMenu = new NativeMenu("SAFR", update ? "UPDATE CLOTHING" : "DELETE CLOTHING",
+                update ? "Choose the preset to replace with your current outfit." : "Choose the preset you want to delete.");
+
+            foreach (var preset in character.OutfitPresets.ToList())
+            {
+                OutfitPreset selected = preset;
+                var item = new NativeItem(selected.Name, update ? "Replace this preset with your current outfit." : "Delete this saved outfit preset.");
+                item.Activated += (sender, args) =>
+                {
+                    if (update)
+                    {
+                        try
+                        {
+                            var current = _outfits.CaptureCurrent(Game.Player.Character);
+                            _outfits.UpdatePreset(character, selected.Id, current);
+                            character.Clothing = OutfitService.Clone(current);
+                            _characters.Save(character);
+                            Notify("Updated outfit preset: " + selected.Name);
+                        }
+                        catch (Exception ex)
+                        {
+                            SAFRLogger.Error("Could not update outfit preset: " + ex);
+                            Notify("Update failed. Check SAFR.log.");
+                        }
+                    }
+                    else
+                    {
+                        Screen.ShowSubtitle("Type DELETE to confirm removing " + selected.Name + ".", 3000);
+                        string confirmation = Game.GetUserInput("DELETE");
+                        if (string.Equals(confirmation, "DELETE", StringComparison.OrdinalIgnoreCase) &&
+                            _outfits.DeletePreset(character, selected.Id))
+                            Notify("Deleted outfit: " + selected.Name);
+                        else
+                            Notify("Delete cancelled.");
+                    }
+
+                    _presetMenu.Visible = false;
+                    _storeMenu.Visible = true;
+                };
+                _presetMenu.Add(item);
+            }
+
+            _pool.Add(_presetMenu);
+            _storeMenu.Visible = false;
+            _presetMenu.Visible = true;
+        }
+
+        private static int Wrap(int value, int count)
+        {
+            if (count <= 0)
+                return 0;
+            return ((value % count) + count) % count;
+        }
+
+        private static void Notify(string message)
+        {
+            Screen.ShowSubtitle("~b~SAFR Clothing~s~: " + message, 2500);
+        }
+    }
+}
