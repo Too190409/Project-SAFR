@@ -41,6 +41,7 @@ SAFR is under active development and is **not a release build**.
 - [x] Session-scoped duty state with character-switch protection
 - [x] Independent civilian and duty outfit application and persistence
 - [x] Clothing-store purchases and outfit presets routed to the active duty/off-duty outfit
+- [x] Per-character agency selection from LSPDFR agency XML
 - [x] LSPDFR/EUP uniform catalog loading, gender and agency filtering, Base inheritance, and station locker selection
 - [ ] Armory inventory, garage, backup and callouts
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
