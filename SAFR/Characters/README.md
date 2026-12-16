@@ -7,7 +7,9 @@ SAFR supports up to **four** saved characters. Each character is stored in an in
 - Identity: first name, last name, gender, date of birth, model and agency.
 - Heritage: mother, father, third parent and blend values.
 - Appearance: 20 face-feature values, 13 head-overlay records, hair and eye color.
-- Clothing: component variations and prop variations.
+- Clothing: current component and prop variations.
+- Economy: per-character SAFR wallet balance (new characters start with $5,000).
+- Outfit presets: named clothing/prop snapshots stored in the same character XML.
 
 The repository normalizes missing arrays and values when loading older/incomplete files, rejects invalid identity data, disables XML DTD processing, and writes through a temporary file with a backup to reduce the risk of corrupting a character save.
 
@@ -17,15 +19,25 @@ This is SAFR's own character schema. It is not claimed to be an LSPDFR XML schem
 
 The current editor opens after a character is created or selected. It switches the player to the gender-appropriate GTA freemode model, starts a scripted preview camera, and applies edits immediately.
 
-The root creator menu is split into four LemonUI native submenus: **Heritage**, **Face & Overlays**, **Hair & Eyes**, and **Clothing & Props**. Save and Cancel remain on the root menu.
+The root creator menu is split into three LemonUI native submenus: **Heritage**, **Face & Overlays**, and **Hair & Eyes**. Save and Cancel remain on the root menu. New characters keep the default freemode outfit; clothing and props are changed at the in-world clothing stores.
 
 The editor currently exposes:
 - Heritage parent presets and shape/skin blend values.
 - All 20 facial feature indices.
 - Head-overlay style and opacity.
 - Hair drawable, hair color, highlight and eye color.
-- Clothing component drawable/texture and prop drawable.
 
-Controls are menu actions that cycle values forward or backward; continuous analog sliders and dedicated visual category panels are not implemented yet. Clothing components that have not been edited use a `Drawable` value of `-1`, preserving the default freemode outfit. Prop slots also use `-1` to mean no prop.
+Controls are menu actions that cycle values forward or backward; continuous analog sliders and dedicated visual category panels are not implemented yet. The clothing-store system is separate from the character creator. It captures all 12 clothing components and 8 prop slots for outfit purchases and presets.
 
 Changes are written only when **Save Character** is selected. **Cancel** reloads the last saved XML appearance. The creator camera and player freeze state are cleaned up when the creator closes or SAFR aborts.
+
+## Clothing stores and outfit presets
+
+The 14 standard vanilla clothing stores are active interaction points. Approach a store and press **E** to open its LemonUI menu:
+
+- **Buy Clothing** opens the preview editor. Clothing components and props are edited in separate submenus, with live preview. Purchase commits the current look for a flat $250 and deducts the amount from the selected character's SAFR wallet.
+- **Save Clothing** stores the current worn outfit under a unique name.
+- **Update Clothing** replaces a selected saved preset with the current worn outfit. The intended workflow is to buy the new look first, then update the existing preset.
+- **Delete Clothing** asks for the literal confirmation DELETE before removing a preset.
+
+Presets are character-specific and persist in the character XML. The shop editor restores the previous look if the user cancels or closes the preview menu without purchasing. The editor currently uses native menu actions to cycle drawable and texture indices; visual thumbnails, direct category grids, per-item prices and a dedicated saved-outfit wear menu remain future polish work.
