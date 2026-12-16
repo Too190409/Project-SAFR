@@ -20,7 +20,12 @@ namespace SAFR
         private readonly NativeMenu _characterMenu;
         private readonly NativeMenu _lockerMenu;
         private readonly NativeMenu _agencyMenu;
+        private readonly NativeMenu _armoryMenu;
+        private readonly NativeMenu _garageMenu;
         private readonly IReadOnlyList<UniformDefinition> _uniforms;
+        private readonly IReadOnlyList<InventoryDefinition> _inventories;
+        private readonly ArmoryService _armory;
+        private readonly GarageService _garage;
         private readonly CharacterService _characters;
         private readonly CharacterCreator _creator;
         private readonly DutyService _duty;
@@ -39,6 +44,9 @@ namespace SAFR
             _creator = new CharacterCreator(_uiPool, _characters);
             _duty = new DutyService(_characters);
             _uniforms = UniformCatalog.Load(SAFRPaths.Data, SAFRPaths.CustomData);
+            _inventories = InventoryCatalog.Load(SAFRPaths.Data, SAFRPaths.CustomData);
+            _armory = new ArmoryService();
+            _garage = new GarageService();
             _clothingStores = new ClothingStoreManager(_uiPool, _characters, _duty);
             _worldBlips = new WorldBlipManager();
             _stationInteractions = new StationInteractionManager();
@@ -47,6 +55,8 @@ namespace SAFR
             _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
             _lockerMenu = new NativeMenu("SAFR", "AGENCY UNIFORMS");
             _agencyMenu = new NativeMenu("SAFR", "SELECT AGENCY");
+            _armoryMenu = new NativeMenu("SAFR", "AGENCY ARMORY");
+            _garageMenu = new NativeMenu("SAFR", "AGENCY GARAGE");
 
             var dutyItem = new NativeItem("Duty Status", "Start duty at a station or end your current shift.");
             dutyItem.Activated += (sender, args) =>
@@ -98,6 +108,8 @@ namespace SAFR
             _uiPool.Add(_characterMenu);
             _uiPool.Add(_lockerMenu);
             _uiPool.Add(_agencyMenu);
+            _uiPool.Add(_armoryMenu);
+            _uiPool.Add(_garageMenu);
 
             Tick += OnTick;
             KeyDown += OnKeyDown;
@@ -200,8 +212,10 @@ namespace SAFR
 
         private void OnTick(object sender, EventArgs e)
         {
-            bool uiBlocked = _creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _agencyMenu.Visible || _clothingStores.IsOpen;
-            _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _agencyMenu.Visible);
+            bool uiBlocked = _creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible ||
+                _agencyMenu.Visible || _armoryMenu.Visible || _garageMenu.Visible || _clothingStores.IsOpen;
+            _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible ||
+                _lockerMenu.Visible || _agencyMenu.Visible || _armoryMenu.Visible || _garageMenu.Visible);
             _stationInteractions.Update(uiBlocked);
             _uiPool.Process();
         }
@@ -223,6 +237,16 @@ namespace SAFR
                     _agencyMenu.Visible = false;
                     return;
                 }
+                if (_armoryMenu.Visible)
+                {
+                    _armoryMenu.Visible = false;
+                    return;
+                }
+                if (_garageMenu.Visible)
+                {
+                    _garageMenu.Visible = false;
+                    return;
+                }
 
                 if (_clothingStores.IsOpen)
                     return;
@@ -239,7 +263,8 @@ namespace SAFR
                 return;
             }
 
-            if (_mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _agencyMenu.Visible)
+            if (_mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _agencyMenu.Visible ||
+                _armoryMenu.Visible || _garageMenu.Visible)
                 return;
 
             if (_stationInteractions.HandleKeyDown(e))
@@ -285,8 +310,11 @@ namespace SAFR
                     OpenUniformLocker(station);
                     return;
                 case StationInteractionType.Armory:
-                    action = "Armory";
-                    break;
+                    OpenArmory(station);
+                    return;
+                case StationInteractionType.Garage:
+                    OpenGarage(station);
+                    return;
                 default:
                     return;
             }
@@ -294,6 +322,121 @@ namespace SAFR
             SAFRLogger.Info("Station interaction requested: " + station.ScriptName + " / " + action);
             Screen.ShowSubtitle("~b~" + station.Name + "~s~: " + action +
                 " interaction point recognized. Feature integration is in progress.", 3000);
+        }
+
+
+        private void OpenArmory(AgencyStationBlip station)
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null || !_duty.IsOnDutyFor(character))
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Select a character and go on duty before using the armory.", 3500);
+                return;
+            }
+
+            _armoryMenu.Clear();
+            _armoryMenu.Name = (station == null ? "AGENCY" : station.Name).ToUpperInvariant();
+            AgencyDefinition agency = LspdfrStationCatalog.Agencies.FirstOrDefault(x =>
+                string.Equals(x.ScriptName, character.Agency, StringComparison.OrdinalIgnoreCase));
+            string assignedInventory = agency == null ? null : agency.Inventory;
+            _armoryMenu.Description = "Choose an LSPDFR inventory for " + character.DisplayName +
+                (string.IsNullOrWhiteSpace(assignedInventory) ? "." : ". Agency default: " + assignedInventory + ".");
+
+            if (_inventories.Count == 0)
+            {
+                _armoryMenu.Add(new NativeItem("No inventories found", "Check LSPDFR/data/inventory.xml and custom/inventory*.xml."));
+            }
+            else
+            {
+                foreach (InventoryDefinition definition in _inventories)
+                {
+                    InventoryDefinition selected = definition;
+                    bool isAgencyDefault = string.Equals(selected.ScriptName, assignedInventory, StringComparison.OrdinalIgnoreCase);
+                    var item = new NativeItem(selected.Name + (isAgencyDefault ? "  [AGENCY]" : string.Empty),
+                        selected.Weapons.Count + " weapon entries; armor " + selected.Armor +
+                        ". ScriptName: " + selected.ScriptName);
+                    item.Activated += (sender, args) =>
+                    {
+                        try
+                        {
+                            ArmoryResult result = _armory.Issue(Game.Player.Character, selected);
+                            if (character.ProfileState == null)
+                                character.ProfileState = new CharacterProfileState();
+                            character.ProfileState.InventoryPreset = selected.ScriptName;
+                            _characters.Save(character);
+                            Screen.ShowSubtitle("~g~SAFR~s~: Issued " + selected.Name + " (" +
+                                result.WeaponsIssued + " weapons, " + result.ComponentsIssued +
+                                " attachments, " + result.ArmorIssued + " armor).", 4000);
+                        }
+                        catch (Exception ex)
+                        {
+                            SAFRLogger.Error("Armory issue failed: " + ex);
+                            Screen.ShowSubtitle("~r~SAFR~s~: Could not issue inventory. Check SAFR.log.", 4000);
+                        }
+                        _armoryMenu.Visible = false;
+                    };
+                    _armoryMenu.Add(item);
+                }
+            }
+
+            var back = new NativeItem("Back", "Close the agency armory.");
+            back.Activated += (sender, args) => _armoryMenu.Visible = false;
+            _armoryMenu.Add(back);
+            _armoryMenu.Visible = true;
+        }
+
+        private void OpenGarage(AgencyStationBlip station)
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null || !_duty.IsOnDutyFor(character))
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Select a character and go on duty before using the garage.", 3500);
+                return;
+            }
+
+            AgencyDefinition agency = LspdfrStationCatalog.Agencies.FirstOrDefault(x =>
+                string.Equals(x.ScriptName, character.Agency, StringComparison.OrdinalIgnoreCase));
+            _garageMenu.Clear();
+            _garageMenu.Name = (station == null ? "AGENCY" : station.Name).ToUpperInvariant();
+            _garageMenu.Description = "Spawn an agency vehicle at this station's configured garage point.";
+
+            var vehicles = agency == null
+                ? new List<string>()
+                : agency.Loadouts.SelectMany(x => x.Vehicles).Where(x => !string.IsNullOrWhiteSpace(x))
+                    .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
+
+            if (vehicles.Count == 0)
+            {
+                _garageMenu.Add(new NativeItem("No vehicles configured", "Check the active agency Loadout/Vehicles entries in agency.xml or custom agency XML."));
+            }
+            else
+            {
+                foreach (string vehicleName in vehicles)
+                {
+                    string selectedVehicle = vehicleName;
+                    var item = new NativeItem(selectedVehicle, "Spawn " + selectedVehicle + " at " + station.Name + ".");
+                    item.Activated += (sender, args) =>
+                    {
+                        try
+                        {
+                            Vehicle vehicle = _garage.SpawnVehicle(Game.Player.Character, station, selectedVehicle);
+                            Screen.ShowSubtitle("~g~SAFR~s~: Spawned " + selectedVehicle + ".", 3000);
+                            _garageMenu.Visible = false;
+                        }
+                        catch (Exception ex)
+                        {
+                            SAFRLogger.Error("Garage spawn failed: " + ex);
+                            Screen.ShowSubtitle("~r~SAFR~s~: " + ex.Message, 4000);
+                        }
+                    };
+                    _garageMenu.Add(item);
+                }
+            }
+
+            var back = new NativeItem("Back", "Close the agency garage.");
+            back.Activated += (sender, args) => _garageMenu.Visible = false;
+            _garageMenu.Add(back);
+            _garageMenu.Visible = true;
         }
 
         private void OpenAgencySelection()
