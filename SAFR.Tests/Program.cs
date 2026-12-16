@@ -51,6 +51,7 @@ internal static class Program
                         <Vehicles><Vehicle>sheriff</Vehicle><Vehicle>sheriff2</Vehicle></Vehicles>
                         <Peds><Ped outfit=""bcso.deputy"" inventory=""standard"">mp_m_freemode_01</Ped></Peds>
                         <NumPeds min=""2"" max=""4"" />
+                        <Flags><Flag>RespondsAsBackup</Flag></Flags>
                       </Loadout>
                     </Agency>
                   </Agencies>");
