@@ -1,0 +1,143 @@
+using System;
+using System.IO;
+using System.Linq;
+using SAFR.Core;
+using SAFR.World;
+
+internal static class Program
+{
+    private static int Main()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "SAFR-StationTests-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            SAFRPaths.Data = Path.Combine(root, "Data");
+            SAFRPaths.CustomData = Path.Combine(SAFRPaths.Data, "Custom");
+            Directory.CreateDirectory(SAFRPaths.CustomData);
+
+            File.WriteAllText(Path.Combine(SAFRPaths.Data, "agency.xml"),
+                @"<Agencies>
+                    <Agency>
+                      <Name>Los Santos Police Department</Name>
+                      <ShortName>LSPD</ShortName>
+                      <ScriptName>lspd</ScriptName>
+                      <Inventory>default</Inventory>
+                      <Loadout>
+                        <Name>Patrol</Name>
+                        <Vehicles><Vehicle>police</Vehicle></Vehicles>
+                        <Peds><Ped outfit=""patrol.male"">mp_m_freemode_01</Ped></Peds>
+                        <NumPeds min=""1"" max=""2"" />
+                      </Loadout>
+                    </Agency>
+                  </Agencies>");
+
+            File.WriteAllText(Path.Combine(SAFRPaths.Data, "stations.xml"),
+                @"<Stations>
+                    <Station>
+                      <Name>Base Full Station</Name>
+                      <Agency>lspd</Agency>
+                      <ScriptName>base_full</ScriptName>
+                      <Position>100.0f, 200.0f, 30.0f</Position>
+                      <Heading>90</Heading>
+                      <GaragePosition>101, 201, 31; 180f</GaragePosition>
+                      <GarageSpawnPosition>102, 202, 32; 270</GarageSpawnPosition>
+                      <DropOffPosition>103, 203, 33</DropOffPosition>
+                      <CamStartOffset>1, 2, 3</CamStartOffset>
+                      <CamEndOffset>4, 5, 6</CamEndOffset>
+                      <CamPointOffset>7, 8, 9</CamPointOffset>
+                      <PrisonBusPosition>10, 11, 12</PrisonBusPosition>
+                      <PrisonBusHeading>45</PrisonBusHeading>
+                      <LockerPosition>110, 210, 30</LockerPosition>
+                      <ArmoryPosition>120, 220, 30</ArmoryPosition>
+                      <AmbientSpawns>
+                        <SpawnPoint chance=""100"" position=""130, 230, 30"" heading=""90"" type=""vehicle"" />
+                        <SpawnPoint chance=""70"" position=""131, 231, 31"" heading=""180"">
+                          <Vehicle>POLICE2</Vehicle>
+                        </SpawnPoint>
+                        <SpawnPoint chance=""50"" position=""132, 232, 32"" heading=""270"">
+                          <Ped outfit=""patrol.male"" inventory=""default"">mp_m_freemode_01</Ped>
+                        </SpawnPoint>
+                      </AmbientSpawns>
+                    </Station>
+                    <Station>
+                      <Name>Original Name</Name>
+                      <Agency>lspd</Agency>
+                      <ScriptName>override_me</ScriptName>
+                      <Position>1, 2, 3</Position>
+                      <Heading>0</Heading>
+                    </Station>
+                  </Stations>");
+
+            File.WriteAllText(Path.Combine(SAFRPaths.CustomData, "stations_addons.xml"),
+                @"<Stations>
+                    <Station>
+                      <Name>Custom Override</Name>
+                      <Agency>lspd</Agency>
+                      <Scriptname>override_me</Scriptname>
+                      <Position>9, 8, 7</Position>
+                      <Heading>180</Heading>
+                      <GaragePosition>8, 7, 6; 90</GaragePosition>
+                    </Station>
+                    <Station>
+                      <Name>Custom Outpost</Name>
+                      <Agency>lspd</Agency>
+                      <ScriptName>custom_outpost</ScriptName>
+                      <Position>50, 60, 70</Position>
+                      <Heading>270</Heading>
+                    </Station>
+                    <Station>
+                      <Name>Invalid Missing Agency</Name>
+                      <ScriptName>invalid_station</ScriptName>
+                      <Position>1, 1, 1</Position>
+                      <Heading>0</Heading>
+                    </Station>
+                  </Stations>");
+            File.WriteAllText(Path.Combine(SAFRPaths.CustomData, "stations_broken.xml"), "<Stations><Station>");
+
+            var stations = LspdfrStationCatalog.Load();
+            Assert(stations.Count == 3, "Expected two base/custom stations plus one override.");
+            var full = stations.Single(s => s.ScriptName == "base_full");
+            Assert(full.AgencyScriptName == "lspd", "Agency reference was not preserved.");
+            Assert(full.Position.X == 100f && full.Position.Y == 200f && full.Position.Z == 30f, "Position parsing failed.");
+            Assert(full.Heading == 90f, "Heading parsing failed.");
+            Assert(full.GaragePosition.Position.X == 101f && full.GaragePosition.Heading == 180f, "GaragePosition parsing failed.");
+            Assert(full.GarageSpawnPosition.Position.X == 102f && full.GarageSpawnPosition.Heading == 270f, "GarageSpawnPosition parsing failed.");
+            Assert(full.DropOffPosition.Position.Z == 33f && full.DropOffPosition.Heading == null, "DropOffPosition XYZ parsing failed.");
+            Assert(full.CamStartOffset.X == 1f && full.CamEndOffset.Y == 5f && full.CamPointOffset.Z == 9f, "Camera offset parsing failed.");
+            Assert(full.PrisonBusPosition.X == 10f && full.PrisonBusHeading == 45f, "Prison bus parsing failed.");
+            Assert(full.LockerPosition.X == 110f && full.ArmoryPosition.X == 120f, "SAFR interaction extension parsing failed.");
+            Assert(full.AmbientSpawns.Count == 3, "Ambient spawn entries were not all parsed.");
+            Assert(full.AmbientSpawns[0].Type == "vehicle" && full.AmbientSpawns[0].Chance == 100, "Random ambient spawn parsing failed.");
+            Assert(full.AmbientSpawns[1].Vehicle == "POLICE2" && full.AmbientSpawns[1].Chance == 70, "Vehicle ambient spawn parsing failed.");
+            Assert(full.AmbientSpawns[2].PedModel == "mp_m_freemode_01" &&
+                   full.AmbientSpawns[2].PedOutfit == "patrol.male" &&
+                   full.AmbientSpawns[2].PedAttributes["inventory"] == "default", "Ped ambient spawn parsing failed.");
+
+            var overridden = stations.Single(s => s.ScriptName == "override_me");
+            Assert(overridden.Name == "Custom Override" && overridden.Position.X == 9f, "Custom station override failed.");
+            Assert(overridden.GaragePosition.Position.X == 8f, "Custom GaragePosition was not preserved.");
+            var custom = stations.Single(s => s.ScriptName == "custom_outpost");
+            Assert(custom.Position.X == 50f && custom.LockerPosition == null && custom.ArmoryPosition == null,
+                "Optional SAFR interaction points must remain absent when omitted.");
+
+            Console.WriteLine("PASS: LSPDFR station XML parser regression tests.");
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine("FAIL: " + ex);
+            return 1;
+        }
+        finally
+        {
+            try { if (Directory.Exists(root)) Directory.Delete(root, true); }
+            catch { }
+        }
+    }
+
+    private static void Assert(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}
