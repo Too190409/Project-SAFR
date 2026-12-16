@@ -100,7 +100,8 @@ namespace SAFR.Clothing
                 return;
 
             CharacterData character = _characters.ActiveCharacter;
-            if (character == null || !Game.Player.Character.Exists())
+            Ped player = Game.Player.Character;
+            if (character == null || player == null || !player.Exists())
             {
                 _nearbyStore = null;
                 return;
@@ -109,7 +110,7 @@ namespace SAFR.Clothing
             int now = Environment.TickCount;
             if (unchecked(now - _lastStoreScanTick) >= 250)
             {
-                var playerPosition = Game.Player.Character.Position;
+                var playerPosition = player.Position;
                 _nearbyStore = null;
                 float nearestDistance = _interactionRadius;
                 foreach (var store in ClothingStoreCatalog.All)
@@ -284,10 +285,14 @@ namespace SAFR.Clothing
 
         private void BeginPurchase()
         {
-            if (_characters.ActiveCharacter == null)
+            Ped player = Game.Player.Character;
+            if (_characters.ActiveCharacter == null || player == null || !player.Exists())
+            {
+                Notify("Select an active character before using the clothing editor.");
                 return;
+            }
 
-            _originalClothing = _outfits.CaptureCurrent(Game.Player.Character);
+            _originalClothing = _outfits.CaptureCurrent(player);
             _componentIndex = 11;
             _propIndex = 0;
             _editorOpen = true;
