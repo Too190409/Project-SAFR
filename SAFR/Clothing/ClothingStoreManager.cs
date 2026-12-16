@@ -446,6 +446,7 @@ namespace SAFR.Clothing
                     }
 
                     _presetMenu.Visible = false;
+                    _returnToStoreAfterPresetSelection = false;
                     _storeMenu.Visible = true;
                 };
                 _presetMenu.Add(item);
