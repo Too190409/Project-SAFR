@@ -158,14 +158,16 @@ namespace SAFR.Characters
                         SourceFile = path
                     };
 
-                    XmlNode variations = Children(node, "Variations").FirstOrDefault();
-                    if (variations == null)
+                    List<XmlNode> variationGroups = Children(node, "Variations").ToList();
+                    if (variationGroups.Count == 0)
                     {
                         SAFRLogger.Warn("Skipping outfit '" + name + "' because Variations is missing.");
                         continue;
                     }
 
-                    foreach (XmlNode variationNode in Children(variations, "Variation"))
+                    // LSPDFR files can split male/female variants into multiple
+                    // Variations blocks within the same Outfit.
+                    foreach (XmlNode variationNode in variationGroups.SelectMany(group => Children(group, "Variation")))
                     {
                         string variationName = Read(variationNode, "Name");
                         string gender = Read(variationNode, "Gender");
