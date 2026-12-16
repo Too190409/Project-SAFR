@@ -37,7 +37,11 @@ SAFR is under active development and is **not a release build**.
 - [x] LSPDFR-compatible agency and station XML readers for agency map blips
 - [ ] Clothing thumbnail previews, branded item catalogs and store-tier pricing
 - [x] Stage 1 station On Duty, Locker and Armory proximity-point recognition
-- [ ] Duty transitions, uniforms, locker/armory gameplay, garage, backup and callouts
+- [x] Stage 2 duty start/end flow at configured station On Duty points
+- [x] Session-scoped duty state with character-switch protection
+- [x] Independent civilian and duty outfit application and persistence
+- [x] Clothing-store purchases and outfit presets routed to the active duty/off-duty outfit
+- [ ] Agency/EUP uniform catalog selection, locker/armory gameplay, garage, backup and callouts
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
 - [x] CI regression tests and .NET Framework 4.8 Release build
 - [ ] GTA V runtime testing
@@ -105,4 +109,4 @@ SAFR uses [LemonUI](https://github.com/LemonUIbyLemon/LemonUI), licensed under M
 
 Every code change must pass the .NET 8 regression test executable in `SAFR.Tests` and the .NET Framework 4.8 Release build before it is considered complete. GitHub Actions also uploads the compiled SAFR and LemonUI assemblies. A successful CI build verifies tests and compilation, not in-game behavior; GTA V runtime testing remains a separate validation step.
 
-Stage 1 covers LSPDFR agency/station data parsing, agency map blips, clothing-store blips and station proximity-point recognition. The E interactions currently report the recognized action; full Duty, Locker, Armory and Garage gameplay are later stages. SAFR remains a development project, not a release build.
+Stage 1 covers LSPDFR agency/station data parsing, agency map blips, clothing-store blips and station proximity-point recognition. Stage 2 adds station-based duty transitions, session-scoped duty state, and separate saved civilian/duty outfits. If a character has no DutyUniform yet, the first shift initializes it from the current civilian outfit; the player can then customize and purchase the duty outfit at a clothing store while on duty. Agency/EUP uniform catalog loading and selection are not implemented yet. Locker, Armory and Garage gameplay remain later stages. SAFR remains a development project, not a release build.
