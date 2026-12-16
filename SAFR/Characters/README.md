@@ -35,7 +35,7 @@ Changes are written only when **Save Character** is selected. **Cancel** reloads
 
 The 14 standard vanilla clothing stores are active interaction points. Approach a store and press **E** to open its LemonUI menu:
 
-- **Buy Clothing** opens the preview editor. Clothing components and props are edited in separate submenus, with live preview. Purchase commits the current look for a $50 per changed clothing component and $25 per changed prop and deducts the amount from the selected character's SAFR wallet.
+- **Buy Clothing** opens the preview editor. Clothing components and props are edited in separate submenus, with live preview. Purchase commits the current look for $50 per changed clothing component and $25 per changed prop and deducts the amount from the selected character's SAFR wallet.
 - **Save Clothing** stores the current worn outfit under a unique name.
 - **Update Clothing** replaces a selected saved preset with the current worn outfit. The intended workflow is to buy the new look first, then update the existing preset.
 - **Delete Clothing** asks for the literal confirmation DELETE before removing a preset.
