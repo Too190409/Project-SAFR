@@ -21,14 +21,14 @@ The editor previews all 12 ped clothing components and 8 prop slots. The player 
 Presets are stored inside the character XML document:
 
 - **Save Clothing** captures the currently worn components and props under a unique name.
-- **Update Clothing** replaces the selected preset with the currently worn look. Recommended flow: buy the replacement outfit first, then update the preset.
+- **Update Clothing** opens the saved preset list. Select a preset to either wear it or replace it with the currently worn outfit. Recommended update flow: buy the replacement outfit first, then update the preset.
 - **Delete Clothing** requires typing DELETE to confirm removal.
 
 ## Current limitations
 
 - The editor uses native LemonUI menus with drawable/texture cycling rather than thumbnail grids.
 - Purchase pricing is currently pricing is not yet tied to individual garment categories, brands, or store tiers.
-- There is not yet a dedicated saved-outfit wardrobe/wear action.
+- Saved outfit selection is available under Update Clothing; a dedicated wardrobe screen remains future polish work.
 - Store interaction points and camera presentation still need in-game validation.
 
 ## Coordinate references
