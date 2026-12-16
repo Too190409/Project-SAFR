@@ -9,9 +9,10 @@ SAFR supports up to **four** saved characters. Each character is stored in an in
 - Appearance: 20 face-feature values, 13 head-overlay records, hair and eye color.
 - Clothing: current component and prop variations.
 - Economy: per-character SAFR wallet balance (new characters start with $5,000).
+- Profile state (schema v2): character-owned health, armor, stamina, strength, lung capacity, driving, flying, shooting and wanted-level fields, plus structured inventory item and owned-weapon records.
 - Outfit presets: named clothing/prop snapshots stored in the same character XML.
 
-The repository normalizes missing arrays and values when loading older/incomplete files, rejects invalid identity data, disables XML DTD processing, and writes through a temporary file with a backup to reduce the risk of corrupting a character save.
+The repository normalizes missing arrays and values when loading older/incomplete files, upgrades older profile documents to schema v2 in memory, validates profile-state ranges and collection limits, rejects invalid identity data, disables XML DTD processing, and writes through a temporary file with a backup to reduce the risk of corrupting a character save. Schema v2 adds independent data containers; it does not yet capture or apply GTA gameplay stats, inventory or weapons in-game. Those runtime adapters are a later implementation stage.
 
 This is SAFR's own character schema. It is not claimed to be an LSPDFR XML schema.
 
