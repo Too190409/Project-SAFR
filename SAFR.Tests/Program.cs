@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using SAFR.Core;
 using SAFR.World;
+using SAFR.Characters;
 
 internal static class Program
 {
@@ -120,7 +121,8 @@ internal static class Program
             Assert(custom.Position.X == 50f && custom.LockerPosition == null && custom.ArmoryPosition == null,
                 "Optional SAFR interaction points must remain absent when omitted.");
 
-            Console.WriteLine("PASS: LSPDFR station XML parser regression tests.");
+            TestCharacterSchemaMigration(root);
+            Console.WriteLine("PASS: station XML parser and character persistence regression tests.");
             return 0;
         }
         catch (Exception ex)
@@ -133,6 +135,47 @@ internal static class Program
             try { if (Directory.Exists(root)) Directory.Delete(root, true); }
             catch { }
         }
+    }
+
+    private static void TestCharacterSchemaMigration(string root)
+    {
+        string directory = Path.Combine(root, "Characters");
+        Directory.CreateDirectory(directory);
+        string legacyId = Guid.NewGuid().ToString("N");
+        File.WriteAllText(Path.Combine(directory, "legacy.xml"),
+            "<Character schemaVersion=\"1\"><Id>" + legacyId +
+            "</Id><FirstName>Legacy</FirstName><LastName>Officer</LastName><Gender>Male</Gender>" +
+            "<DateOfBirth>1995-01-01T00:00:00</DateOfBirth><Model>mp_m_freemode_01</Model>" +
+            "<Agency>LSPD</Agency><Cash>2500</Cash></Character>");
+
+        File.WriteAllText(Path.Combine(directory, "malicious.xml"),
+            "<!DOCTYPE Character [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]>" +
+            "<Character><FirstName>&xxe;</FirstName></Character>");
+
+        var repository = new CharacterRepository(directory);
+        var loaded = repository.LoadAll();
+        Assert(loaded.Count == 1, "Invalid or DTD-based character XML must be rejected without blocking valid saves.");
+        CharacterData legacy = loaded.Single();
+        Assert(legacy.SchemaVersion == 3, "Legacy character schema was not migrated to v3.");
+        Assert(legacy.DutyUniform == null, "Legacy character should not receive a fabricated duty uniform.");
+        Assert(legacy.Clothing != null && legacy.ProfileState != null, "Legacy profile defaults were not initialized.");
+
+        var current = new CharacterData
+        {
+            FirstName = "Uniform",
+            LastName = "Test",
+            DutyUniform = new CharacterClothing()
+        };
+        current.Clothing.Components[11] = new VariationData { Id = 11, Drawable = 7, Texture = 2, Palette = 0 };
+        current.DutyUniform.Components[11] = new VariationData { Id = 11, Drawable = 3, Texture = 1, Palette = 0 };
+        repository.Save(current);
+
+        var roundTrip = repository.LoadAll().Single(c => c.Id == current.Id);
+        Assert(roundTrip.SchemaVersion == 3, "New character was not saved with schema v3.");
+        Assert(roundTrip.Clothing.Components[11].Drawable == 7, "Off-duty clothing did not survive XML round-trip.");
+        Assert(roundTrip.DutyUniform.Components[11].Drawable == 3, "Duty uniform did not survive XML round-trip.");
+        Assert(roundTrip.Clothing.Components[11].Drawable != roundTrip.DutyUniform.Components[11].Drawable,
+            "Duty uniform must remain separate from off-duty clothing.");
     }
 
     private static void Assert(bool condition, string message)
