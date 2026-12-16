@@ -46,7 +46,7 @@ namespace SAFR.World
 
         public void Update(bool uiBlocked)
         {
-            if (_disposed || uiBlocked)
+            if (_disposed || uiBlocked || Game.IsPaused)
             {
                 _currentTarget = null;
                 return;
@@ -114,7 +114,7 @@ namespace SAFR.World
 
         public bool HandleKeyDown(KeyEventArgs args)
         {
-            if (_disposed || args == null || args.KeyCode != Keys.E || _currentTarget == null)
+            if (_disposed || Game.IsPaused || args == null || args.KeyCode != Keys.E || _currentTarget == null)
                 return false;
 
             args.Handled = true;
