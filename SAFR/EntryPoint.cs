@@ -19,6 +19,7 @@ namespace SAFR
         private readonly NativeMenu _mainMenu;
         private readonly NativeMenu _characterMenu;
         private readonly NativeMenu _lockerMenu;
+        private readonly NativeMenu _agencyMenu;
         private readonly IReadOnlyList<UniformDefinition> _uniforms;
         private readonly CharacterService _characters;
         private readonly CharacterCreator _creator;
@@ -45,6 +46,7 @@ namespace SAFR
             _mainMenu = new NativeMenu("SAFR", "STANDALONE FIRST RESPONSE");
             _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
             _lockerMenu = new NativeMenu("SAFR", "AGENCY UNIFORMS");
+            _agencyMenu = new NativeMenu("SAFR", "SELECT AGENCY");
 
             var dutyItem = new NativeItem("Duty Status", "Start duty at a station or end your current shift.");
             dutyItem.Activated += (sender, args) =>
@@ -86,11 +88,16 @@ namespace SAFR
                 _characterMenu.Visible = false;
                 _mainMenu.Visible = true;
             };
+            var agencyItem = new NativeItem("Change Agency", "Assign this character to an agency loaded from LSPDFR agency XML.");
+            agencyItem.Activated += (sender, args) => OpenAgencySelection();
+
+            _characterMenu.Add(agencyItem);
             _characterMenu.Add(backItem);
 
             _uiPool.Add(_mainMenu);
             _uiPool.Add(_characterMenu);
             _uiPool.Add(_lockerMenu);
+            _uiPool.Add(_agencyMenu);
 
             Tick += OnTick;
             KeyDown += OnKeyDown;
@@ -193,8 +200,8 @@ namespace SAFR
 
         private void OnTick(object sender, EventArgs e)
         {
-            bool uiBlocked = _creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _clothingStores.IsOpen;
-            _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible);
+            bool uiBlocked = _creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _agencyMenu.Visible || _clothingStores.IsOpen;
+            _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _agencyMenu.Visible);
             _stationInteractions.Update(uiBlocked);
             _uiPool.Process();
         }
@@ -209,6 +216,11 @@ namespace SAFR
                 if (_lockerMenu.Visible)
                 {
                     _lockerMenu.Visible = false;
+                    return;
+                }
+                if (_agencyMenu.Visible)
+                {
+                    _agencyMenu.Visible = false;
                     return;
                 }
 
@@ -227,7 +239,7 @@ namespace SAFR
                 return;
             }
 
-            if (_mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible)
+            if (_mainMenu.Visible || _characterMenu.Visible || _lockerMenu.Visible || _agencyMenu.Visible)
                 return;
 
             if (_stationInteractions.HandleKeyDown(e))
@@ -282,6 +294,60 @@ namespace SAFR
             SAFRLogger.Info("Station interaction requested: " + station.ScriptName + " / " + action);
             Screen.ShowSubtitle("~b~" + station.Name + "~s~: " + action +
                 " interaction point recognized. Feature integration is in progress.", 3000);
+        }
+
+        private void OpenAgencySelection()
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null)
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Select a character first.", 3000);
+                return;
+            }
+            if (_duty.IsOnDuty)
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Go off duty before changing agency.", 3000);
+                return;
+            }
+
+            _agencyMenu.Clear();
+            _agencyMenu.Description = "Choose the agency assigned to " + character.DisplayName + ".";
+            IReadOnlyList<AgencyDefinition> agencies = LspdfrStationCatalog.Agencies;
+            if (agencies.Count == 0)
+            {
+                _agencyMenu.Add(new NativeItem("No agencies found", "Add agency XML files to scripts/SAFR/Data or Data/Custom."));
+            }
+            else
+            {
+                foreach (AgencyDefinition definition in agencies)
+                {
+                    AgencyDefinition selected = definition;
+                    var item = new NativeItem(selected.Name,
+                        "Set agency: " + selected.ScriptName + (string.IsNullOrWhiteSpace(selected.ShortName) ? string.Empty : " (" + selected.ShortName + ")"));
+                    item.Activated += (sender, args) =>
+                    {
+                        try
+                        {
+                            character.Agency = selected.ScriptName;
+                            _characters.Save(character);
+                            Screen.ShowSubtitle("~g~SAFR~s~: Agency set to " + selected.Name + ".", 3500);
+                            _agencyMenu.Visible = false;
+                        }
+                        catch (Exception ex)
+                        {
+                            SAFRLogger.Error("Could not change character agency: " + ex);
+                            Screen.ShowSubtitle("~r~SAFR~s~: Could not save agency. Check SAFR.log.", 3500);
+                        }
+                    };
+                    _agencyMenu.Add(item);
+                }
+            }
+
+            var back = new NativeItem("Back", "Return to character management.");
+            back.Activated += (sender, args) => _agencyMenu.Visible = false;
+            _agencyMenu.Add(back);
+            _characterMenu.Visible = false;
+            _agencyMenu.Visible = true;
         }
 
         private void OpenUniformLocker(AgencyStationBlip station)
