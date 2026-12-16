@@ -76,6 +76,7 @@ namespace SAFR.World
         public StationSpawnPoint GaragePosition { get; set; }
         public StationSpawnPoint GarageSpawnPosition { get; set; }
         public StationSpawnPoint DropOffPosition { get; set; }
+        public StationVector CamStartOffset { get; set; }
         public StationVector CamEndOffset { get; set; }
         public StationVector CamPointOffset { get; set; }
         public StationVector PrisonBusPosition { get; set; }
@@ -280,6 +281,7 @@ namespace SAFR.World
                         GaragePosition = ParseSpawnPoint(ReadElement(node, "GaragePosition")),
                         GarageSpawnPosition = ParseSpawnPoint(ReadElement(node, "GarageSpawnPosition")),
                         DropOffPosition = ParseDropOffPoint(ReadElement(node, "DropOffPosition")),
+                        CamStartOffset = ParseOptionalVector(node, "CamStartOffset"),
                         CamEndOffset = ParseOptionalVector(node, "CamEndOffset"),
                         CamPointOffset = ParseOptionalVector(node, "CamPointOffset"),
                         PrisonBusPosition = ParseOptionalVector(node, "PrisonBusPosition"),
