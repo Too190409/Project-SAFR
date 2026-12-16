@@ -8,7 +8,7 @@ The clothing system is separate from Character Creator. New characters use the d
 - Press **E** to open the store menu.
 - The menu provides **Buy Clothing**, **Save Clothing**, **Delete Clothing**, and **Update Clothing**.
 
-The current catalog contains the 14 standard vanilla Binco, Discount Store, Suburban and Ponsonbys branches. The interaction coordinates are approximate shop-floor points and should be validated in-game.
+The current catalog contains the 14 standard vanilla Binco, Discount Store, Suburban and Ponsonbys branches. Shops are available to an active SAFR character both on duty and off duty; duty status does not gate clothing-store interaction. The interaction coordinates are approximate shop-floor points and should be validated in-game.
 
 ## Purchase and wallet
 
@@ -26,7 +26,7 @@ InteractionRadius=2.0
 
 The initial implementation charges **$50 for each changed clothing component and $25 for each changed prop**. Each SAFR character has a separate persistent wallet; newly created characters start with **$5,000**. This is intentionally independent of SHVDN's built-in `Player.Money`, which only supports Michael, Franklin and Trevor rather than SAFR's freemode player models.
 
-The editor previews all 12 ped clothing components and 8 prop slots. The player can cancel to restore the original look, or purchase to save the new look as the character's current clothing.
+The editor previews all 12 ped clothing components and 8 prop slots. The player can cancel to restore the original look, or purchase to save the new look as the character's persistent civilian/off-duty clothing. This is the last worn off-duty outfit and is kept separate from the optional agency duty uniform.
 
 ## Outfit presets
 
