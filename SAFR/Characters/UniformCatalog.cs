@@ -61,6 +61,10 @@ namespace SAFR.Characters
             }
 
             ResolveBaseVariations(outfits.Values);
+            foreach (string key in outfits.Where(x => x.Value.Variations.All(v => !v.IsResolved))
+                .Select(x => x.Key).ToList())
+                outfits.Remove(key);
+
             return outfits.Values.OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ToList().AsReadOnly();
         }
 
@@ -274,9 +278,16 @@ namespace SAFR.Characters
             {
                 string reference = variation.BaseReference.Trim();
                 VariationReference parent = all.FirstOrDefault(x =>
-                    string.Equals(x.Variation.ScriptName, reference, StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(x.Outfit.ScriptName + "." + x.Variation.ScriptName,
-                        reference, StringComparison.OrdinalIgnoreCase));
+                    ReferenceEquals(x.Outfit, item.Outfit) &&
+                    (string.Equals(x.Variation.ScriptName, reference, StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(x.Outfit.ScriptName + "." + x.Variation.ScriptName,
+                        reference, StringComparison.OrdinalIgnoreCase)));
+
+                if (parent == null)
+                    parent = all.FirstOrDefault(x =>
+                        string.Equals(x.Variation.ScriptName, reference, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(x.Outfit.ScriptName + "." + x.Variation.ScriptName,
+                            reference, StringComparison.OrdinalIgnoreCase));
 
                 if (parent == null || !Resolve(parent, all))
                 {
