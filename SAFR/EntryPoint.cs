@@ -21,6 +21,7 @@ namespace SAFR
         private readonly CharacterCreator _creator;
         private readonly ClothingStoreManager _clothingStores;
         private readonly WorldBlipManager _worldBlips;
+        private readonly StationInteractionManager _stationInteractions;
 
         public EntryPoint()
         {
@@ -33,6 +34,8 @@ namespace SAFR
             _creator = new CharacterCreator(_uiPool, _characters);
             _clothingStores = new ClothingStoreManager(_uiPool, _characters);
             _worldBlips = new WorldBlipManager();
+            _stationInteractions = new StationInteractionManager();
+            _stationInteractions.Interacted += HandleStationInteraction;
             _mainMenu = new NativeMenu("SAFR", "STANDALONE FIRST RESPONSE");
             _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
 
@@ -161,7 +164,9 @@ namespace SAFR
 
         private void OnTick(object sender, EventArgs e)
         {
+            bool uiBlocked = _creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible || _clothingStores.IsOpen;
             _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible);
+            _stationInteractions.Update(uiBlocked);
             _uiPool.Process();
         }
 
@@ -190,12 +195,42 @@ namespace SAFR
             if (_mainMenu.Visible || _characterMenu.Visible)
                 return;
 
+            if (_stationInteractions.HandleKeyDown(e))
+                return;
+
             _clothingStores.HandleKeyDown(e);
+        }
+
+        private void HandleStationInteraction(AgencyStationBlip station, StationInteractionType type)
+        {
+            if (station == null)
+                return;
+
+            string action;
+            switch (type)
+            {
+                case StationInteractionType.OnDuty:
+                    action = "On Duty";
+                    break;
+                case StationInteractionType.Locker:
+                    action = "Locker Room";
+                    break;
+                case StationInteractionType.Armory:
+                    action = "Armory";
+                    break;
+                default:
+                    return;
+            }
+
+            SAFRLogger.Info("Station interaction requested: " + station.ScriptName + " / " + action);
+            Screen.ShowSubtitle("~b~" + station.Name + "~s~: " + action +
+                " interaction point recognized. Feature integration is in progress.", 3000);
         }
 
         private void OnAborted(object sender, EventArgs e)
         {
             _clothingStores.Shutdown();
+            _stationInteractions.Shutdown();
             _worldBlips.Shutdown();
             _creator.Shutdown();
             _uiPool.HideAll();
