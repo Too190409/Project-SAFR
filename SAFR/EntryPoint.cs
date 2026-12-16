@@ -69,7 +69,11 @@ namespace SAFR
                 {
                     string result;
                     if (_duty.EndDuty(active, Game.Player.Character, out result))
+                    {
+                        _armory.RemoveOwnedWeapons(Game.Player.Character,
+                            active.ProfileState == null ? null : active.ProfileState.Weapons);
                         Screen.ShowSubtitle("~g~SAFR~s~: " + result, 3000);
+                    }
                     else
                         Screen.ShowSubtitle("~r~SAFR~s~: " + result, 3500);
                 }
@@ -309,7 +313,11 @@ namespace SAFR
                     if (_duty.IsOnDutyFor(_characters.ActiveCharacter))
                     {
                         string offDutyMessage;
-                        bool ended = _duty.EndDuty(_characters.ActiveCharacter, Game.Player.Character, out offDutyMessage);
+                        CharacterData active = _characters.ActiveCharacter;
+                        bool ended = _duty.EndDuty(active, Game.Player.Character, out offDutyMessage);
+                        if (ended)
+                            _armory.RemoveOwnedWeapons(Game.Player.Character,
+                                active.ProfileState == null ? null : active.ProfileState.Weapons);
                         Screen.ShowSubtitle((ended ? "~g~SAFR~s~: " : "~r~SAFR~s~: ") + offDutyMessage, 3500);
                         return;
                     }
