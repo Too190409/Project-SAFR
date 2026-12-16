@@ -89,8 +89,13 @@ namespace SAFR.World
     // A custom entry with the same ScriptName replaces the base entry.
     internal static class LspdfrStationCatalog
     {
+        private static IReadOnlyList<AgencyStationBlip> _cachedStations;
+
         public static IReadOnlyList<AgencyStationBlip> Load()
         {
+            if (_cachedStations != null)
+                return _cachedStations;
+
             var agencies = new Dictionary<string, AgencyDefinition>(StringComparer.OrdinalIgnoreCase);
             var stations = new Dictionary<string, AgencyStationBlip>(StringComparer.OrdinalIgnoreCase);
 
@@ -102,9 +107,13 @@ namespace SAFR.World
             foreach (string file in GetCustomFiles("stations"))
                 LoadStationFile(file, stations, agencies);
 
-            return stations.Values
+            _cachedStations = stations.Values
                 .OrderBy(station => station.Label, StringComparer.OrdinalIgnoreCase)
                 .ToList().AsReadOnly();
+
+            SAFRLogger.Info("Loaded " + agencies.Count + " agency definitions and " +
+                _cachedStations.Count + " station definitions (base + Custom XML).");
+            return _cachedStations;
         }
 
         private static IEnumerable<string> GetCustomFiles(string prefix)
