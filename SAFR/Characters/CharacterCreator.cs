@@ -17,6 +17,10 @@ namespace SAFR.Characters
     {
         private readonly ObjectPool _pool;
         private readonly NativeMenu _menu;
+        private readonly NativeMenu _heritageMenu;
+        private readonly NativeMenu _faceMenu;
+        private readonly NativeMenu _hairMenu;
+        private readonly NativeMenu _clothingMenu;
         private readonly CharacterService _service;
         private CharacterData _character;
         private int _overlayIndex;
@@ -30,9 +34,17 @@ namespace SAFR.Characters
         {
             _pool = pool ?? throw new ArgumentNullException(nameof(pool));
             _service = service ?? throw new ArgumentNullException(nameof(service));
-            _menu = new NativeMenu("SAFR", "CHARACTER CREATOR");
+            _menu = new NativeMenu("SAFR", "CHARACTER CREATOR", "Customize your officer.");
+            _heritageMenu = new NativeMenu("SAFR", "HERITAGE", "Choose parental presets and blend values.");
+            _faceMenu = new NativeMenu("SAFR", "FACE & OVERLAYS", "Fine-tune facial structure and overlays.");
+            _hairMenu = new NativeMenu("SAFR", "HAIR & EYES", "Customize hairstyle and eye appearance.");
+            _clothingMenu = new NativeMenu("SAFR", "CLOTHING & PROPS", "Customize outfit components and accessories.");
             BuildMenu();
             _pool.Add(_menu);
+            _pool.Add(_heritageMenu);
+            _pool.Add(_faceMenu);
+            _pool.Add(_hairMenu);
+            _pool.Add(_clothingMenu);
         }
 
         public bool IsOpen => _isOpen;
@@ -304,13 +316,31 @@ namespace SAFR.Characters
             });
             Add("Save Character", "Save all appearance changes to this character's XML file.", SaveAndClose);
             Add("Cancel", "Close the creator without saving changes.", CloseWithoutSaving);
+
+            _menu.AddSubMenu(_heritageMenu);
+            _menu.AddSubMenu(_faceMenu);
+            _menu.AddSubMenu(_hairMenu);
+            _menu.AddSubMenu(_clothingMenu);
         }
 
         private void Add(string title, string description, Action action)
         {
             var item = new NativeItem(title, description);
             item.Activated += (sender, args) => action();
-            _menu.Add(item);
+
+            NativeMenu destination;
+            if (title.StartsWith("Heritage:", StringComparison.Ordinal))
+                destination = _heritageMenu;
+            else if (title.StartsWith("Face ", StringComparison.Ordinal) || title.StartsWith("Head Overlay", StringComparison.Ordinal) || title.StartsWith("Overlay ", StringComparison.Ordinal))
+                destination = _faceMenu;
+            else if (title.StartsWith("Hair ", StringComparison.Ordinal) || title.StartsWith("Eye ", StringComparison.Ordinal))
+                destination = _hairMenu;
+            else if (title.StartsWith("Clothing ", StringComparison.Ordinal) || title.StartsWith("Prop ", StringComparison.Ordinal))
+                destination = _clothingMenu;
+            else
+                destination = _menu;
+
+            destination.Add(item);
         }
 
         private CharacterAppearance Appearance => _character.Appearance;
