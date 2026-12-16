@@ -7,12 +7,13 @@ SAFR supports up to **four** saved characters. Each character is stored in an in
 - Identity: first name, last name, gender, date of birth, model and agency.
 - Heritage: mother, father, third parent and blend values.
 - Appearance: 20 face-feature values, 13 head-overlay records, hair and eye color.
-- Clothing: current component and prop variations.
+- Off-duty clothing: the character's last saved civilian look (the existing Clothing XML element), including all component and prop variations. It is not reset when the player goes off duty.
+- Duty uniform: optional agency uniform snapshot in DutyUniform, stored separately so changing or restoring a duty uniform cannot overwrite the civilian outfit.
 - Economy: per-character SAFR wallet balance (new characters start with $5,000).
-- Profile state (schema v2): character-owned health, armor, stamina, strength, lung capacity, driving, flying, shooting and wanted-level fields, plus structured inventory item and owned-weapon records.
+- Profile state (schema v2 data model, within character schema v3): character-owned health, armor, stamina, strength, lung capacity, driving, flying, shooting and wanted-level fields, plus structured inventory item and owned-weapon records.
 - Outfit presets: named clothing/prop snapshots stored in the same character XML.
 
-The repository normalizes missing arrays and values when loading older/incomplete files, upgrades older profile documents to schema v2 in memory, validates profile-state ranges and collection limits, rejects invalid identity data, disables XML DTD processing, and writes through a temporary file with a backup to reduce the risk of corrupting a character save. Schema v2 adds independent data containers; it does not yet capture or apply GTA gameplay stats, inventory or weapons in-game. Those runtime adapters are a later implementation stage.
+The repository normalizes missing arrays and values when loading older/incomplete files, upgrades older profile documents to schema v3 in memory, validates profile-state ranges and collection limits, rejects invalid identity data, disables XML DTD processing, and writes through a temporary file with a backup to reduce the risk of corrupting a character save. Schema v2 adds independent data containers; it does not yet capture or apply GTA gameplay stats, inventory or weapons in-game. Those runtime adapters are a later implementation stage.
 
 This is SAFR's own character schema. It is not claimed to be an LSPDFR XML schema.
 
@@ -51,3 +52,7 @@ The 14 standard vanilla clothing stores are active interaction points. Approach 
 - **Delete Clothing** asks for the literal confirmation DELETE before removing a preset.
 
 Presets are character-specific and persist in the character XML. The shop editor restores the previous look if the user cancels or closes the preview menu without purchasing. The editor currently uses native menu actions to cycle drawable and texture indices; visual thumbnails, branded item catalogs and store-tier pricing remain future polish work. Saved presets can be worn from the Update Clothing preset actions.
+
+## Duty and off-duty clothing separation
+
+The existing character XML element Clothing is the persistent off-duty/civilian outfit. Clothing-store purchases and the Wear Outfit preset action update this civilian outfit, so the character returns to the last saved civilian look after a duty shift. The optional DutyUniform element is reserved for a separate agency-issued uniform and must never replace Clothing. Older character XML files without DutyUniform remain valid; their saved Clothing outfit is preserved during migration.
