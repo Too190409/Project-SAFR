@@ -8,6 +8,7 @@ using LemonUI.Menus;
 using SAFR.Characters;
 using SAFR.Clothing;
 using SAFR.Core;
+using SAFR.World;
 
 namespace SAFR
 {
@@ -19,6 +20,7 @@ namespace SAFR
         private readonly CharacterService _characters;
         private readonly CharacterCreator _creator;
         private readonly ClothingStoreManager _clothingStores;
+        private readonly WorldBlipManager _worldBlips;
 
         public EntryPoint()
         {
@@ -30,6 +32,7 @@ namespace SAFR
             _uiPool = new ObjectPool();
             _creator = new CharacterCreator(_uiPool, _characters);
             _clothingStores = new ClothingStoreManager(_uiPool, _characters);
+            _worldBlips = new WorldBlipManager();
             _mainMenu = new NativeMenu("SAFR", "STANDALONE FIRST RESPONSE");
             _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
 
@@ -193,6 +196,7 @@ namespace SAFR
         private void OnAborted(object sender, EventArgs e)
         {
             _clothingStores.Shutdown();
+            _worldBlips.Shutdown();
             _creator.Shutdown();
             _uiPool.HideAll();
             SAFRLogger.Info("SAFR script aborted.");
