@@ -99,11 +99,7 @@ namespace SAFR.World
             try
             {
                 XmlDocument document = LoadXml(path);
-                XmlNodeList nodes = document.SelectNodes("/Agencies/Agency");
-                if (nodes == null)
-                    return;
-
-                foreach (XmlNode node in nodes)
+                foreach (XmlNode node in GetDirectChildren(document.DocumentElement, "Agency"))
                 {
                     string scriptName = ReadElement(node, "ScriptName");
                     string name = ReadElement(node, "Name");
@@ -135,14 +131,10 @@ namespace SAFR.World
             try
             {
                 XmlDocument document = LoadXml(path);
-                XmlNodeList nodes = document.SelectNodes("/Stations/Station");
-                if (nodes == null)
-                    return;
-
-                foreach (XmlNode node in nodes)
+                foreach (XmlNode node in GetDirectChildren(document.DocumentElement, "Station"))
                 {
                     string name = ReadElement(node, "Name");
-                    string scriptName = ReadElement(node, "ScriptName");
+                    string scriptName = ReadElement(node, "ScriptName") ?? ReadElement(node, "Scriptname");
                     string agencyRef = ReadElement(node, "Agency");
                     StationVector position;
                     float heading;
@@ -296,10 +288,24 @@ namespace SAFR.World
             return document;
         }
 
+        private static IEnumerable<XmlNode> GetDirectChildren(XmlNode parent, string elementName)
+        {
+            if (parent == null)
+                yield break;
+
+            foreach (XmlNode child in parent.ChildNodes)
+            {
+                if (child.NodeType == XmlNodeType.Element &&
+                    child.LocalName.Equals(elementName, StringComparison.OrdinalIgnoreCase))
+                    yield return child;
+            }
+        }
+
         private static string ReadElement(XmlNode node, string elementName)
         {
-            XmlNode child = node.SelectSingleNode(elementName);
-            return child == null ? null : child.InnerText.Trim();
+            foreach (XmlNode child in GetDirectChildren(node, elementName))
+                return child.InnerText.Trim();
+            return null;
         }
 
         private static string GetAttribute(XmlNode node, string attributeName)
