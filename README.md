@@ -3,7 +3,7 @@
 **Author:** TooXMorph  
 **Target:** Grand Theft Auto V Legacy  
 **Runtime:** ScriptHookVDotNet 3 (SHVDN3), .NET Framework 4.8  
-**UI:** LemonUI SHVDN3, embedded into the final SAFR assembly
+**UI:** LemonUI SHVDN3 (external runtime dependency)
 
 SAFR is a standalone first-response framework for GTA V Legacy. It is designed to provide an LSPDFR-style gameplay framework without depending on Rage Plugin Hook or FiveM.
 
@@ -13,7 +13,7 @@ SAFR is under active development and is **not a release build**.
 
 - [x] SHVDN3 project targeting .NET Framework 4.8
 - [x] LemonUI SHVDN3 package reference for compilation
-- [x] Costura.Fody configuration to embed LemonUI into `SAFR.dll`
+- [x] LemonUI configured as an external runtime dependency
 - [x] Initial SAFR menu and script lifecycle
 - [x] Runtime data-folder bootstrap and file logger
 - [x] Character XML model, validation, normalization and persistence repository
@@ -39,7 +39,7 @@ SAFR is under active development and is **not a release build**.
 4. Build using **Release | x64**.
 5. Copy `SAFR.dll` from the build output into `GTA V/scripts/`.
 
-The build uses LemonUI as a compile-time package and Costura.Fody to embed its managed assembly into `SAFR.dll`. The intention is that users do not need to install `LemonUI.SHVDN3.dll` separately. SHVDN3 itself remains a required game runtime and must be installed normally.
+The build references LemonUI as a compile-time package and copies its runtime assembly beside `SAFR.dll`. Install `LemonUI.SHVDN3.dll` in `GTA V/scripts/` alongside `SAFR.dll`. SHVDN3 itself remains a required game runtime and must be installed normally. SAFR does not bundle or embed LemonUI.
 
 ## Install layout
 
@@ -48,6 +48,7 @@ GTA V/
 ├── ScriptHookV.dll
 └── scripts/
     ├── SAFR.dll
+    ├── LemonUI.SHVDN3.dll
     └── SAFR/
         ├── settings.ini
         ├── chars/
