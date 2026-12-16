@@ -62,6 +62,7 @@ namespace SAFR.World
     {
         public string Model { get; set; }
         public string Outfit { get; set; }
+        public int Chance { get; set; } = 100;
         public Dictionary<string, string> Attributes { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     }
 
@@ -217,7 +218,18 @@ namespace SAFR.World
                 {
                     foreach (XmlNode pedNode in GetDirectChildren(pedsNode, "Ped"))
                     {
-                        var ped = new AgencyPedDefinition { Model = pedNode.InnerText.Trim(), Outfit = GetAttribute(pedNode, "outfit") };
+                        int pedChance = 100;
+                        string chanceText = GetAttribute(pedNode, "chance");
+                        if (!string.IsNullOrWhiteSpace(chanceText) &&
+                            (!int.TryParse(chanceText, NumberStyles.Integer, CultureInfo.InvariantCulture, out pedChance) ||
+                             pedChance < 0 || pedChance > 100))
+                            continue;
+                        var ped = new AgencyPedDefinition
+                        {
+                            Model = pedNode.InnerText.Trim(),
+                            Outfit = GetAttribute(pedNode, "outfit"),
+                            Chance = pedChance
+                        };
                         if (pedNode.Attributes != null)
                         {
                             foreach (XmlAttribute attribute in pedNode.Attributes)
