@@ -37,6 +37,18 @@ namespace SAFR.Characters
 
         public bool IsOpen => _isOpen;
 
+        public void Shutdown()
+        {
+            if (Game.Player.Character.Exists())
+                Function.Call(Hash.FREEZE_ENTITY_POSITION, Game.Player.Character.Handle, false);
+            _menu.Visible = false;
+            StopPreviewCamera();
+            if (Game.Player.Character.Exists())
+                Function.Call(Hash.FREEZE_ENTITY_POSITION, Game.Player.Character.Handle, false);
+            _isOpen = false;
+            _character = null;
+        }
+
         public bool Open(CharacterData character)
         {
             if (character == null)
@@ -296,6 +308,7 @@ namespace SAFR.Characters
         {
             StopPreviewCamera();
             Ped ped = Game.Player.Character;
+            Function.Call(Hash.FREEZE_ENTITY_POSITION, ped.Handle, true);
             Vector3 position = ped.Position;
             float heading = ped.Heading * (float)Math.PI / 180f;
             float forwardX = (float)Math.Sin(heading);
