@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using SAFR.Characters;
 using GTA;
 using GTA.Native;
 using SAFR.Core;
@@ -11,6 +13,7 @@ namespace SAFR.World
         public int WeaponsIssued { get; set; }
         public int ComponentsIssued { get; set; }
         public int ArmorIssued { get; set; }
+        public List<OwnedWeaponData> OwnedWeapons { get; set; } = new List<OwnedWeaponData>();
     }
 
     internal sealed class ArmoryService
@@ -41,6 +44,14 @@ namespace SAFR.World
 
                 Function.Call(Hash.GIVE_WEAPON_TO_PED, ped.Handle, weaponHash, 120, false, !weapon.IsStunWeapon);
                 result.WeaponsIssued++;
+                foreach (OwnedWeaponData existing in result.OwnedWeapons)
+                    existing.Equipped = false;
+                result.OwnedWeapons.Add(new OwnedWeaponData
+                {
+                    WeaponHash = weapon.Model,
+                    Ammo = 120,
+                    Equipped = !weapon.IsStunWeapon
+                });
 
                 foreach (string component in weapon.Components)
                 {
