@@ -19,6 +19,7 @@ namespace SAFR
         private readonly NativeMenu _characterMenu;
         private readonly CharacterService _characters;
         private readonly CharacterCreator _creator;
+        private readonly DutyService _duty;
         private readonly ClothingStoreManager _clothingStores;
         private readonly WorldBlipManager _worldBlips;
         private readonly StationInteractionManager _stationInteractions;
@@ -32,16 +33,29 @@ namespace SAFR
 
             _uiPool = new ObjectPool();
             _creator = new CharacterCreator(_uiPool, _characters);
-            _clothingStores = new ClothingStoreManager(_uiPool, _characters);
+            _duty = new DutyService(_characters);
+            _clothingStores = new ClothingStoreManager(_uiPool, _characters, _duty);
             _worldBlips = new WorldBlipManager();
             _stationInteractions = new StationInteractionManager();
             _stationInteractions.Interacted += HandleStationInteraction;
             _mainMenu = new NativeMenu("SAFR", "STANDALONE FIRST RESPONSE");
             _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
 
-            var dutyItem = new NativeItem("Go On Duty", "Start a patrol shift.");
+            var dutyItem = new NativeItem("Duty Status", "Start duty at a station or end your current shift.");
             dutyItem.Activated += (sender, args) =>
-                Screen.ShowSubtitle("~b~SAFR~s~: Duty module is not implemented yet.", 3500);
+            {
+                CharacterData active = _characters.ActiveCharacter;
+                if (_duty.IsOnDuty && _duty.IsOnDutyFor(active))
+                {
+                    string result;
+                    if (_duty.EndDuty(active, Game.Player.Character, out result))
+                        Screen.ShowSubtitle("~g~SAFR~s~: " + result, 3000);
+                    else
+                        Screen.ShowSubtitle("~r~SAFR~s~: " + result, 3500);
+                }
+                else
+                    Screen.ShowSubtitle("~b~SAFR~s~: Start duty at a configured station's On Duty point.", 3500);
+            };
 
             var characterItem = new NativeItem("Characters", "Select or create one of your four characters.");
             characterItem.Activated += (sender, args) =>
@@ -93,6 +107,12 @@ namespace SAFR
 
         private void HandleCharacterSlot(int slotIndex)
         {
+            if (_duty.IsOnDuty)
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Go off duty before switching characters.", 3500);
+                return;
+            }
+
             var saved = _characters.GetCharacters();
 
             if (slotIndex < saved.Count)
@@ -119,6 +139,9 @@ namespace SAFR
 
         private void CreateCharacter()
         {
+            if (_duty.IsOnDuty)
+                return;
+
             Screen.ShowSubtitle("Enter the character's first name.", 2500);
             string firstName = Game.GetUserInput();
             if (string.IsNullOrWhiteSpace(firstName))
@@ -210,8 +233,30 @@ namespace SAFR
             switch (type)
             {
                 case StationInteractionType.OnDuty:
-                    action = "On Duty";
-                    break;
+                    if (_duty.IsOnDutyFor(_characters.ActiveCharacter))
+                    {
+                        string offDutyMessage;
+                        bool ended = _duty.EndDuty(_characters.ActiveCharacter, Game.Player.Character, out offDutyMessage);
+                        Screen.ShowSubtitle((ended ? "~g~SAFR~s~: " : "~r~SAFR~s~: ") + offDutyMessage, 3500);
+                        return;
+                    }
+
+                    if (_duty.IsOnDuty)
+                    {
+                        Screen.ShowSubtitle("~r~SAFR~s~: Another character is already on duty.", 3500);
+                        return;
+                    }
+
+                    if (_characters.ActiveCharacter == null)
+                    {
+                        Screen.ShowSubtitle("~r~SAFR~s~: Select a character before starting duty.", 3500);
+                        return;
+                    }
+
+                    string onDutyMessage;
+                    bool started = _duty.StartDuty(_characters.ActiveCharacter, Game.Player.Character, out onDutyMessage);
+                    Screen.ShowSubtitle((started ? "~g~SAFR~s~: " : "~r~SAFR~s~: ") + onDutyMessage, 3500);
+                    return;
                 case StationInteractionType.Locker:
                     action = "Locker Room";
                     break;
@@ -230,6 +275,7 @@ namespace SAFR
         private void OnAborted(object sender, EventArgs e)
         {
             _clothingStores.Shutdown();
+            _duty.Shutdown();
             _stationInteractions.Shutdown();
             _worldBlips.Shutdown();
             _creator.Shutdown();
