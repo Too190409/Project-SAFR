@@ -21,6 +21,7 @@ SAFR is under active development and is **not a release build**.
 - [x] Basic character menu with create/select flow and keyboard name input
 - [x] Freemode appearance application layer for saved face, hair, overlay and clothing data
 - [x] Character creator menu integrated with character create/select flow
+- [x] Character creator organized into Heritage, Face & Overlays, Hair & Eyes, and Clothing & Props submenus
 - [x] Live freemode ped preview camera
 - [x] Heritage, facial features, head overlays, hair, eye color, clothing and prop editing
 - [x] Immediate appearance preview and XML save/cancel flow
@@ -37,7 +38,7 @@ SAFR is under active development and is **not a release build**.
 2. Open `SAFR/SAFR.csproj`.
 3. Restore NuGet packages.
 4. Build using **Release | x64**.
-5. Copy `SAFR.dll` from the build output into `GTA V/scripts/`.
+5. Copy both `SAFR.dll` and `LemonUI.SHVDN3.dll` from `SAFR/bin/Release/` into `GTA V/scripts/`.
 
 The build references LemonUI as a compile-time package and copies its runtime assembly beside `SAFR.dll`. Install `LemonUI.SHVDN3.dll` in `GTA V/scripts/` alongside `SAFR.dll`. SHVDN3 itself remains a required game runtime and must be installed normally. SAFR does not bundle or embed LemonUI.
 
