@@ -161,8 +161,18 @@ namespace SAFR.Characters
             character.Appearance.FaceFeatures = Resize(character.Appearance.FaceFeatures, 20);
             character.Appearance.HeadOverlays = Resize(character.Appearance.HeadOverlays, 13);
             character.Clothing = character.Clothing ?? new CharacterClothing();
-            character.Clothing.Components = Resize(character.Clothing.Components, 12);
-            character.Clothing.Props = Resize(character.Clothing.Props, 8);
+            NormalizeClothing(character.Clothing);
+            character.OutfitPresets = character.OutfitPresets ?? new List<OutfitPreset>();
+            foreach (var outfit in character.OutfitPresets)
+            {
+                if (outfit == null)
+                    continue;
+                Guid outfitId;
+                outfit.Id = Guid.TryParse(outfit.Id, out outfitId) ? outfitId.ToString("N") : Guid.NewGuid().ToString("N");
+                outfit.Name = CleanName(outfit.Name);
+                outfit.Clothing = outfit.Clothing ?? new CharacterClothing();
+                NormalizeClothing(outfit.Clothing);
+            }
 
             for (int i = 0; i < character.Appearance.HeadOverlays.Length; i++)
             {
@@ -177,6 +187,20 @@ namespace SAFR.Characters
             for (int i = 0; i < character.Clothing.Props.Length; i++)
                 if (character.Clothing.Props[i] == null)
                     character.Clothing.Props[i] = new VariationData { Id = i, Drawable = -1 };
+        }
+
+        private static void NormalizeClothing(CharacterClothing clothing)
+        {
+            clothing.Components = Resize(clothing.Components, 12);
+            clothing.Props = Resize(clothing.Props, 8);
+
+            for (int i = 0; i < clothing.Components.Length; i++)
+                if (clothing.Components[i] == null)
+                    clothing.Components[i] = new VariationData { Id = i, Drawable = -1 };
+
+            for (int i = 0; i < clothing.Props.Length; i++)
+                if (clothing.Props[i] == null)
+                    clothing.Props[i] = new VariationData { Id = i, Drawable = -1 };
         }
 
         private static T[] Resize<T>(T[] source, int length) where T : new()
@@ -208,6 +232,16 @@ namespace SAFR.Characters
                 throw new InvalidDataException("Date of birth is invalid.");
             if (character.Appearance.EyeColor < 0 || character.Appearance.EyeColor > 31)
                 throw new InvalidDataException("Eye color is outside the supported range.");
+            if (character.Cash < 0)
+                throw new InvalidDataException("Character cash cannot be negative.");
+            if (character.OutfitPresets != null)
+            {
+                foreach (var outfit in character.OutfitPresets)
+                {
+                    if (outfit == null || string.IsNullOrWhiteSpace(outfit.Name) || outfit.Name.Length > 32)
+                        throw new InvalidDataException("Outfit names must contain 1-32 characters.");
+                }
+            }
 
             var heritage = character.Appearance.Heritage;
             if (heritage.Mother < 0 || heritage.Mother > 45 || heritage.Father < 0 || heritage.Father > 45 ||
