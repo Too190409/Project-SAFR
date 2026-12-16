@@ -19,8 +19,8 @@ namespace SAFR.Clothing
 
         private static readonly string[] ComponentNames =
         {
-            "Face / Mask", "Hair", "Arms", "Legs", "Bags", "Shoes",
-            "Accessories", "Undershirt", "Body / Torso", "Armor", "Decals", "Top"
+            "Face", "Mask", "Hair", "Arms", "Legs", "Bags",
+            "Shoes", "Accessories", "Undershirt", "Armor", "Decals", "Top"
         };
 
         private readonly ObjectPool _pool;
@@ -290,6 +290,13 @@ namespace SAFR.Clothing
             if (character == null)
                 return;
 
+            CharacterClothing current = _outfits.CaptureCurrent(Game.Player.Character);
+            if (!ClothingMatches(character.Clothing, current))
+            {
+                Notify("Buy your clothing changes before saving an outfit preset.");
+                return;
+            }
+
             Screen.ShowSubtitle("Enter a name for this outfit preset.", 2500);
             string name = Game.GetUserInput("Outfit name");
             if (string.IsNullOrWhiteSpace(name))
@@ -297,7 +304,7 @@ namespace SAFR.Clothing
 
             try
             {
-                var preset = _outfits.SavePreset(character, name, _outfits.CaptureCurrent(Game.Player.Character));
+                var preset = _outfits.SavePreset(character, name, current);
                 Notify("Saved outfit: " + preset.Name);
             }
             catch (Exception ex)
@@ -330,6 +337,11 @@ namespace SAFR.Clothing
                         try
                         {
                             var current = _outfits.CaptureCurrent(Game.Player.Character);
+                            if (!ClothingMatches(character.Clothing, current))
+                            {
+                                Notify("Buy your clothing changes before updating a saved preset.");
+                                return;
+                            }
                             _outfits.UpdatePreset(character, selected.Id, current);
                             character.Clothing = OutfitService.Clone(current);
                             _characters.Save(character);
@@ -363,6 +375,29 @@ namespace SAFR.Clothing
             _presetMenu.Visible = true;
         }
 
+        private static bool ClothingMatches(CharacterClothing left, CharacterClothing right)
+        {
+            if (left == null || right == null)
+                return false;
+
+            for (int i = 0; i < 12; i++)
+            {
+                VariationData a = left.Components != null && i < left.Components.Length ? left.Components[i] : null;
+                VariationData b = right.Components != null && i < right.Components.Length ? right.Components[i] : null;
+                if (a == null || b == null || a.Drawable != b.Drawable || a.Texture != b.Texture)
+                    return false;
+            }
+
+            for (int i = 0; i < 8; i++)
+            {
+                VariationData a = left.Props != null && i < left.Props.Length ? left.Props[i] : null;
+                VariationData b = right.Props != null && i < right.Props.Length ? right.Props[i] : null;
+                if (a == null || b == null || a.Drawable != b.Drawable || a.Texture != b.Texture)
+                    return false;
+            }
+
+            return true;
+        }
         private static int Wrap(int value, int count)
         {
             if (count <= 0)
