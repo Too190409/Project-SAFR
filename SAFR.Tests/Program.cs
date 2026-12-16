@@ -81,6 +81,7 @@ internal static class Program
                         <SpawnPoint chance=""50"" position=""132, 232, 32"" heading=""270"">
                           <Ped outfit=""patrol.male"" inventory=""default"">mp_m_freemode_01</Ped>
                         </SpawnPoint>
+                        <SpawnPoint chance=""50"" position=""invalid"" heading=""270"" />
                       </AmbientSpawns>
                     </Station>
                     <Station>
@@ -108,6 +109,7 @@ internal static class Program
                       <ScriptName>custom_outpost</ScriptName>
                       <Position>50, 60, 70</Position>
                       <Heading>270</Heading>
+                      <LockerPosition>NaN, 2, 3</LockerPosition>
                     </Station>
                     <Station>
                       <Name>Invalid Missing Agency</Name>
