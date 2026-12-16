@@ -70,4 +70,4 @@ SAFR uses [LemonUI](https://github.com/LemonUIbyLemon/LemonUI), licensed under M
 
 ## Validation status
 
-The repository changes have been committed, but the project has not yet been compiled with the target Visual Studio/SHVDN toolchain or tested in GTA V. The creator is an early functional editor: controls currently advance values on activation rather than using continuous sliders, and its camera framing/appearance ranges still require in-game validation. Treat the current branch as development source, not a playable release.
+The repository changes have been committed, but the project has not yet been compiled with the target Visual Studio/SHVDN toolchain or tested in GTA V. The creator is an early functional editor: values are changed through forward/backward menu actions rather than continuous analog sliders, and camera framing/appearance ranges still require in-game validation. A Windows GitHub Actions build workflow has been added, but no successful build result has been confirmed yet. Treat the current branch as development source, not a playable release.
