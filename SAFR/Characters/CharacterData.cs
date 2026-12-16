@@ -8,7 +8,7 @@ namespace SAFR.Characters
     public sealed class CharacterData
     {
         [XmlAttribute("schemaVersion")]
-        public int SchemaVersion { get; set; } = 1;
+        public int SchemaVersion { get; set; } = 2;
 
         [XmlElement("Id")]
         public string Id { get; set; } = Guid.NewGuid().ToString("N");
@@ -39,6 +39,9 @@ namespace SAFR.Characters
 
         [XmlElement("Cash")]
         public int Cash { get; set; } = 5000;
+
+        [XmlElement("ProfileState")]
+        public CharacterProfileState ProfileState { get; set; } = new CharacterProfileState();
 
         [XmlArray("OutfitPresets")]
         [XmlArrayItem("Outfit")]
