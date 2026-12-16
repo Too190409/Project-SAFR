@@ -330,7 +330,7 @@ namespace SAFR.Clothing
 
             CharacterClothing current = _outfits.CaptureCurrent(Game.Player.Character);
             int price = CalculatePurchasePrice(_originalClothing, current);
-            if (price <= 0)
+            if (price < 0)
             {
                 Notify("No clothing changes to purchase.");
                 return;
@@ -398,6 +398,8 @@ namespace SAFR.Clothing
                     changedProps++;
             }
 
+            if (changedComponents == 0 && changedProps == 0)
+                return -1;
             return changedComponents * _componentPurchasePrice + changedProps * _propPurchasePrice;
         }
 
