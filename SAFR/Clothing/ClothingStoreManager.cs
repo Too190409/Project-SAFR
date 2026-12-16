@@ -108,7 +108,7 @@ namespace SAFR.Clothing
                 return;
             }
 
-            Notify("Welcome to " + _nearbyStore.Name + ".");
+            Notify("Welcome to " + _nearbyStore.Name + ". Balance: $" + _characters.ActiveCharacter.Cash);
             _storeMenu.Visible = true;
             SAFRLogger.Info("Opened clothing store: " + _nearbyStore.Name);
         }
