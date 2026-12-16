@@ -29,7 +29,17 @@ namespace SAFR.Core
             if (!File.Exists(Settings))
             {
                 File.WriteAllText(Settings,
-                    "[General]\\r\\nMaxCharacters=4\\r\\n\\r\\n[Controls]\\r\\nMenuKey=F10\\r\\n\\r\\n[Clothing]\\r\\nStartingCash=5000\\r\\nComponentPrice=50\\r\\nPropPrice=25\\r\\nInteractionRadius=2.0\\r\\n\\r\\n[Debug]\\r\\nEnableLogging=true\\r\\n");
+                    "[General]\r\n" +
+                    "MaxCharacters=4\r\n\r\n" +
+                    "[Controls]\r\n" +
+                    "MenuKey=F10\r\n\r\n" +
+                    "[Clothing]\r\n" +
+                    "StartingCash=5000\r\n" +
+                    "ComponentPrice=50\r\n" +
+                    "PropPrice=25\r\n" +
+                    "InteractionRadius=2.0\r\n\r\n" +
+                    "[Debug]\r\n" +
+                    "EnableLogging=true\r\n");
             }
         }
     }
