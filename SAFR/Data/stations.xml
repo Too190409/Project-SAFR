@@ -28,8 +28,9 @@
                                    X, Y, Z; heading
     GarageSpawnPosition  (optional) Vehicle spawn point and heading. Format:
                                    X, Y, Z; heading
-    DropOffPosition      (optional) Arrested-person drop-off point and heading.
-                                   Format: X, Y, Z; heading
+    DropOffPosition      (optional) Arrested-person drop-off position.
+                                   Format: X, Y, Z. An optional '; heading'
+                                   suffix is also accepted.
     AmbientSpawns        (optional) Container for AmbientSpawnInfo entries.
                                    Each SpawnPoint supports:
                                      chance   - spawn probability (0-100)
@@ -64,7 +65,7 @@
     <Heading>90.0</Heading>
     <GaragePosition>452.0f, -1017.0f, 28.4f; 90.0f</GaragePosition>
     <GarageSpawnPosition>436.0f, -1018.0f, 27.7f; 90.0f</GarageSpawnPosition>
-    <DropOffPosition>408.0f, -996.0f, 29.3f; 180.0f</DropOffPosition>
+    <DropOffPosition>408.0f, -996.0f, 29.3f</DropOffPosition>
     <LockerPosition>452.5f, -992.7f, 30.7f</LockerPosition>
     <ArmoryPosition>461.0f, -981.5f, 30.7f</ArmoryPosition>
   </Station>
