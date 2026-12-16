@@ -184,7 +184,7 @@ namespace SAFR.Clothing
             AddStoreAction("Buy Clothing", "Browse and purchase clothing and props.", BeginPurchase);
             AddStoreAction("Save Clothing", "Save your current outfit as a named preset.", SaveCurrentPreset);
             AddStoreAction("Delete Clothing", "Delete one of your saved outfit presets.", () => OpenPresetSelection(false));
-            AddStoreAction("Update Clothing", "Replace a saved preset with your current outfit.", () => OpenPresetSelection(true));
+            AddStoreAction("Update Clothing", "Wear a saved preset or replace it with your current purchased outfit.", () => OpenPresetSelection(true));
         }
 
         private void AddStoreAction(string title, string description, Action action)
@@ -457,13 +457,13 @@ namespace SAFR.Clothing
             _presetMenu.Clear();
             _presetMenu.Name = update ? "UPDATE CLOTHING" : "DELETE CLOTHING";
             _presetMenu.Description = update
-                ? "Choose the preset to replace with your current outfit."
+                ? "Choose a saved preset to wear or update."
                 : "Choose the preset you want to delete.";
 
             foreach (var preset in character.OutfitPresets.ToList())
             {
                 OutfitPreset selected = preset;
-                var item = new NativeItem(selected.Name, update ? "Replace this preset with your current outfit." : "Delete this saved outfit preset.");
+                var item = new NativeItem(selected.Name, update ? "Choose how to use this saved preset." : "Delete this saved outfit preset.");
                 item.Activated += (sender, args) =>
                 {
                     if (update)
