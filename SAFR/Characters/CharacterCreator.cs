@@ -176,14 +176,18 @@ namespace SAFR.Characters
             Add("Clothing Drawable", "Cycle drawable for selected component.", () =>
             {
                 var item = GetComponent(_componentIndex);
-                int drawableCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, _componentIndex);\n                item.Drawable = Next(item.Drawable, 0, Math.Max(0, drawableCount - 1));\n                int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);\n                item.Texture = Math.Min(item.Texture, Math.Max(0, textureCount - 1));
+                int drawableCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, _componentIndex);
+                item.Drawable = Next(item.Drawable, 0, Math.Max(0, drawableCount - 1));
+                int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
+                item.Texture = Math.Min(item.Texture, Math.Max(0, textureCount - 1));
                 Preview();
                 Notify("Component " + _componentIndex + " drawable: " + item.Drawable);
             });
             Add("Clothing Texture", "Cycle texture for selected component.", () =>
             {
                 var item = GetComponent(_componentIndex);
-                int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);\n                item.Texture = Next(item.Texture, 0, Math.Max(0, textureCount - 1));
+                int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
+                item.Texture = Next(item.Texture, 0, Math.Max(0, textureCount - 1));
                 Preview();
                 Notify("Component " + _componentIndex + " texture: " + item.Texture);
             });
@@ -195,7 +199,13 @@ namespace SAFR.Characters
             Add("Prop Drawable", "Cycle prop drawable; -1 clears the prop.", () =>
             {
                 var item = GetProp(_propIndex);
-                int drawableCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_VARIATIONS, Game.Player.Character.Handle, _propIndex);\n                item.Drawable = item.Drawable >= drawableCount - 1 ? -1 : item.Drawable + 1;\n                if (item.Drawable >= 0)\n                {\n                    int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _propIndex, item.Drawable);\n                    item.Texture = Math.Min(item.Texture, Math.Max(0, textureCount - 1));\n                }
+                int drawableCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_VARIATIONS, Game.Player.Character.Handle, _propIndex);
+                item.Drawable = item.Drawable >= drawableCount - 1 ? -1 : item.Drawable + 1;
+                if (item.Drawable >= 0)
+                {
+                    int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _propIndex, item.Drawable);
+                    item.Texture = Math.Min(item.Texture, Math.Max(0, textureCount - 1));
+                }
                 Preview();
                 Notify("Prop " + _propIndex + " drawable: " + item.Drawable);
             });
