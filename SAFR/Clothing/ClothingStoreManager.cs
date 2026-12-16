@@ -53,6 +53,12 @@ namespace SAFR.Clothing
 
         public void Update(bool characterCreatorOpen)
         {
+            if (_editorOpen && !_editorMenu.Visible)
+                CancelPurchase();
+
+            if (_presetMenu != null && !_presetMenu.Visible && !_storeMenu.Visible && !_editorOpen)
+                _storeMenu.Visible = true;
+
             if (characterCreatorOpen || Game.IsPaused || _editorOpen || IsOpen)
                 return;
 
@@ -81,7 +87,7 @@ namespace SAFR.Clothing
 
         public void HandleKeyDown(KeyEventArgs e)
         {
-            if (e.KeyCode != Keys.E || Game.IsPaused)
+            if (e.KeyCode != Keys.E || Game.IsPaused || _editorOpen)
                 return;
 
             if (_storeMenu.Visible)
