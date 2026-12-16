@@ -86,7 +86,15 @@ namespace SAFR
             settingsItem.Activated += (sender, args) =>
                 Screen.ShowSubtitle("~b~SAFR~s~: Settings menu is not implemented yet.", 3500);
 
+            var armoryItem = new NativeItem("Agency Armory", "Open the active agency's inventory locker while on duty.");
+            armoryItem.Activated += (sender, args) =>
+            {
+                _mainMenu.Visible = false;
+                OpenArmory(null);
+            };
+
             _mainMenu.Add(dutyItem);
+            _mainMenu.Add(armoryItem);
             _mainMenu.Add(characterItem);
             _mainMenu.Add(settingsItem);
 
@@ -306,6 +314,8 @@ namespace SAFR
                     string onDutyMessage;
                     bool started = _duty.StartDuty(_characters.ActiveCharacter, Game.Player.Character, out onDutyMessage);
                     Screen.ShowSubtitle((started ? "~g~SAFR~s~: " : "~r~SAFR~s~: ") + onDutyMessage, 3500);
+                    if (started)
+                        IssueDutyInventory(_characters.ActiveCharacter);
                     return;
                 case StationInteractionType.Locker:
                     OpenUniformLocker(station);
@@ -326,8 +336,48 @@ namespace SAFR
         }
 
 
+
+        private void IssueDutyInventory(CharacterData character)
+        {
+            if (character == null)
+                return;
+
+            string inventoryName = character.ProfileState == null ? null : character.ProfileState.InventoryPreset;
+            InventoryDefinition inventory = InventoryCatalog.Find(_inventories, inventoryName);
+            if (inventory == null)
+            {
+                AgencyDefinition agency = LspdfrStationCatalog.Agencies.FirstOrDefault(x =>
+                    string.Equals(x.ScriptName, character.Agency, StringComparison.OrdinalIgnoreCase));
+                inventory = InventoryCatalog.Find(_inventories, agency == null ? null : agency.Inventory);
+            }
+
+            if (inventory == null)
+            {
+                SAFRLogger.Warn("No configured inventory found for agency " + character.Agency + ".");
+                return;
+            }
+
+            try
+            {
+                ArmoryResult result = _armory.Issue(Game.Player.Character, inventory);
+                if (character.ProfileState == null)
+                    character.ProfileState = new CharacterProfileState();
+                character.ProfileState.InventoryPreset = inventory.ScriptName;
+                _characters.Save(character);
+                Screen.ShowSubtitle("~g~SAFR~s~: Duty loadout issued: " + inventory.Name + ".", 3000);
+                SAFRLogger.Info("Issued duty inventory " + inventory.ScriptName + " to " + character.DisplayName +
+                    " (weapons: " + result.WeaponsIssued + ", components: " + result.ComponentsIssued + ").");
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Could not issue duty inventory: " + ex);
+                Screen.ShowSubtitle("~r~SAFR~s~: Duty started, but the weapon loadout could not be issued.", 4000);
+            }
+        }
+
         private void OpenArmory(AgencyStationBlip station)
         {
+            _mainMenu.Visible = false;
             CharacterData character = _characters.ActiveCharacter;
             if (character == null || !_duty.IsOnDutyFor(character))
             {
