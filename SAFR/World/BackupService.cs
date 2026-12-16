@@ -80,11 +80,11 @@ namespace SAFR.World
                 if (officer == null || !officer.Exists())
                     continue;
 
-                VehicleSeat seat = i == 0 ? VehicleSeat.Driver : VehicleSeat.Passenger;
+                VehicleSeat seat = spawned == 0 ? VehicleSeat.Driver : VehicleSeat.Passenger;
                 officer.SetIntoVehicle(vehicle, seat);
                 Function.Call(Hash.SET_PED_AS_COP, officer.Handle, true);
                 Function.Call(Hash.SET_PED_KEEP_TASK, officer.Handle, true);
-                if (i == 0)
+                if (spawned == 0)
                     driver = officer;
                 spawned++;
             }
