@@ -38,7 +38,8 @@ namespace SAFR.World
             // the player's unrelated Story Mode weapon inventory.
             if (previouslyIssuedWeapons != null)
             {
-                foreach (OwnedWeaponData previous in previouslyIssuedWeapons.Where(x => x != null))
+                foreach (OwnedWeaponData previous in previouslyIssuedWeapons.Where(x => x != null &&
+                    !string.IsNullOrWhiteSpace(x.WeaponHash)))
                 {
                     int previousHash = Game.GenerateHash(previous.WeaponHash);
                     Function.Call(Hash.REMOVE_WEAPON_FROM_PED, ped.Handle, previousHash);
