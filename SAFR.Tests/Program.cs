@@ -246,6 +246,8 @@ internal static class Program
                       <Base>m_base</Base>
                       <Components><Component id=""11"" drawable=""21"" texture=""1"" /></Components>
                     </Variation>
+                  </Variations>
+                  <Variations>
                     <Variation>
                       <Name>Female Patrol</Name>
                       <ScriptName>f_base</ScriptName>
@@ -296,6 +298,8 @@ internal static class Program
         var femaleUniforms = UniformCatalog.GetAvailable(definitions, female);
         Assert(femaleUniforms.Count == 1 && femaleUniforms[0].VariationScriptName == "f_base",
             "Female LSPD profile received an incorrect uniform variation.");
+        Assert(femaleUniforms[0].Clothing.Components[11].Drawable == 31,
+            "Female variation stored in a second LSPDFR Variations block was not parsed.");
 
         var bcso = new CharacterData { Agency = "BCSO", Gender = CharacterGender.Male };
         var bcsoUniforms = UniformCatalog.GetAvailable(definitions, bcso);
