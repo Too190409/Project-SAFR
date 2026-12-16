@@ -1,10 +1,10 @@
 using System;
-using System.IO;
 using System.Windows.Forms;
 using GTA;
 using GTA.UI;
 using LemonUI;
 using LemonUI.Menus;
+using SAFR.Characters;
 using SAFR.Core;
 
 namespace SAFR
@@ -13,23 +13,30 @@ namespace SAFR
     {
         private readonly ObjectPool _uiPool;
         private readonly NativeMenu _mainMenu;
+        private readonly NativeMenu _characterMenu;
+        private readonly CharacterService _characters;
 
         public EntryPoint()
         {
             Interval = 0;
 
             SAFRPaths.EnsureDirectories();
+            _characters = new CharacterService(SAFRPaths.Characters);
 
             _uiPool = new ObjectPool();
             _mainMenu = new NativeMenu("SAFR", "STANDALONE FIRST RESPONSE");
+            _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
 
             var dutyItem = new NativeItem("Go On Duty", "Start a patrol shift.");
             dutyItem.Activated += (sender, args) =>
                 Screen.ShowSubtitle("~b~SAFR~s~: Duty module is not implemented yet.", 3500);
 
-            var characterItem = new NativeItem("Character", "Select or manage one of your four characters.");
+            var characterItem = new NativeItem("Characters", "Select or create one of your four characters.");
             characterItem.Activated += (sender, args) =>
-                Screen.ShowSubtitle("~b~SAFR~s~: Character system is not implemented yet.", 3500);
+            {
+                _mainMenu.Visible = false;
+                _characterMenu.Visible = true;
+            };
 
             var settingsItem = new NativeItem("Settings", "Configure SAFR.");
             settingsItem.Activated += (sender, args) =>
@@ -39,13 +46,101 @@ namespace SAFR
             _mainMenu.Add(characterItem);
             _mainMenu.Add(settingsItem);
 
+            for (int slot = 0; slot < CharacterService.MaximumCharacters; slot++)
+                AddCharacterSlot(slot);
+
+            var backItem = new NativeItem("Back", "Return to the SAFR main menu.");
+            backItem.Activated += (sender, args) =>
+            {
+                _characterMenu.Visible = false;
+                _mainMenu.Visible = true;
+            };
+            _characterMenu.Add(backItem);
+
             _uiPool.Add(_mainMenu);
+            _uiPool.Add(_characterMenu);
 
             Tick += OnTick;
             KeyDown += OnKeyDown;
             Aborted += OnAborted;
 
-            SAFRLogger.Info("SAFR bootstrap initialized.");
+            SAFRLogger.Info("SAFR bootstrap initialized. Character slots: " +
+                _characters.GetCharacters().Count + "/" + CharacterService.MaximumCharacters);
+        }
+
+        private void AddCharacterSlot(int slotIndex)
+        {
+            int capturedSlot = slotIndex;
+            var item = new NativeItem(
+                "Character Slot " + (slotIndex + 1),
+                "Select the character in this slot, or create a character if the slot is empty.");
+
+            item.Activated += (sender, args) => HandleCharacterSlot(capturedSlot);
+            _characterMenu.Add(item);
+        }
+
+        private void HandleCharacterSlot(int slotIndex)
+        {
+            var saved = _characters.GetCharacters();
+
+            if (slotIndex < saved.Count)
+            {
+                CharacterData selected = saved[slotIndex];
+                if (_characters.Select(selected.Id))
+                {
+                    Screen.ShowSubtitle("~b~SAFR~s~: Selected " + selected.DisplayName, 3500);
+                    SAFRLogger.Info("Active character changed to " + selected.DisplayName);
+                }
+                return;
+            }
+
+            if (saved.Count >= CharacterService.MaximumCharacters)
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: All four character slots are occupied.", 3500);
+                return;
+            }
+
+            CreateCharacter();
+        }
+
+        private void CreateCharacter()
+        {
+            string firstName = Game.GetUserInput("New character - first name");
+            if (string.IsNullOrWhiteSpace(firstName))
+                return;
+
+            string lastName = Game.GetUserInput("New character - last name");
+            if (string.IsNullOrWhiteSpace(lastName))
+                return;
+
+            string genderInput = Game.GetUserInput("Gender: M or F", "M");
+            if (string.IsNullOrWhiteSpace(genderInput))
+                return;
+
+            CharacterGender gender;
+            if (genderInput.Trim().Equals("F", StringComparison.OrdinalIgnoreCase) ||
+                genderInput.Trim().Equals("FEMALE", StringComparison.OrdinalIgnoreCase))
+                gender = CharacterGender.Female;
+            else if (genderInput.Trim().Equals("M", StringComparison.OrdinalIgnoreCase) ||
+                     genderInput.Trim().Equals("MALE", StringComparison.OrdinalIgnoreCase))
+                gender = CharacterGender.Male;
+            else
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Gender must be M or F.", 3500);
+                return;
+            }
+
+            try
+            {
+                CharacterData created = _characters.Create(firstName, lastName, gender);
+                _characters.Select(created.Id);
+                Screen.ShowSubtitle("~g~SAFR~s~: Created " + created.DisplayName, 4000);
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Character creation failed: " + ex);
+                Screen.ShowSubtitle("~r~SAFR~s~: Could not create character. Check SAFR.log.", 4000);
+            }
         }
 
         private void OnTick(object sender, EventArgs e)
@@ -58,7 +153,15 @@ namespace SAFR
             if (e.KeyCode != Keys.F10)
                 return;
 
-            _mainMenu.Visible = !_mainMenu.Visible;
+            if (_characterMenu.Visible)
+            {
+                _characterMenu.Visible = false;
+                _mainMenu.Visible = true;
+            }
+            else
+            {
+                _mainMenu.Visible = !_mainMenu.Visible;
+            }
         }
 
         private void OnAborted(object sender, EventArgs e)
