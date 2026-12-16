@@ -59,7 +59,7 @@ namespace SAFR.Clothing
 
         public void Update(bool characterCreatorOpen)
         {
-            if (_editorOpen && !_editorMenu.Visible)
+            if (_editorOpen && !_editorMenu.Visible && !_clothingMenu.Visible && !_propsMenu.Visible)
                 CancelPurchase();
 
             if (_presetMenu != null && !_presetMenu.Visible && !_storeMenu.Visible && !_editorOpen)
@@ -102,7 +102,7 @@ namespace SAFR.Clothing
                 return;
             }
 
-            if (_editorMenu.Visible || (_presetMenu != null && _presetMenu.Visible))
+            if (_editorMenu.Visible || _clothingMenu.Visible || _propsMenu.Visible || (_presetMenu != null && _presetMenu.Visible))
                 return;
 
             if (_nearbyStore == null)
@@ -114,6 +114,7 @@ namespace SAFR.Clothing
                 return;
             }
 
+            _storeMenu.Name = _nearbyStore.Name.ToUpperInvariant();
             Notify("Welcome to " + _nearbyStore.Name + ". Balance: $" + _characters.ActiveCharacter.Cash);
             _storeMenu.Visible = true;
             SAFRLogger.Info("Opened clothing store: " + _nearbyStore.Name);
@@ -123,6 +124,8 @@ namespace SAFR.Clothing
         {
             _storeMenu.Visible = false;
             _editorMenu.Visible = false;
+            _clothingMenu.Visible = false;
+            _propsMenu.Visible = false;
             if (_presetMenu != null)
                 _presetMenu.Visible = false;
 
@@ -150,33 +153,37 @@ namespace SAFR.Clothing
 
         private void BuildEditorMenu()
         {
-            AddEditorAction("Clothing Slot", "Cycle the clothing component being edited.", () =>
+            AddEditorAction(_clothingMenu, "Clothing Slot", "Cycle the clothing component being edited.", () =>
             {
                 _componentIndex = (_componentIndex + 1) % 12;
                 Notify("Selected: " + ComponentNames[_componentIndex]);
             });
-            AddEditorAction("Previous Clothing", "Preview the previous drawable.", () => ChangeComponentDrawable(-1));
-            AddEditorAction("Next Clothing", "Preview the next drawable.", () => ChangeComponentDrawable(1));
-            AddEditorAction("Previous Texture", "Preview the previous texture.", () => ChangeComponentTexture(-1));
-            AddEditorAction("Next Texture", "Preview the next texture.", () => ChangeComponentTexture(1));
-            AddEditorAction("Prop Slot", "Cycle hats, glasses, ears, watches and bracelets.", () =>
+            AddEditorAction(_clothingMenu, "Previous Clothing", "Preview the previous drawable.", () => ChangeComponentDrawable(-1));
+            AddEditorAction(_clothingMenu, "Next Clothing", "Preview the next drawable.", () => ChangeComponentDrawable(1));
+            AddEditorAction(_clothingMenu, "Previous Texture", "Preview the previous texture.", () => ChangeComponentTexture(-1));
+            AddEditorAction(_clothingMenu, "Next Texture", "Preview the next texture.", () => ChangeComponentTexture(1));
+
+            AddEditorAction(_propsMenu, "Prop Slot", "Cycle hats, glasses, ears, watches and bracelets.", () =>
             {
                 _propIndex = (_propIndex + 1) % 8;
                 Notify("Selected prop slot: " + _propIndex);
             });
-            AddEditorAction("Previous Prop", "Preview the previous prop drawable.", () => ChangePropDrawable(-1));
-            AddEditorAction("Next Prop", "Preview the next prop drawable.", () => ChangePropDrawable(1));
-            AddEditorAction("Previous Prop Texture", "Preview the previous prop texture.", () => ChangePropTexture(-1));
-            AddEditorAction("Next Prop Texture", "Preview the next prop texture.", () => ChangePropTexture(1));
-            AddEditorAction("Purchase Outfit  -  $250", "Pay for the current preview and keep it on your character.", PurchaseCurrentOutfit);
-            AddEditorAction("Cancel", "Discard the preview and restore your previous outfit.", CancelPurchase);
+            AddEditorAction(_propsMenu, "Previous Prop", "Preview the previous prop drawable.", () => ChangePropDrawable(-1));
+            AddEditorAction(_propsMenu, "Next Prop", "Preview the next prop drawable.", () => ChangePropDrawable(1));
+            AddEditorAction(_propsMenu, "Previous Prop Texture", "Preview the previous prop texture.", () => ChangePropTexture(-1));
+            AddEditorAction(_propsMenu, "Next Prop Texture", "Preview the next prop texture.", () => ChangePropTexture(1));
+
+            _editorMenu.AddSubMenu(_clothingMenu);
+            _editorMenu.AddSubMenu(_propsMenu);
+            AddEditorAction(_editorMenu, "Purchase Outfit  -  $250", "Pay for the current preview and keep it on your character.", PurchaseCurrentOutfit);
+            AddEditorAction(_editorMenu, "Cancel", "Discard the preview and restore your previous outfit.", CancelPurchase);
         }
 
-        private void AddEditorAction(string title, string description, Action action)
+        private void AddEditorAction(NativeMenu menu, string title, string description, Action action)
         {
             var item = new NativeItem(title, description);
             item.Activated += (sender, args) => action();
-            _editorMenu.Add(item);
+            menu.Add(item);
         }
 
         private void BeginPurchase()
