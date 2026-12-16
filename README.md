@@ -71,13 +71,16 @@ GTA V/
         ├── chars/
         ├── callouts/
         ├── audio/
-        ├── Data/
-        │   ├── agency.xml
-        │   ├── stations.xml
-        │   └── Custom/
-        │       ├── agency_*.xml
-        │       └── stations_*.xml
+        ├── Data/                 (legacy fallback only)
         └── Logs/
+    └── LSPDFR/
+        └── data/                 (bundled LSPDFR compatibility XML)
+            ├── agency.xml
+            ├── stations.xml
+            ├── outfits.xml
+            ├── inventory.xml
+            └── custom/
+                └── *.xml
 ```
 
 The SAFR data directories are created automatically on first launch. Character data is stored as one XML file per character, named using the character's name plus a unique suffix. The character service enforces a maximum of four saved characters.
@@ -95,9 +98,9 @@ Store interaction coordinates are based on [GTATools' business location database
 
 ## LSPDFR agency and station data
 
-SAFR reads agency definitions from `Data/agency.xml` and `Data/Custom/agency*.xml`, and station definitions from `Data/stations.xml` and `Data/Custom/stations*.xml`. Agency references use `ScriptName`. Custom entries with the same `ScriptName` override base entries in deterministic filename order.
+SAFR uses the repository's bundled `lspdfr/data` XML as its compatibility source. It first prefers `GTA V/LSPDFR/data` when a local LSPDFR installation exists, then `GTA V/scripts/LSPDFR/data` shipped beside SAFR, and finally the legacy `GTA V/scripts/SAFR/Data` fallback. The build copies the repository's XML data into its output. Agency, station, uniform and inventory catalogs therefore consume the existing LSPDFR base and `custom/*.xml` files instead of requiring a second hand-maintained SAFR copy. Agency references use `ScriptName`; custom agency/station definitions with the same `ScriptName` override base entries in deterministic filename order.
 
-The station parser retains LSPDFR fields including GaragePosition, GarageSpawnPosition, DropOffPosition, AmbientSpawns, camera offsets and prison-bus coordinates. SAFR extensions `LockerPosition` and `ArmoryPosition` define optional interaction points. `Position` is always the SAFR On Duty point. Missing optional fields remain absent; SAFR never guesses coordinates. See `SAFR/Data/stations.xml` and `SAFR/Data/Custom/README.md` for details.
+The station parser retains LSPDFR fields including GaragePosition, GarageSpawnPosition, DropOffPosition, AmbientSpawns, camera offsets and prison-bus coordinates. SAFR extensions `LockerPosition` and `ArmoryPosition` define optional interaction points. `Position` is always the SAFR On Duty point. Missing optional fields remain absent; SAFR never guesses coordinates. The bundled LSPDFR station XML remains the source of truth. SAFR-specific Locker and Armory points are optional extensions; absent coordinates are not fabricated.
 
 ## Character data
 
