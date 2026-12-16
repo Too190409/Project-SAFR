@@ -51,9 +51,9 @@ namespace SAFR.Clothing
 
         public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || (_presetMenu != null && _presetMenu.Visible);
 
-        public void Update()
+        public void Update(bool characterCreatorOpen)
         {
-            if (Game.IsPaused || _editorOpen || IsOpen)
+            if (characterCreatorOpen || Game.IsPaused || _editorOpen || IsOpen)
                 return;
 
             CharacterData character = _characters.ActiveCharacter;
@@ -102,7 +102,7 @@ namespace SAFR.Clothing
                 return;
             }
 
-            _storeMenu.Title = _nearbyStore.Name.ToUpperInvariant();
+            Notify("Welcome to " + _nearbyStore.Name + ".");
             _storeMenu.Visible = true;
             SAFRLogger.Info("Opened clothing store: " + _nearbyStore.Name);
         }
