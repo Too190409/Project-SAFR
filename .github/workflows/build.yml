@@ -33,4 +33,5 @@ jobs:
           path: |
             SAFR/bin/Release/net48/SAFR.dll
             SAFR/bin/Release/net48/LemonUI.SHVDN3.dll
+            SAFR/bin/Release/net48/LSPDFR/data/**
           if-no-files-found: error
