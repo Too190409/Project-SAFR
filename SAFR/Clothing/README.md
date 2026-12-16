@@ -12,7 +12,7 @@ The current catalog contains the 14 standard vanilla Binco, Discount Store, Subu
 
 ## Purchase and wallet
 
-The initial implementation charges a **$50 per changed clothing component and $25 per changed prop**. Each SAFR character has a separate persistent wallet; newly created characters start with **$5,000**. This is intentionally independent of SHVDN's built-in `Player.Money`, which only supports Michael, Franklin and Trevor rather than SAFR's freemode player models.
+The initial implementation charges **$50 for each changed clothing component and $25 for each changed prop**. Each SAFR character has a separate persistent wallet; newly created characters start with **$5,000**. This is intentionally independent of SHVDN's built-in `Player.Money`, which only supports Michael, Franklin and Trevor rather than SAFR's freemode player models.
 
 The editor previews all 12 ped clothing components and 8 prop slots. The player can cancel to restore the original look, or purchase to save the new look as the character's current clothing.
 
@@ -27,7 +27,7 @@ Presets are stored inside the character XML document:
 ## Current limitations
 
 - The editor uses native LemonUI menus with drawable/texture cycling rather than thumbnail grids.
-- Purchase pricing is currently the current per-component/per-prop pricing is a first-pass economy model, not yet a fully item-specific catalog.
+- Purchase pricing is currently pricing is not yet tied to individual garment categories, brands, or store tiers.
 - There is not yet a dedicated saved-outfit wardrobe/wear action.
 - Store interaction points and camera presentation still need in-game validation.
 
