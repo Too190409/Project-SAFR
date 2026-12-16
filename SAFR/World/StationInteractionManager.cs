@@ -11,7 +11,8 @@ namespace SAFR.World
     {
         OnDuty,
         Locker,
-        Armory
+        Armory,
+        Garage
     }
 
     internal sealed class StationInteractionTarget
@@ -71,6 +72,10 @@ namespace SAFR.World
                     station.LockerPosition, "Open Locker Room", x, y, z, radiusSquared);
                 Consider(ref nearest, station, StationInteractionType.Armory,
                     station.ArmoryPosition, "Open Armory", x, y, z, radiusSquared);
+                StationVector garagePosition = station.GarageSpawnPosition?.Position ??
+                    station.GaragePosition?.Position;
+                Consider(ref nearest, station, StationInteractionType.Garage,
+                    garagePosition, "Open Garage", x, y, z, radiusSquared);
             }
 
             _currentTarget = nearest;
