@@ -5,6 +5,7 @@ using GTA.UI;
 using LemonUI;
 using LemonUI.Menus;
 using SAFR.Characters;
+using SAFR.Clothing;
 using SAFR.Core;
 
 namespace SAFR
@@ -16,6 +17,7 @@ namespace SAFR
         private readonly NativeMenu _characterMenu;
         private readonly CharacterService _characters;
         private readonly CharacterCreator _creator;
+        private readonly ClothingStoreManager _clothingStores;
 
         public EntryPoint()
         {
@@ -26,6 +28,7 @@ namespace SAFR
 
             _uiPool = new ObjectPool();
             _creator = new CharacterCreator(_uiPool, _characters);
+            _clothingStores = new ClothingStoreManager(_uiPool, _characters);
             _mainMenu = new NativeMenu("SAFR", "STANDALONE FIRST RESPONSE");
             _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
 
@@ -154,12 +157,17 @@ namespace SAFR
 
         private void OnTick(object sender, EventArgs e)
         {
+            _clothingStores.Update(_creator.IsOpen);
             _uiPool.Process();
         }
 
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode != Keys.F10 || _creator.IsOpen)
+            if (_creator.IsOpen)
+                return;
+
+            _clothingStores.HandleKeyDown(e);
+            if (e.KeyCode != Keys.F10)
                 return;
 
             if (_characterMenu.Visible)
@@ -175,6 +183,7 @@ namespace SAFR
 
         private void OnAborted(object sender, EventArgs e)
         {
+            _clothingStores.Shutdown();
             _creator.Shutdown();
             _uiPool.HideAll();
             SAFRLogger.Info("SAFR script aborted.");
