@@ -31,6 +31,8 @@ namespace SAFR.Clothing
         private readonly NativeMenu _clothingMenu;
         private readonly NativeMenu _propsMenu;
         private readonly NativeMenu _presetMenu;
+        private readonly NativeMenu _presetActionMenu;
+        private OutfitPreset _selectedPreset;
         private ClothingStoreLocation _nearbyStore;
         private CharacterClothing _originalClothing;
         private int _componentIndex = 11;
@@ -38,6 +40,7 @@ namespace SAFR.Clothing
         private int _lastPromptTick;
         private bool _editorOpen;
         private bool _returnToStoreAfterPresetSelection;
+        private bool _returnToPresetList;
 
         public ClothingStoreManager(ObjectPool pool, CharacterService characters)
         {
@@ -50,6 +53,7 @@ namespace SAFR.Clothing
             _clothingMenu = new NativeMenu("SAFR", "CLOTHING", "Browse component variations.");
             _propsMenu = new NativeMenu("SAFR", "PROPS & ACCESSORIES", "Browse wearable accessories.");
             _presetMenu = new NativeMenu("SAFR", "OUTFIT PRESETS", "Select a saved outfit.");
+            _presetActionMenu = new NativeMenu("SAFR", "OUTFIT OPTIONS", "Wear or update this saved outfit.");
             BuildStoreMenu();
             BuildEditorMenu();
             _pool.Add(_storeMenu);
@@ -57,16 +61,23 @@ namespace SAFR.Clothing
             _pool.Add(_clothingMenu);
             _pool.Add(_propsMenu);
             _pool.Add(_presetMenu);
+            _pool.Add(_presetActionMenu);
         }
 
-        public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || _clothingMenu.Visible || _propsMenu.Visible || _presetMenu.Visible;
+        public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || _clothingMenu.Visible || _propsMenu.Visible || _presetMenu.Visible || _presetActionMenu.Visible;
 
         public void Update(bool characterCreatorOpen)
         {
             if (_editorOpen && !_editorMenu.Visible && !_clothingMenu.Visible && !_propsMenu.Visible)
                 CancelPurchase();
 
-            if (!_presetMenu.Visible && !_storeMenu.Visible && !_editorOpen && _returnToStoreAfterPresetSelection)
+            if (_returnToPresetList && !_presetActionMenu.Visible && !_presetMenu.Visible && !_storeMenu.Visible)
+            {
+                _returnToPresetList = false;
+                _presetMenu.Visible = true;
+            }
+
+            if (!_presetMenu.Visible && !_presetActionMenu.Visible && !_storeMenu.Visible && !_editorOpen && _returnToStoreAfterPresetSelection)
             {
                 _returnToStoreAfterPresetSelection = false;
                 _storeMenu.Visible = true;
@@ -134,7 +145,9 @@ namespace SAFR.Clothing
             _clothingMenu.Visible = false;
             _propsMenu.Visible = false;
             _presetMenu.Visible = false;
+            _presetActionMenu.Visible = false;
             _returnToStoreAfterPresetSelection = false;
+            _returnToPresetList = false;
 
             if (_editorOpen && _originalClothing != null)
                 _outfits.Apply(Game.Player.Character, _originalClothing);
