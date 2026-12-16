@@ -363,6 +363,7 @@ namespace SAFR
                 if (character.ProfileState == null)
                     character.ProfileState = new CharacterProfileState();
                 character.ProfileState.InventoryPreset = inventory.ScriptName;
+                character.ProfileState.Weapons = result.OwnedWeapons;
                 _characters.Save(character);
                 Screen.ShowSubtitle("~g~SAFR~s~: Duty loadout issued: " + inventory.Name + ".", 3000);
                 SAFRLogger.Info("Issued duty inventory " + inventory.ScriptName + " to " + character.DisplayName +
@@ -414,6 +415,7 @@ namespace SAFR
                             if (character.ProfileState == null)
                                 character.ProfileState = new CharacterProfileState();
                             character.ProfileState.InventoryPreset = selected.ScriptName;
+                            character.ProfileState.Weapons = result.OwnedWeapons;
                             _characters.Save(character);
                             Screen.ShowSubtitle("~g~SAFR~s~: Issued " + selected.Name + " (" +
                                 result.WeaponsIssued + " weapons, " + result.ComponentsIssued +
