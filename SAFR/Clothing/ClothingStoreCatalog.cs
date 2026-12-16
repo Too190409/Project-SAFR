@@ -18,7 +18,7 @@ namespace SAFR.Clothing
     internal static class ClothingStoreCatalog
     {
         // Vanilla GTA V clothing shop floor positions. These are interaction
-        // points, not door coordinates; the interaction radius is configurable.
+        // points, not door coordinates; the manager applies a small interaction radius.
         public static readonly IReadOnlyList<ClothingStoreLocation> All =
             new List<ClothingStoreLocation>
             {
