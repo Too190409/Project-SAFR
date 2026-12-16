@@ -180,13 +180,6 @@ namespace SAFR.Characters
                     character.Appearance.HeadOverlays[i] = new HeadOverlayData { Index = i, Value = 255 };
             }
 
-            for (int i = 0; i < character.Clothing.Components.Length; i++)
-                if (character.Clothing.Components[i] == null)
-                    character.Clothing.Components[i] = new VariationData { Id = i, Drawable = -1 };
-
-            for (int i = 0; i < character.Clothing.Props.Length; i++)
-                if (character.Clothing.Props[i] == null)
-                    character.Clothing.Props[i] = new VariationData { Id = i, Drawable = -1 };
         }
 
         private static void NormalizeClothing(CharacterClothing clothing)
