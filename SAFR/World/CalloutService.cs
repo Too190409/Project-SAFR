@@ -112,8 +112,17 @@ namespace SAFR.World
 
         public bool HandleKeyDown(Ped player, System.Windows.Forms.Keys key)
         {
-            if (!IsActive || key != System.Windows.Forms.Keys.E ||
-                _suspect == null || !_suspect.Exists() || player == null || !player.Exists())
+            if (!IsActive)
+                return false;
+
+            if (key == System.Windows.Forms.Keys.F8)
+            {
+                Cancel("~y~SAFR DISPATCH~s~: Callout cancelled.");
+                return true;
+            }
+
+            if (key != System.Windows.Forms.Keys.E || _suspect == null || !_suspect.Exists() ||
+                player == null || !player.Exists())
                 return false;
 
             if (Distance(player.Position, _suspect.Position) > 3.0f)
