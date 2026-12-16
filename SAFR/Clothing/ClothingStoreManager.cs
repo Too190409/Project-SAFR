@@ -272,7 +272,79 @@ namespace SAFR.Clothing
             Notify("Prop texture: " + next);
         }
 
-        private void PurchaseCurrentOutfit()\n        {\n            CharacterData character = _characters.ActiveCharacter;\n            if (character == null)\n                return;\n\n            CharacterClothing current = _outfits.CaptureCurrent(Game.Player.Character);\n            int price = CalculatePurchasePrice(_originalClothing, current);\n            if (price <= 0)\n            {\n                Notify("No clothing changes to purchase.");\n                return;\n            }\n\n            if (character.Cash < price)\n            {\n                Notify("Not enough SAFR cash. Cost: $" + price + ", balance: $" + character.Cash);\n                return;\n            }\n\n            CharacterClothing previousSavedClothing = OutfitService.Clone(character.Clothing);\n            int previousCash = character.Cash;\n            try\n            {\n                character.Cash -= price;\n                character.Clothing = current;\n                _characters.Save(character);\n                _originalClothing = null;\n                _editorOpen = false;\n                _editorMenu.Visible = false;\n                Notify("Purchase complete: $" + price + ". Remaining balance: $" + character.Cash);\n                SAFRLogger.Info("Purchased clothing for " + character.DisplayName + ". Cost: " + price + ". Balance: " + character.Cash);\n            }\n            catch (Exception ex)\n            {\n                character.Cash = previousCash;\n                character.Clothing = previousSavedClothing;\n                _outfits.Apply(Game.Player.Character, _originalClothing);\n                SAFRLogger.Error("Clothing purchase failed: " + ex);\n                Notify("Purchase failed. Previous outfit restored. Check SAFR.log.");\n            }\n        }\n\n        private static int CalculatePurchasePrice(CharacterClothing original, CharacterClothing current)\n        {\n            int changedComponents = 0;\n            int changedProps = 0;\n            for (int i = 0; i < 12; i++)\n            {\n                VariationData before = original != null && original.Components != null && i < original.Components.Length ? original.Components[i] : null;\n                VariationData after = current != null && current.Components != null && i < current.Components.Length ? current.Components[i] : null;\n                if (before == null || after == null || before.Drawable != after.Drawable || before.Texture != after.Texture)\n                    changedComponents++;\n            }\n\n            for (int i = 0; i < 8; i++)\n            {\n                VariationData before = original != null && original.Props != null && i < original.Props.Length ? original.Props[i] : null;\n                VariationData after = current != null && current.Props != null && i < current.Props.Length ? current.Props[i] : null;\n                if (before == null || after == null || before.Drawable != after.Drawable || before.Texture != after.Texture)\n                    changedProps++;\n            }\n\n            return changedComponents * ComponentPurchasePrice + changedProps * PropPurchasePrice;\n        }\n\n        private void CancelPurchase()
+        private void PurchaseCurrentOutfit()
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null)
+                return;
+
+            CharacterClothing current = _outfits.CaptureCurrent(Game.Player.Character);
+            int price = CalculatePurchasePrice(_originalClothing, current);
+            if (price <= 0)
+            {
+                Notify("No clothing changes to purchase.");
+                return;
+            }
+
+            if (character.Cash < price)
+            {
+                Notify("Not enough SAFR cash. Cost: $" + price + ", balance: $" + character.Cash);
+                return;
+            }
+
+            CharacterClothing previousSavedClothing = OutfitService.Clone(character.Clothing);
+            int previousCash = character.Cash;
+            try
+            {
+                character.Cash -= price;
+                character.Clothing = current;
+                if (character.Appearance == null)
+                    character.Appearance = new CharacterAppearance();
+                if (character.Appearance.Hair == null)
+                    character.Appearance.Hair = new HairData();
+                character.Appearance.Hair.Drawable = current.Components[2].Drawable;
+                character.Appearance.Hair.Texture = current.Components[2].Texture;
+                _characters.Save(character);
+                _originalClothing = null;
+                _editorOpen = false;
+                _editorMenu.Visible = false;
+                Notify("Purchase complete: $" + price + ". Remaining balance: $" + character.Cash);
+                SAFRLogger.Info("Purchased clothing for " + character.DisplayName + ". Cost: " + price + ". Balance: " + character.Cash);
+            }
+            catch (Exception ex)
+            {
+                character.Cash = previousCash;
+                character.Clothing = previousSavedClothing;
+                _outfits.Apply(Game.Player.Character, _originalClothing);
+                SAFRLogger.Error("Clothing purchase failed: " + ex);
+                Notify("Purchase failed. Previous outfit restored. Check SAFR.log.");
+            }
+        }
+
+        private static int CalculatePurchasePrice(CharacterClothing original, CharacterClothing current)
+        {
+            int changedComponents = 0;
+            int changedProps = 0;
+            for (int i = 0; i < 12; i++)
+            {
+                VariationData before = original != null && original.Components != null && i < original.Components.Length ? original.Components[i] : null;
+                VariationData after = current != null && current.Components != null && i < current.Components.Length ? current.Components[i] : null;
+                if (before == null || after == null || before.Drawable != after.Drawable || before.Texture != after.Texture)
+                    changedComponents++;
+            }
+
+            for (int i = 0; i < 8; i++)
+            {
+                VariationData before = original != null && original.Props != null && i < original.Props.Length ? original.Props[i] : null;
+                VariationData after = current != null && current.Props != null && i < current.Props.Length ? current.Props[i] : null;
+                if (before == null || after == null || before.Drawable != after.Drawable || before.Texture != after.Texture)
+                    changedProps++;
+            }
+
+            return changedComponents * ComponentPurchasePrice + changedProps * PropPurchasePrice;
+        }
+
+        private void CancelPurchase()
         {
             if (_originalClothing != null)
                 _outfits.Apply(Game.Player.Character, _originalClothing);
