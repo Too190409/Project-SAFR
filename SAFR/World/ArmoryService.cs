@@ -1,0 +1,63 @@
+using System;
+using System.Linq;
+using GTA;
+using GTA.Native;
+
+namespace SAFR.World
+{
+    internal sealed class ArmoryResult
+    {
+        public int WeaponsIssued { get; set; }
+        public int ComponentsIssued { get; set; }
+        public int ArmorIssued { get; set; }
+    }
+
+    internal sealed class ArmoryService
+    {
+        private readonly Random _random = new Random();
+
+        public ArmoryResult Issue(Ped ped, InventoryDefinition inventory)
+        {
+            if (ped == null || !ped.Exists())
+                throw new InvalidOperationException("Player ped is not available.");
+            if (inventory == null)
+                throw new InvalidOperationException("The selected agency inventory was not found.");
+
+            var result = new ArmoryResult();
+            Function.Call(Hash.REMOVE_ALL_PED_WEAPONS, ped.Handle, true);
+
+            foreach (InventoryWeaponDefinition weapon in inventory.Weapons)
+            {
+                if (weapon.Chance <= 0 || (weapon.Chance < 100 && _random.Next(1, 101) > weapon.Chance))
+                    continue;
+
+                uint weaponHash = Game.GenerateHash(weapon.Model);
+                if (!Function.Call<bool>(Hash.IS_WEAPON_VALID, weaponHash))
+                {
+                    SAFRLogger.Warn("Armory skipped invalid weapon model: " + weapon.Model);
+                    continue;
+                }
+
+                Function.Call(Hash.GIVE_WEAPON_TO_PED, ped.Handle, weaponHash, 120, false, !weapon.IsStunWeapon);
+                result.WeaponsIssued++;
+
+                foreach (string component in weapon.Components)
+                {
+                    uint componentHash = Game.GenerateHash(component);
+                    if (!Function.Call<bool>(Hash.DOES_WEAPON_TAKE_WEAPON_COMPONENT, weaponHash, componentHash))
+                    {
+                        SAFRLogger.Warn("Armory skipped incompatible component " + component + " for " + weapon.Model);
+                        continue;
+                    }
+
+                    Function.Call(Hash.GIVE_WEAPON_COMPONENT_TO_PED, ped.Handle, weaponHash, componentHash);
+                    result.ComponentsIssued++;
+                }
+            }
+
+            Function.Call(Hash.SET_PED_ARMOUR, ped.Handle, inventory.Armor);
+            result.ArmorIssued = inventory.Armor;
+            return result;
+        }
+    }
+}
