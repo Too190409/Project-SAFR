@@ -27,8 +27,8 @@ Presets are stored inside the character XML document:
 ## Current limitations
 
 - The editor uses native LemonUI menus with drawable/texture cycling rather than thumbnail grids.
-- Purchase pricing is currently pricing is not yet tied to individual garment categories, brands, or store tiers.
-- Saved outfit selection is available under Update Clothing; a dedicated wardrobe screen remains future polish work.
+- Pricing is not yet tied to individual garment categories, brands, or store tiers.
+- Saved outfit selection is available under Update Clothing; a dedicated wardrobe screen and visual thumbnails remain future polish work.
 - Store interaction points and camera presentation still need in-game validation.
 
 ## Coordinate references
