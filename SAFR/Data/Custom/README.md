@@ -51,3 +51,50 @@ Station coordinates follow the LSPDFR `stations.xml` schema, not the agency defi
 - Invalid station positions are skipped and written to `Logs/SAFR.log`.
 
 Blips are generated at SAFR startup. Restart the script/game after editing XML files.
+
+
+## Agency uniforms (LSPDFR / EUP)
+
+SAFR reads the official LSPDFR 0.4 Outfit XML structure from Data/outfits.xml and Data/Custom/outfits*.xml. EUP/LSPDFR custom uniform files can be copied into this folder without converting their Outfit, Variations, Components, or Props structure. Common filenames include outfits_lspd_eup.xml, outfits_lssd_eup.xml, and outfits_bcso_eup.xml.
+
+```xml
+<Outfits>
+  <Outfit>
+    <Name>LSPD Patrol</Name>
+    <ScriptName>lspd_patrol</ScriptName>
+    <Variations>
+      <Variation>
+        <Name>Officer</Name>
+        <ScriptName>m_base</ScriptName>
+        <Gender>male</Gender>
+        <Components>
+          <Component id="1" drawable="0" texture="0" />
+          <Component id="3" drawable="20" texture="0" />
+          <Component id="4" drawable="32" texture="0" />
+          <Component id="6" drawable="25" texture="0" />
+          <Component id="8" drawable="39" texture="0" />
+          <Component id="11" drawable="75" texture="0" />
+        </Components>
+        <Props><Prop id="0" drawable="0" texture="0" /></Props>
+      </Variation>
+      <Variation>
+        <Name>Sergeant</Name>
+        <ScriptName>m_sergeant</ScriptName>
+        <Gender>male</Gender>
+        <Base>m_base</Base>
+        <Components><Component id="11" drawable="76" texture="0" /></Components>
+      </Variation>
+    </Variations>
+  </Outfit>
+</Outfits>
+```
+
+The drawable values above illustrate the XML shape; they are not guaranteed to exist in your installed EUP pack. Use the IDs supplied by your own uniform files.
+
+- Filename prefix scopes a custom file to an agency: outfits_lspd_eup.xml is for character agency lspd/LSPD; outfits_bcso_eup.xml is for bcso/BCSO.
+- Entries in the unsuffixed Data/outfits.xml are shared across agencies.
+- Only variations matching the active character gender are listed.
+- A variation can inherit another variation with a Base element; child components and props override inherited slots.
+- At a configured station Locker point, an on-duty character can choose a uniform. SAFR applies it and saves it to DutyUniform without changing civilian Clothing.
+- SAFR does not install EUP assets. The matching clothing pack must already be installed in GTA V Legacy.
+- The catalog is loaded at script startup; restart SAFR after editing outfit XML files.
