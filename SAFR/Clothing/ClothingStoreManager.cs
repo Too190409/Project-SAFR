@@ -47,6 +47,7 @@ namespace SAFR.Clothing
         private int _lastPromptTick;
         private int _lastStoreScanTick;
         private bool _editorOpen;
+        private int _previewCameraHandle = -1;
         private bool _returnToStoreAfterPresetSelection;
         private bool _returnToPresetList;
 
@@ -176,6 +177,7 @@ namespace SAFR.Clothing
             if (_editorOpen && _originalClothing != null)
                 _outfits.Apply(Game.Player.Character, _originalClothing);
 
+            StopPreviewCamera();
             _editorOpen = false;
             _nearbyStore = null;
         }
@@ -291,6 +293,7 @@ namespace SAFR.Clothing
             _editorOpen = true;
             _storeMenu.Visible = false;
             _editorMenu.Visible = true;
+            StartPreviewCamera();
             Notify("Preview clothing. Purchase to keep changes, or Cancel to restore.");
         }
 
@@ -403,6 +406,7 @@ namespace SAFR.Clothing
                 _originalClothing = null;
                 _editorOpen = false;
                 _editorMenu.Visible = false;
+                StopPreviewCamera();
                 Notify("Purchase complete: $" + price + ". Remaining balance: $" + character.Cash);
                 SAFRLogger.Info("Purchased clothing for " + character.DisplayName + ". Cost: " + price + ". Balance: " + character.Cash);
             }
@@ -454,8 +458,50 @@ namespace SAFR.Clothing
             _originalClothing = null;
             _editorOpen = false;
             _editorMenu.Visible = false;
+            StopPreviewCamera();
             _storeMenu.Visible = true;
             Notify("Purchase cancelled. Previous outfit restored.");
+        }
+
+        private void StartPreviewCamera()
+        {
+            StopPreviewCamera();
+
+            Ped ped = Game.Player.Character;
+            if (ped == null || !ped.Exists())
+                return;
+
+            Function.Call(Hash.FREEZE_ENTITY_POSITION, ped.Handle, true);
+            float heading = ped.Heading * (float)Math.PI / 180f;
+            float forwardX = (float)Math.Sin(heading);
+            float forwardY = (float)-Math.Cos(heading);
+            var cameraPosition = new GTA.Math.Vector3(
+                ped.Position.X + forwardX * 2.0f,
+                ped.Position.Y + forwardY * 2.0f,
+                ped.Position.Z + 0.75f);
+
+            _previewCameraHandle = Function.Call<int>(Hash.CREATE_CAM_WITH_PARAMS,
+                "DEFAULT_SCRIPTED_CAMERA",
+                cameraPosition.X, cameraPosition.Y, cameraPosition.Z,
+                0f, 0f, ped.Heading + 180f,
+                42f, true, 2);
+            Function.Call(Hash.POINT_CAM_AT_ENTITY, _previewCameraHandle, ped.Handle, 0f, 0f, 0.65f, true);
+            Function.Call(Hash.SET_CAM_ACTIVE, _previewCameraHandle, true);
+            Function.Call(Hash.RENDER_SCRIPT_CAMS, true, true, 400, true, false, 0);
+        }
+
+        private void StopPreviewCamera()
+        {
+            if (_previewCameraHandle != -1)
+            {
+                Function.Call(Hash.RENDER_SCRIPT_CAMS, false, true, 300, true, false, 0);
+                Function.Call(Hash.DESTROY_CAM, _previewCameraHandle, false);
+                _previewCameraHandle = -1;
+            }
+
+            Ped ped = Game.Player.Character;
+            if (ped != null && ped.Exists())
+                Function.Call(Hash.FREEZE_ENTITY_POSITION, ped.Handle, false);
         }
 
         private void SaveCurrentPreset()
