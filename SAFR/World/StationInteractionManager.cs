@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Windows.Forms;
 using GTA;
 using Screen = GTA.UI.Screen;
@@ -37,9 +35,9 @@ namespace SAFR.World
         public StationInteractionManager()
         {
             _stations = LspdfrStationCatalog.Load();
-            _interactionRadius = Math.Max(0.75f,
-                SAFRConfiguration.GetFloat("Stations", "InteractionRadius",
-                    SAFRConfiguration.GetFloat("Clothing", "InteractionRadius", 2.0f)));
+            float configuredRadius = SAFRConfiguration.GetFloat("Stations", "InteractionRadius",
+                SAFRConfiguration.GetFloat("Clothing", "InteractionRadius", 2.0f));
+            _interactionRadius = Math.Max(0.75f, Math.Min(25.0f, configuredRadius));
 
             SAFRLogger.Info("Loaded " + _stations.Count + " station definitions for interaction points.");
         }
@@ -116,6 +114,24 @@ namespace SAFR.World
         {
             if (_disposed || Game.IsPaused || args == null || args.KeyCode != Keys.E || _currentTarget == null)
                 return false;
+
+            Ped player = Game.Player.Character;
+            if (player == null || !player.Exists() || _currentTarget.Station == null || _currentTarget.Position == null)
+            {
+                _currentTarget = null;
+                return false;
+            }
+
+            // Revalidate at key-down time so a stale proximity target cannot fire
+            // after the player has moved or the game has paused between ticks.
+            float dx = player.Position.X - _currentTarget.Position.X;
+            float dy = player.Position.Y - _currentTarget.Position.Y;
+            float dz = player.Position.Z - _currentTarget.Position.Z;
+            if (dx * dx + dy * dy + dz * dz > _interactionRadius * _interactionRadius)
+            {
+                _currentTarget = null;
+                return false;
+            }
 
             args.Handled = true;
             Action<AgencyStationBlip, StationInteractionType> handler = Interacted;
