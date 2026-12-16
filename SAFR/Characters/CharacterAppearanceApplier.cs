@@ -95,7 +95,7 @@ namespace SAFR.Characters
             {
                 foreach (var component in clothing.Components)
                 {
-                    if (component == null || component.Id < 0 || component.Id > 11)
+                    if (component == null || component.Id < 0 || component.Id > 11 || component.Drawable < 0)
                         continue;
 
                     Function.Call(Hash.SET_PED_COMPONENT_VARIATION,
