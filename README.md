@@ -46,7 +46,8 @@ SAFR is under active development and is **not a release build**.
 - [x] Initial LSPDFR inventory catalog and station armory loadout issuing/persistence
 - [x] Initial agency garage vehicle spawning from configured station garage coordinates
 - [x] On-demand agency backup unit spawning from `RespondsAsBackup` loadouts (initial implementation)
-- [ ] Callout generation, dispatch lifecycle and scenario management
+- [x] Initial playable Suspicious Person callout with dispatch notification, suspect blip, compliance/detention stages and cancellation
+- [ ] Full callout pool, dispatch queue, varied scenarios and persistent incident records
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
 - [x] CI regression tests for agency/station XML, character persistence, duty profiles, uniforms and inventory catalogs
 - [x] .NET Framework 4.8 Release build in GitHub Actions
@@ -61,7 +62,7 @@ SAFR is under active development and is **not a release build**.
 5. Copy `SAFR.dll` and `LemonUI.SHVDN3.dll` from `SAFR/bin/Release/net48/` into `GTA V/scripts/`.
 6. Copy the generated `LSPDFR/` data folder from the same build output into `GTA V/scripts/` if you do not already have `GTA V/LSPDFR/data/`. The real installed LSPDFR data directory takes precedence.
 
-The build references LemonUI as a compile-time package and copies its runtime assembly beside `SAFR.dll`. It also packages the repository's LSPDFR XML compatibility data under `LSPDFR/data`. Install `LemonUI.SHVDN3.dll` in `GTA V/scripts/` alongside `SAFR.dll`. SHVDN3 itself remains a required game runtime and must be installed normally. SAFR does not bundle or embed LemonUI.
+The build references LemonUI as a compile-time package and copies its runtime assembly beside `SAFR.dll`. It also packages the repository's LSPDFR XML compatibility data under `LSPDFR/data`. Install `LemonUI.SHVDN3.dll` in `GTA V/scripts/` alongside `SAFR.dll`. SHVDN3 itself remains a required game runtime and must be installed normally. SAFR does not bundle or embed LemonUI. Use a clean GTA V Legacy Story Mode session for the first test; this development build is not intended for GTA Online.
 
 ## Install layout
 
@@ -114,6 +115,17 @@ See [SAFR/Characters/README.md](SAFR/Characters/README.md) for the current SAFR-
 ## Third-party notices
 
 SAFR uses [LemonUI](https://github.com/LemonUIbyLemon/LemonUI), licensed under MIT. See `THIRD-PARTY-NOTICES.md`.
+
+## First in-game test
+
+1. Install Script Hook V and a compatible ScriptHookVDotNet 3 nightly build for your GTA V Legacy version.
+2. Copy `SAFR.dll` and `LemonUI.SHVDN3.dll` into `GTA V/scripts/`. Keep the bundled `LSPDFR/data/` folder beside the scripts folder as shown above, unless you already have a complete installed `GTA V/LSPDFR/data/`.
+3. Start Story Mode and wait for the SAFR initialization message/log. Press **F10** to open SAFR.
+4. Create or select a character, assign an agency, then visit one of that agency's configured station On Duty points and press **E**.
+5. While on duty, press **F7** (or select **Start Test Callout**) to start the initial **Suspicious Person** scenario. Follow the suspect blip. Within 3 metres, press **E** once to make the suspect comply, then press **E** again to complete detention. Press **F8** to cancel the active callout.
+6. Press **F9** to request the agency backup unit. Visit configured station Armory/Garage points to test those systems.
+
+For the first pass, test in Story Mode with no other police framework active. This callout is a controlled smoke-test scenario, not a finished dispatch/callout library. Report the exact point of failure and attach `scripts/SAFR/Logs/SAFR.log` if an interaction does not work. Never treat a successful CI build as proof that GTA runtime behavior has been validated.
 
 ## Regression tests and CI
 
