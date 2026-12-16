@@ -14,6 +14,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../SAFR/World/LspdfrStationCatalog.cs" Link="World/LspdfrStationCatalog.cs" />
+    <Compile Include="../SAFR/World/InventoryCatalog.cs" Link="World/InventoryCatalog.cs" />
     <Compile Include="../SAFR/Characters/UniformCatalog.cs" Link="Characters/UniformCatalog.cs" />
     <Compile Include="../SAFR/Characters/DutyProfileState.cs" Link="Characters/DutyProfileState.cs" />
     <Compile Include="../SAFR/Characters/CharacterData.cs" Link="Characters/CharacterData.cs" />
