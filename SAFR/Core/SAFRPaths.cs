@@ -30,13 +30,12 @@ namespace SAFR.Core
         // deployed beside SAFR.dll, then fall back to legacy SAFR/Data.
         public static string ResolveLspdfrDataDirectory()
         {
-            string scriptsDirectory = AppDomain.CurrentDomain.BaseDirectory.TrimEnd(
+            string gameDirectory = AppDomain.CurrentDomain.BaseDirectory.TrimEnd(
                 Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            string gameDirectory = Directory.GetParent(scriptsDirectory)?.FullName;
             string[] candidates =
             {
-                gameDirectory == null ? null : Path.Combine(gameDirectory, "LSPDFR", "data"),
-                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "LSPDFR", "data"),
+                Path.Combine(gameDirectory, "LSPDFR", "data"),
+                Path.Combine(gameDirectory, "scripts", "LSPDFR", "data"),
                 Path.Combine(Root, "Data")
             };
 
