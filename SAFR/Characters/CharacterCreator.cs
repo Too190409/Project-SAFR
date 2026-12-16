@@ -268,8 +268,6 @@ namespace SAFR.Characters
                 destination = _faceMenu;
             else if (title.StartsWith("Hair ", StringComparison.Ordinal) || title.StartsWith("Eye ", StringComparison.Ordinal))
                 destination = _hairMenu;
-            else if (title.StartsWith("Clothing ", StringComparison.Ordinal) || title.StartsWith("Prop ", StringComparison.Ordinal))
-                destination = _clothingMenu;
             else
                 destination = _menu;
 
