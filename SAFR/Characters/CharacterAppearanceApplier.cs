@@ -87,7 +87,7 @@ namespace SAFR.Characters
                 ped.Handle, Math.Max(0, hair.Color), Math.Max(0, hair.Highlight));
         }
 
-        private static void ApplyClothing(Ped ped, CharacterClothing clothing)
+        public static void ApplyClothing(Ped ped, CharacterClothing clothing)
         {
             if (clothing == null)
                 return;
