@@ -18,7 +18,9 @@ SAFR is under active development and is **not a release build**.
 - [x] Runtime data-folder bootstrap and file logger
 - [x] Character XML model, validation, normalization and persistence repository
 - [x] Four-character hard limit in the character service
-- [ ] Character selection UI and character creator
+- [x] Basic character menu with create/select flow and keyboard name input
+- [x] Freemode appearance application layer for saved face, hair, overlay and clothing data
+- [ ] Full GTA Online-style character creator UI with live camera preview and editing controls
 - [ ] Freemode appearance application and preview camera
 - [ ] LSPDFR-compatible data readers (schemas must be verified against real source files)
 - [ ] Duty, stations, uniforms, inventory, backup and callout systems
