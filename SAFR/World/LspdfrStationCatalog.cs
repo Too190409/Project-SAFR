@@ -92,6 +92,16 @@ namespace SAFR.World
     internal static class LspdfrStationCatalog
     {
         private static IReadOnlyList<AgencyStationBlip> _cachedStations;
+        private static IReadOnlyList<AgencyDefinition> _cachedAgencies;
+
+        public static IReadOnlyList<AgencyDefinition> Agencies
+        {
+            get
+            {
+                Load();
+                return _cachedAgencies ?? new List<AgencyDefinition>().AsReadOnly();
+            }
+        }
 
         public static IReadOnlyList<AgencyStationBlip> Load()
         {
@@ -109,6 +119,9 @@ namespace SAFR.World
             foreach (string file in GetCustomFiles("stations"))
                 LoadStationFile(file, stations, agencies);
 
+            _cachedAgencies = agencies.Values
+                .OrderBy(agency => agency.ScriptName, StringComparer.OrdinalIgnoreCase)
+                .ToList().AsReadOnly();
             _cachedStations = stations.Values
                 .OrderBy(station => station.Label, StringComparer.OrdinalIgnoreCase)
                 .ToList().AsReadOnly();
@@ -120,11 +133,20 @@ namespace SAFR.World
 
         private static IEnumerable<string> GetCustomFiles(string prefix)
         {
-            if (!Directory.Exists(SAFRPaths.CustomData))
-                return Enumerable.Empty<string>();
+            try
+            {
+                if (string.IsNullOrWhiteSpace(SAFRPaths.CustomData) || !Directory.Exists(SAFRPaths.CustomData))
+                    return Enumerable.Empty<string>();
 
-            return Directory.GetFiles(SAFRPaths.CustomData, prefix + "*.xml", SearchOption.TopDirectoryOnly)
-                .OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
+                return Directory.GetFiles(SAFRPaths.CustomData, prefix + "*.xml", SearchOption.TopDirectoryOnly)
+                    .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
+                    .ToArray();
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Could not enumerate Custom " + prefix + " XML files: " + ex.Message);
+                return Enumerable.Empty<string>();
+            }
         }
 
         private static void LoadAgencyFile(string path, IDictionary<string, AgencyDefinition> agencies)
