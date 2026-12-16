@@ -365,7 +365,7 @@ namespace SAFR
 
             try
             {
-                BackupRequestResult result = _backup.Request(Game.Player.Character, agency);
+                BackupRequestResult result = _backup.Request(Game.Player.Character, agency, _inventories);
                 Screen.ShowSubtitle("~g~SAFR~s~: Backup dispatched — " + result.OfficersSpawned +
                     " officer(s), " + result.VehicleModel + ".", 4500);
                 SAFRLogger.Info("Backup dispatched for " + character.DisplayName + ": " +
