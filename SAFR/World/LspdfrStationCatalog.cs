@@ -55,6 +55,7 @@ namespace SAFR.World
         public List<AgencyPedDefinition> Peds { get; set; } = new List<AgencyPedDefinition>();
         public int? MinimumPeds { get; set; }
         public int? MaximumPeds { get; set; }
+        public bool RespondsAsBackup { get; set; }
     }
 
     internal sealed class AgencyPedDefinition
@@ -225,6 +226,11 @@ namespace SAFR.World
                         loadout.Peds.Add(ped);
                     }
                 }
+
+                XmlNode flagsNode = GetDirectChildren(loadoutNode, "Flags").FirstOrDefault();
+                if (flagsNode != null)
+                    loadout.RespondsAsBackup = GetDirectChildren(flagsNode, "Flag")
+                        .Any(flag => string.Equals(flag.InnerText.Trim(), "RespondsAsBackup", StringComparison.OrdinalIgnoreCase));
 
                 XmlNode numPeds = GetDirectChildren(loadoutNode, "NumPeds").FirstOrDefault();
                 if (numPeds != null)
