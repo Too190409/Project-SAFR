@@ -12,6 +12,18 @@ The current catalog contains the 14 standard vanilla Binco, Discount Store, Subu
 
 ## Purchase and wallet
 
+The values are configurable in `scripts/SAFR/settings.ini` under `[Clothing]`:
+
+```ini
+[Clothing]
+StartingCash=5000
+ComponentPrice=50
+PropPrice=25
+InteractionRadius=2.0
+```
+
+`StartingCash` applies to newly created characters. `ComponentPrice` and `PropPrice` are charged for each changed component or prop when the player confirms a purchase. `InteractionRadius` controls how close the player must be to a shop interaction point.
+
 The initial implementation charges **$50 for each changed clothing component and $25 for each changed prop**. Each SAFR character has a separate persistent wallet; newly created characters start with **$5,000**. This is intentionally independent of SHVDN's built-in `Player.Money`, which only supports Michael, Franklin and Trevor rather than SAFR's freemode player models.
 
 The editor previews all 12 ped clothing components and 8 prop slots. The player can cancel to restore the original look, or purchase to save the new look as the character's current clothing.
