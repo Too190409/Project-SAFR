@@ -37,6 +37,13 @@ namespace SAFR.Characters
         [XmlElement("Clothing")]
         public CharacterClothing Clothing { get; set; } = new CharacterClothing();
 
+        [XmlElement("Cash")]
+        public int Cash { get; set; } = 5000;
+
+        [XmlArray("OutfitPresets")]
+        [XmlArrayItem("Outfit")]
+        public System.Collections.Generic.List<OutfitPreset> OutfitPresets { get; set; } = new System.Collections.Generic.List<OutfitPreset>();
+
         [XmlIgnore]
         public string DisplayName
         {
