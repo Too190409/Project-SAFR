@@ -117,6 +117,43 @@ namespace SAFR.Characters
             }
         }
 
+        public bool ApplyUniform(CharacterData character, Ped ped, CharacterClothing uniform, out string message)
+        {
+            message = null;
+            if (character == null || ped == null || !ped.Exists() || uniform == null)
+            {
+                message = "A valid character, player ped and uniform are required.";
+                return false;
+            }
+            if (!IsOnDutyFor(character))
+            {
+                message = "Go on duty before changing into an agency uniform.";
+                return false;
+            }
+
+            CharacterClothing previousUniform = character.DutyUniform == null
+                ? null : DutyProfileState.Clone(character.DutyUniform);
+            CharacterClothing previousWorn = _outfits.CaptureCurrent(ped);
+            try
+            {
+                _outfits.Apply(ped, uniform);
+                character.DutyUniform = DutyProfileState.Clone(uniform);
+                _characters.Save(character);
+                message = "Duty uniform updated for " + character.DisplayName + ".";
+                SAFRLogger.Info("Applied agency uniform to " + character.DisplayName);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                character.DutyUniform = previousUniform;
+                try { _characters.Save(character); } catch (Exception saveEx) { SAFRLogger.Error("Uniform rollback save failed: " + saveEx); }
+                try { _outfits.Apply(ped, previousWorn); } catch (Exception applyEx) { SAFRLogger.Error("Uniform rollback apply failed: " + applyEx); }
+                SAFRLogger.Error("Could not apply agency uniform: " + ex);
+                message = "Could not apply uniform. Check SAFR.log.";
+                return false;
+            }
+        }
+
         public void Shutdown()
         {
             CharacterData character = _characters.ActiveCharacter;
