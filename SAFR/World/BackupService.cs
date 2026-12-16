@@ -18,8 +18,9 @@ namespace SAFR.World
     internal sealed class BackupService
     {
         private readonly Random _random = new Random();
+        private readonly ArmoryService _armory = new ArmoryService();
 
-        public BackupRequestResult Request(Ped player, AgencyDefinition agency)
+        public BackupRequestResult Request(Ped player, AgencyDefinition agency, IReadOnlyList<InventoryDefinition> inventories)
         {
             if (player == null || !player.Exists())
                 throw new InvalidOperationException("Player ped is not available.");
@@ -84,6 +85,29 @@ namespace SAFR.World
                 officer.SetIntoVehicle(vehicle, seat);
                 Function.Call(Hash.SET_PED_AS_COP, officer.Handle, true);
                 Function.Call(Hash.SET_PED_KEEP_TASK, officer.Handle, true);
+
+                string inventoryName;
+                if (!pedDefinition.Attributes.TryGetValue("inventory", out inventoryName) ||
+                    string.IsNullOrWhiteSpace(inventoryName))
+                    inventoryName = agency.Inventory;
+                InventoryDefinition inventory = InventoryCatalog.Find(inventories, inventoryName);
+                if (inventory != null)
+                {
+                    try
+                    {
+                        _armory.Issue(officer, inventory);
+                    }
+                    catch (Exception ex)
+                    {
+                        SAFRLogger.Warn("Could not issue backup inventory '" + inventoryName +
+                            "' to " + pedDefinition.Model + ": " + ex.Message);
+                    }
+                }
+                else if (!string.IsNullOrWhiteSpace(inventoryName))
+                {
+                    SAFRLogger.Warn("Backup ped inventory '" + inventoryName + "' was not found.");
+                }
+
                 if (spawned == 0)
                     driver = officer;
                 spawned++;
