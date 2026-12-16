@@ -22,13 +22,28 @@ namespace SAFR.World
 
         public ArmoryResult Issue(Ped ped, InventoryDefinition inventory)
         {
+            return Issue(ped, inventory, null);
+        }
+
+        public ArmoryResult Issue(Ped ped, InventoryDefinition inventory, IEnumerable<OwnedWeaponData> previouslyIssuedWeapons)
+        {
             if (ped == null || !ped.Exists())
                 throw new InvalidOperationException("Player ped is not available.");
             if (inventory == null)
                 throw new InvalidOperationException("The selected agency inventory was not found.");
 
             var result = new ArmoryResult();
-            Function.Call(Hash.REMOVE_ALL_PED_WEAPONS, ped.Handle, true);
+            // Only remove weapons previously issued by SAFR. The player ped occupies
+            // Story Mode's protagonist slot, so clearing every weapon would damage
+            // the player's unrelated Story Mode weapon inventory.
+            if (previouslyIssuedWeapons != null)
+            {
+                foreach (OwnedWeaponData previous in previouslyIssuedWeapons.Where(x => x != null))
+                {
+                    int previousHash = Game.GenerateHash(previous.WeaponHash);
+                    Function.Call(Hash.REMOVE_WEAPON_FROM_PED, ped.Handle, previousHash);
+                }
+            }
 
             foreach (InventoryWeaponDefinition weapon in inventory.Weapons)
             {
