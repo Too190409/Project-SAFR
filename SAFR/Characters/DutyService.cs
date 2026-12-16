@@ -95,6 +95,7 @@ namespace SAFR.Characters
 
             CharacterClothing previousUniform = character.DutyUniform == null
                 ? null : DutyProfileState.Clone(character.DutyUniform);
+            CharacterClothing previousWorn = _outfits.CaptureCurrent(ped);
 
             try
             {
@@ -111,6 +112,7 @@ namespace SAFR.Characters
             {
                 character.DutyUniform = previousUniform;
                 try { _characters.Save(character); } catch (Exception saveEx) { SAFRLogger.Error("Duty end rollback save failed: " + saveEx); }
+                try { _outfits.Apply(ped, previousWorn); } catch (Exception applyEx) { SAFRLogger.Error("Duty end outfit rollback failed: " + applyEx); }
                 SAFRLogger.Error("Could not end duty: " + ex);
                 message = "Could not end duty. Check SAFR.log.";
                 return false;
