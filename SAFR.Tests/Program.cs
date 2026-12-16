@@ -172,7 +172,9 @@ internal static class Program
             TestDutyProfileIsolation();
             TestLspdfrUniformCatalog(root);
             TestBundledLspdfrUniformData();
-            Console.WriteLine("PASS: station XML, character persistence, duty profile, custom uniform and bundled LSPDFR data regression tests.");
+            TestInventoryCatalog(root);
+            TestBundledLspdfrInventoryData();
+            Console.WriteLine("PASS: station XML, character persistence, duty profile, uniform and inventory catalog regression tests.");
             return 0;
         }
         catch (Exception ex)
@@ -311,6 +313,61 @@ internal static class Program
             "Circular Base references must be rejected instead of producing a partial uniform.");
     }
 
+
+
+    private static void TestInventoryCatalog(string root)
+    {
+        string data = Path.Combine(root, "InventoryData");
+        string custom = Path.Combine(data, "custom");
+        Directory.CreateDirectory(custom);
+        File.WriteAllText(Path.Combine(data, "inventory.xml"),
+            @"<Inventories>
+                <Inventory><Name>Patrol</Name><ScriptName>patrol</ScriptName>
+                    <Weapon chance=""45"">WEAPON_COMBATPISTOL</Weapon>
+                    <StunWeapon>WEAPON_STUNGUN</StunWeapon>
+                </Inventory>
+                <Inventory><Name>SWAT</Name><ScriptName>swat</ScriptName>
+                    <Weapon chance=""70""><Model>WEAPON_CARBINERIFLE</Model>
+                        <Component>COMPONENT_AT_AR_FLSH</Component>
+                        <Component>COMPONENT_AT_AR_AFGRIP</Component>
+                    </Weapon><Armor>100</Armor>
+                </Inventory>
+            </Inventories>");
+        File.WriteAllText(Path.Combine(custom, "inventory_eupfr.xml"),
+            @"<Inventories><Inventory><Name>Patrol EUP</Name><ScriptName>patrol</ScriptName>
+                <Weapon>WEAPON_PISTOL</Weapon><Armor>25</Armor>
+            </Inventory></Inventories>");
+
+        var catalog = InventoryCatalog.Load(data, custom);
+        Assert(catalog.Count == 2, "Custom inventory should override base inventory by ScriptName.");
+        var patrol = InventoryCatalog.Find(catalog, "PATROL");
+        Assert(patrol != null && patrol.Name == "Patrol EUP" && patrol.Armor == 25 &&
+               patrol.Weapons.Count == 1 && patrol.Weapons[0].Model == "WEAPON_PISTOL",
+            "Custom inventory override or case-insensitive lookup failed.");
+        var swat = InventoryCatalog.Find(catalog, "swat");
+        Assert(swat != null && swat.Armor == 100 && swat.Weapons.Single().Chance == 70 &&
+               swat.Weapons.Single().Components.Count == 2 &&
+               swat.Weapons.Single().Components[1] == "COMPONENT_AT_AR_AFGRIP",
+            "Nested LSPDFR weapon model, chance, component or armor parsing failed.");
+        Assert(patrol.Weapons.All(x => x.Chance >= 0 && x.Chance <= 100),
+            "Inventory parser returned an invalid weapon chance.");
+    }
+
+    private static void TestBundledLspdfrInventoryData()
+    {
+        string data = Path.Combine(AppContext.BaseDirectory, "LSPDFR", "data");
+        string custom = Path.Combine(data, "custom");
+        var catalog = InventoryCatalog.Load(data, custom);
+        Assert(catalog.Count > 0, "Bundled LSPDFR inventory.xml did not load.");
+        var swat = InventoryCatalog.Find(catalog, "swat");
+        Assert(swat != null && swat.Armor == 100 &&
+               swat.Weapons.Any(x => x.Model == "WEAPON_CARBINERIFLE" &&
+                                     x.Components.Contains("COMPONENT_AT_AR_FLSH")),
+            "Bundled SWAT inventory attachments and armor were not parsed.");
+        var patrol = InventoryCatalog.Find(catalog, "patrol");
+        Assert(patrol != null && patrol.Weapons.Any(x => x.IsStunWeapon && x.Model == "WEAPON_STUNGUN"),
+            "Bundled patrol stun weapon was not parsed.");
+    }
 
     private static void TestBundledLspdfrUniformData()
     {
