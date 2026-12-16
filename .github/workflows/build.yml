@@ -20,6 +20,9 @@ jobs:
       - name: Restore
         run: dotnet restore SAFR/SAFR.csproj
 
+      - name: Run station XML regression tests
+        run: dotnet run --project SAFR.Tests/SAFR.Tests.csproj --configuration Release
+
       - name: Build
         run: dotnet build SAFR/SAFR.csproj --configuration Release --no-restore -p:Platform=x64
 
