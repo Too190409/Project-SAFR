@@ -34,7 +34,8 @@ namespace SAFR.World
                 throw new InvalidOperationException("The active agency has no loadout flagged RespondsAsBackup with both vehicles and peds.");
 
             string vehicleName = loadout.Vehicles[_random.Next(loadout.Vehicles.Count)];
-            AgencyPedDefinition[] eligiblePeds = loadout.Peds.Where(x => x.Chance > 0).ToArray();
+            AgencyPedDefinition[] eligiblePeds = loadout.Peds.Where(x => x != null && x.Chance > 0 &&
+                !string.IsNullOrWhiteSpace(x.Model)).ToArray();
             if (eligiblePeds.Length == 0)
                 throw new InvalidOperationException("The backup loadout has no eligible ped models.");
 
@@ -55,11 +56,12 @@ namespace SAFR.World
             vehicle.Heading = player.Heading;
             Function.Call(Hash.SET_VEHICLE_ON_GROUND_PROPERLY, vehicle.Handle);
 
-            int requestedOfficers = loadout.MinimumPeds.HasValue
-                ? Math.Max(1, Math.Min(2, loadout.MinimumPeds.Value))
-                : 2;
-            if (loadout.MaximumPeds.HasValue)
-                requestedOfficers = Math.Min(requestedOfficers, Math.Max(1, loadout.MaximumPeds.Value));
+            // The current backup vehicle implementation seats a driver and one passenger.
+            // Respect the configured population bounds within that supported capacity.
+            int minimumOfficers = Math.Max(1, Math.Min(2, loadout.MinimumPeds ?? 1));
+            int maximumOfficers = Math.Max(minimumOfficers,
+                Math.Max(1, Math.Min(2, loadout.MaximumPeds ?? 2)));
+            int requestedOfficers = _random.Next(minimumOfficers, maximumOfficers + 1);
 
             int spawned = 0;
             Ped driver = null;
