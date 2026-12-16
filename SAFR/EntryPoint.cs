@@ -206,6 +206,12 @@ namespace SAFR
 
             if (e.KeyCode == Keys.F10)
             {
+                if (_lockerMenu.Visible)
+                {
+                    _lockerMenu.Visible = false;
+                    return;
+                }
+
                 if (_clothingStores.IsOpen)
                     return;
 
