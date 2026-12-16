@@ -143,8 +143,10 @@ internal static class Program
                 "Custom agency metadata parsing failed.");
             Assert(bcso.Loadouts.Single().Vehicles.Count == 2 &&
                    bcso.Loadouts.Single().Peds.Single().Attributes["inventory"] == "standard" &&
-                   bcso.Loadouts.Single().MinimumPeds == 2 && bcso.Loadouts.Single().MaximumPeds == 4,
-                "Custom agency loadout, ped attributes or population bounds parsing failed.");
+                   bcso.Loadouts.Single().Peds.Single().Chance == 75 &&
+                   bcso.Loadouts.Single().MinimumPeds == 2 && bcso.Loadouts.Single().MaximumPeds == 4 &&
+                   bcso.Loadouts.Single().RespondsAsBackup,
+                "Custom agency loadout, ped attributes, population bounds or RespondsAsBackup flag parsing failed.");
             var full = stations.Single(s => s.ScriptName == "base_full");
             Assert(full.AgencyScriptName == "lspd" && full.Label == "Base Full Station (LSPD)", "Agency reference or agency short-name label was not preserved.");
             Assert(full.Position.X == 100f && full.Position.Y == 200f && full.Position.Z == 30f, "Position parsing failed.");
