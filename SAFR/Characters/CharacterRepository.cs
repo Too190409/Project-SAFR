@@ -184,9 +184,8 @@ namespace SAFR.Characters
             var result = new T[length];
             if (source != null)
                 Array.Copy(source, result, Math.Min(source.Length, length));
-            for (int i = 0; i < result.Length; i++)
-                if (ReferenceEquals(result[i], null))
-                    result[i] = new T();
+            // Leave reference-type array slots null so the caller can apply
+            // type-specific defaults (for example Drawable = -1 for empty props).
             return result;
         }
 
