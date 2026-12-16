@@ -314,13 +314,13 @@ namespace SAFR.Characters
                 Preview();
                 Notify("Prop " + _propIndex + " drawable: " + item.Drawable);
             });
-            Add("Save Character", "Save all appearance changes to this character's XML file.", SaveAndClose);
-            Add("Cancel", "Close the creator without saving changes.", CloseWithoutSaving);
-
             _menu.AddSubMenu(_heritageMenu);
             _menu.AddSubMenu(_faceMenu);
             _menu.AddSubMenu(_hairMenu);
             _menu.AddSubMenu(_clothingMenu);
+
+            Add("Save Character", "Save all appearance changes to this character's XML file.", SaveAndClose);
+            Add("Cancel", "Close the creator without saving changes.", CloseWithoutSaving);
         }
 
         private void Add(string title, string description, Action action)
