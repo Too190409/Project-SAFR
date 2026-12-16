@@ -18,7 +18,7 @@ namespace SAFR.World
     internal sealed class StationSpawnPoint
     {
         public StationVector Position { get; set; }
-        public float Heading { get; set; }
+        public float? Heading { get; set; }
     }
 
     internal sealed class AmbientSpawnDefinition
@@ -270,7 +270,7 @@ namespace SAFR.World
                         Heading = heading,
                         GaragePosition = ParseSpawnPoint(ReadElement(node, "GaragePosition")),
                         GarageSpawnPosition = ParseSpawnPoint(ReadElement(node, "GarageSpawnPosition")),
-                        DropOffPosition = ParseSpawnPoint(ReadElement(node, "DropOffPosition")),
+                        DropOffPosition = ParseDropOffPoint(ReadElement(node, "DropOffPosition")),
                         CamEndOffset = ParseOptionalVector(node, "CamEndOffset"),
                         CamPointOffset = ParseOptionalVector(node, "CamPointOffset"),
                         PrisonBusPosition = ParseOptionalVector(node, "PrisonBusPosition"),
@@ -343,6 +343,34 @@ namespace SAFR.World
                 return null;
             }
             return value;
+        }
+
+        private static StationSpawnPoint ParseDropOffPoint(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+                return null;
+
+            string[] parts = raw.Split(';');
+            StationVector position;
+            if (!TryParseVector(parts[0], out position))
+            {
+                SAFRLogger.Warn("Ignoring invalid station DropOffPosition value: " + raw);
+                return null;
+            }
+
+            float heading;
+            float? parsedHeading = null;
+            if (parts.Length > 1)
+            {
+                if (parts.Length != 2 || !TryParseFloat(parts[1], out heading))
+                {
+                    SAFRLogger.Warn("Ignoring invalid station DropOffPosition heading: " + raw);
+                    return null;
+                }
+                parsedHeading = heading;
+            }
+
+            return new StationSpawnPoint { Position = position, Heading = parsedHeading };
         }
 
         private static StationSpawnPoint ParseSpawnPoint(string raw)
