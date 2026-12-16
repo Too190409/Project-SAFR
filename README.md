@@ -20,8 +20,12 @@ SAFR is under active development and is **not a release build**.
 - [x] Four-character hard limit in the character service
 - [x] Basic character menu with create/select flow and keyboard name input
 - [x] Freemode appearance application layer for saved face, hair, overlay and clothing data
-- [ ] Full GTA Online-style character creator UI with live camera preview and editing controls
-- [ ] Freemode appearance application and preview camera
+- [x] Character creator menu integrated with character create/select flow
+- [x] Live freemode ped preview camera
+- [x] Heritage, facial features, head overlays, hair, eye color, clothing and prop editing
+- [x] Immediate appearance preview and XML save/cancel flow
+- [x] Drawable/texture selection bounded by the current ped variation counts
+- [ ] GTA Online-style visual heritage/face panels, fine-grained left/right sliders and creator polish
 - [ ] LSPDFR-compatible data readers (schemas must be verified against real source files)
 - [ ] Duty, stations, uniforms, inventory, backup and callout systems
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
@@ -66,4 +70,4 @@ SAFR uses [LemonUI](https://github.com/LemonUIbyLemon/LemonUI), licensed under M
 
 ## Validation status
 
-The repository changes have been committed, but the project has not yet been compiled with the target Visual Studio/SHVDN toolchain or tested in GTA V. Treat the current branch as development source, not a playable release.
+The repository changes have been committed, but the project has not yet been compiled with the target Visual Studio/SHVDN toolchain or tested in GTA V. The creator is an early functional editor: controls currently advance values on activation rather than using continuous sliders, and its camera framing/appearance ranges still require in-game validation. Treat the current branch as development source, not a playable release.
