@@ -331,7 +331,7 @@ namespace SAFR.Characters
             if (_character.Clothing.Components == null || _character.Clothing.Components.Length != 12)
                 _character.Clothing.Components = new VariationData[12];
             if (_character.Clothing.Components[index] == null)
-                _character.Clothing.Components[index] = new VariationData { Id = index };
+                _character.Clothing.Components[index] = new VariationData { Id = index, Drawable = -1 };
             return _character.Clothing.Components[index];
         }
 
