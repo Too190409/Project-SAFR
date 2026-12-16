@@ -157,7 +157,7 @@ namespace SAFR
 
         private void OnTick(object sender, EventArgs e)
         {
-            _clothingStores.Update(_creator.IsOpen);
+            _clothingStores.Update(_creator.IsOpen || _mainMenu.Visible || _characterMenu.Visible);
             _uiPool.Process();
         }
 
@@ -166,19 +166,27 @@ namespace SAFR
             if (_creator.IsOpen)
                 return;
 
-            _clothingStores.HandleKeyDown(e);
-            if (e.KeyCode != Keys.F10)
+            if (e.KeyCode == Keys.F10)
+            {
+                if (_clothingStores.IsOpen)
+                    return;
+
+                if (_characterMenu.Visible)
+                {
+                    _characterMenu.Visible = false;
+                    _mainMenu.Visible = true;
+                }
+                else
+                {
+                    _mainMenu.Visible = !_mainMenu.Visible;
+                }
+                return;
+            }
+
+            if (_mainMenu.Visible || _characterMenu.Visible)
                 return;
 
-            if (_characterMenu.Visible)
-            {
-                _characterMenu.Visible = false;
-                _mainMenu.Visible = true;
-            }
-            else
-            {
-                _mainMenu.Visible = !_mainMenu.Visible;
-            }
+            _clothingStores.HandleKeyDown(e);
         }
 
         private void OnAborted(object sender, EventArgs e)
