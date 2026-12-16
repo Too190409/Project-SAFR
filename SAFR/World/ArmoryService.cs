@@ -31,7 +31,7 @@ namespace SAFR.World
                 if (weapon.Chance <= 0 || (weapon.Chance < 100 && _random.Next(1, 101) > weapon.Chance))
                     continue;
 
-                uint weaponHash = Game.GenerateHash(weapon.Model);
+                int weaponHash = Game.GenerateHash(weapon.Model);
                 if (!Function.Call<bool>(Hash.IS_WEAPON_VALID, weaponHash))
                 {
                     SAFRLogger.Warn("Armory skipped invalid weapon model: " + weapon.Model);
@@ -43,7 +43,7 @@ namespace SAFR.World
 
                 foreach (string component in weapon.Components)
                 {
-                    uint componentHash = Game.GenerateHash(component);
+                    int componentHash = Game.GenerateHash(component);
                     if (!Function.Call<bool>(Hash.DOES_WEAPON_TAKE_WEAPON_COMPONENT, weaponHash, componentHash))
                     {
                         SAFRLogger.Warn("Armory skipped incompatible component " + component + " for " + weapon.Model);
