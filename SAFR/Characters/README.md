@@ -15,6 +15,15 @@ The repository normalizes missing arrays and values when loading older/incomplet
 
 This is SAFR's own character schema. It is not claimed to be an LSPDFR XML schema.
 
+## Player identity model
+
+SAFR characters are **standalone offline freemode characters**, not GTA Online network characters. Each profile has its own SAFR identity, appearance, clothing, wallet, agency and outfit presets in SAFR XML storage. The game ped is changed to `mp_m_freemode_01` or `mp_f_freemode_01`, rather than keeping Michael, Franklin or Trevor's visible model.
+
+Because SAFR runs in GTA V Legacy Story Mode through SHVDN, the active ped still occupies the single-player player slot. GTA's Online session, Rockstar cloud character, multiplayer inventory and online progression are not created or accessed. This is the same broad modding approach used by single-player character frameworks: a freemode player ped plus a separate persistent profile managed by the mod. SAFR must keep its own wallet and profile-owned data instead of relying on protagonist-specific Story Mode values.
+
+The intended behavior is therefore: switch to a freemode ped, load the selected SAFR profile, and apply that profile's saved data. Switching SAFR profiles must never be treated as switching between Franklin, Michael and Trevor.
+
+
 ## In-game character creator
 
 The current editor opens after a character is created or selected. It switches the player to the gender-appropriate GTA freemode model, starts a scripted preview camera, and applies edits immediately.
