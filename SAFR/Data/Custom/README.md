@@ -1,6 +1,6 @@
 # Custom data
 
-SAFR reads LSPDFR-compatible XML files from this directory. Keep the normal LSPDFR element names and structure. Suffixed filenames are supported, for example `agency_addons.xml`, `agency_eupfr.xml`, and `stations_eupfr.xml`.
+This folder is retained only as a legacy fallback for older SAFR installs. The active compatibility data is the existing repository folder `lspdfr/data`, especially `lspdfr/data/custom`. SAFR now prefers an installed `GTA V/LSPDFR/data`, then the bundled `GTA V/scripts/LSPDFR/data`. Keep original LSPDFR filenames and XML structure there; do not duplicate the same files into this legacy folder.
 
 ## Agency definitions
 
@@ -55,7 +55,7 @@ Blips are generated at SAFR startup. Restart the script/game after editing XML f
 
 ## Agency uniforms (LSPDFR / EUP)
 
-SAFR reads the official LSPDFR 0.4 Outfit XML structure from Data/outfits.xml and Data/Custom/outfits*.xml. EUP/LSPDFR custom uniform files can be copied into this folder without converting their Outfit, Variations, Components, or Props structure. Common filenames include outfits_lspd_eup.xml, outfits_lssd_eup.xml, and outfits_bcso_eup.xml.
+SAFR reads the official LSPDFR 0.4 Outfit XML structure from `lspdfr/data/outfits.xml` and `lspdfr/data/custom/outfits*.xml`. The repository already contains the EUP files, including LSPD, LSSD, BCSO, FIB and other agency outfits. SAFR consumes these files in place; no manual copying into this legacy folder is required.
 
 ```xml
 <Outfits>
