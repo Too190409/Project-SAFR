@@ -44,7 +44,7 @@ SAFR is under active development and is **not a release build**.
 2. Open `SAFR/SAFR.csproj`.
 3. Restore NuGet packages.
 4. Build using **Release | x64**.
-5. Copy both `SAFR.dll` and `LemonUI.SHVDN3.dll` from `SAFR/bin/Release/` into `GTA V/scripts/`.
+5. Copy both `SAFR.dll` and `LemonUI.SHVDN3.dll` from `SAFR/bin/Release/net48/` into `GTA V/scripts/`.
 
 The build references LemonUI as a compile-time package and copies its runtime assembly beside `SAFR.dll`. Install `LemonUI.SHVDN3.dll` in `GTA V/scripts/` alongside `SAFR.dll`. SHVDN3 itself remains a required game runtime and must be installed normally. SAFR does not bundle or embed LemonUI.
 
