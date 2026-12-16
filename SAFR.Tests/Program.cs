@@ -171,7 +171,8 @@ internal static class Program
             TestCharacterSchemaMigration(root);
             TestDutyProfileIsolation();
             TestLspdfrUniformCatalog(root);
-            Console.WriteLine("PASS: station XML, character persistence, duty profile and uniform catalog regression tests.");
+            TestBundledLspdfrUniformData();
+            Console.WriteLine("PASS: station XML, character persistence, duty profile, custom uniform and bundled LSPDFR data regression tests.");
             return 0;
         }
         catch (Exception ex)
@@ -308,6 +309,33 @@ internal static class Program
 
         Assert(!maleUniforms.Any(x => x.OutfitScriptName == "cycle"),
             "Circular Base references must be rejected instead of producing a partial uniform.");
+    }
+
+
+    private static void TestBundledLspdfrUniformData()
+    {
+        string data = Path.Combine(AppContext.BaseDirectory, "LSPDFR", "data");
+        string custom = Path.Combine(data, "custom");
+        Assert(File.Exists(Path.Combine(data, "outfits.xml")),
+            "Bundled LSPDFR outfits.xml was not copied to the test output.");
+        Assert(File.Exists(Path.Combine(custom, "outfits_lspd_eup.xml")) &&
+               File.Exists(Path.Combine(custom, "outfits_fib_eup.xml")),
+            "Bundled LSPDFR/EUP custom outfit files are missing from the test output.");
+
+        var catalog = UniformCatalog.Load(data, custom);
+        Assert(catalog.Count > 0, "The real bundled LSPDFR outfit catalog did not load.");
+
+        var lspdMale = UniformCatalog.GetAvailable(catalog,
+            new CharacterData { Agency = "lspd", Gender = CharacterGender.Male });
+        var lspdFemale = UniformCatalog.GetAvailable(catalog,
+            new CharacterData { Agency = "lspd", Gender = CharacterGender.Female });
+        var fibFemale = UniformCatalog.GetAvailable(catalog,
+            new CharacterData { Agency = "fib", Gender = CharacterGender.Female });
+
+        Assert(lspdMale.Count > 0 && lspdFemale.Count > 0,
+            "Bundled LSPD EUP data must expose male and female uniforms.");
+        Assert(fibFemale.Count > 0,
+            "Bundled FIB EUP data must expose female uniforms, including later Variations groups.");
     }
 
     private static void TestCharacterSchemaMigration(string root)
