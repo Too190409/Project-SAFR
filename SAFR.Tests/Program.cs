@@ -170,7 +170,8 @@ internal static class Program
 
             TestCharacterSchemaMigration(root);
             TestDutyProfileIsolation();
-            Console.WriteLine("PASS: station XML, character persistence and duty profile regression tests.");
+            TestLspdfrUniformCatalog(root);
+            Console.WriteLine("PASS: station XML, character persistence, duty profile and uniform catalog regression tests.");
             return 0;
         }
         catch (Exception ex)
@@ -214,6 +215,95 @@ internal static class Program
         Assert(DutyProfileState.GetOutfit(character, true).Components[11].Drawable == 4 &&
                DutyProfileState.GetOutfit(character, false).Components[11].Drawable == 9,
             "Active outfit resolution returned the wrong profile outfit.");
+    }
+
+    private static void TestLspdfrUniformCatalog(string root)
+    {
+        string data = Path.Combine(root, "UniformData");
+        string custom = Path.Combine(data, "Custom");
+        Directory.CreateDirectory(custom);
+
+        File.WriteAllText(Path.Combine(custom, "outfits_lspd_eup.xml"),
+            @"<Outfits>
+                <Outfit>
+                  <Name>LSPD Patrol</Name>
+                  <ScriptName>lspd_patrol</ScriptName>
+                  <Variations>
+                    <Variation>
+                      <Name>Male Base</Name>
+                      <ScriptName>m_base</ScriptName>
+                      <Gender>male</Gender>
+                      <Components>
+                        <Component id=""3"" drawable=""10"" texture=""2"" />
+                        <Component id=""11"" drawable=""20"" texture=""0"" />
+                      </Components>
+                      <Props><Prop id=""0"" drawable=""5"" texture=""1"" /></Props>
+                    </Variation>
+                    <Variation>
+                      <Name>Male Sergeant</Name>
+                      <ScriptName>m_sergeant</ScriptName>
+                      <Gender>male</Gender>
+                      <Base>m_base</Base>
+                      <Components><Component id=""11"" drawable=""21"" texture=""1"" /></Components>
+                    </Variation>
+                    <Variation>
+                      <Name>Female Patrol</Name>
+                      <ScriptName>f_base</ScriptName>
+                      <Gender>female</Gender>
+                      <Components><Component id=""11"" drawable=""31"" texture=""0"" /></Components>
+                    </Variation>
+                  </Variations>
+                </Outfit>
+                <Outfit>
+                  <Name>Circular Base Test</Name>
+                  <ScriptName>cycle</ScriptName>
+                  <Variations>
+                    <Variation><Name>A</Name><ScriptName>cycle_a</ScriptName><Gender>male</Gender><Base>cycle_b</Base></Variation>
+                    <Variation><Name>B</Name><ScriptName>cycle_b</ScriptName><Gender>male</Gender><Base>cycle_a</Base></Variation>
+                  </Variations>
+                </Outfit>
+              </Outfits>");
+
+        File.WriteAllText(Path.Combine(custom, "outfits_bcso_eup.xml"),
+            @"<Outfits>
+                <Outfit>
+                  <Name>BCSO Deputy</Name>
+                  <ScriptName>bcso_deputy</ScriptName>
+                  <Variations>
+                    <Variation><Name>Deputy</Name><ScriptName>m_base</ScriptName><Gender>male</Gender>
+                      <Components><Component id=""11"" drawable=""44"" texture=""0"" /></Components>
+                    </Variation>
+                  </Variations>
+                </Outfit>
+              </Outfits>");
+        File.WriteAllText(Path.Combine(custom, "outfits_broken.xml"), "<Outfits><Outfit>");
+
+        var definitions = UniformCatalog.Load(data, custom);
+        Assert(definitions.Count == 2, "Malformed uniform XML must not block valid agency uniform files.");
+
+        var male = new CharacterData { Agency = "LSPD", Gender = CharacterGender.Male };
+        var maleUniforms = UniformCatalog.GetAvailable(definitions, male);
+        Assert(maleUniforms.Count == 2, "Male LSPD should receive only the two valid male LSPD uniform variations.");
+        UniformSelection sergeant = maleUniforms.Single(x => x.VariationScriptName == "m_sergeant");
+        Assert(sergeant.Clothing.Components[3].Drawable == 10,
+            "LSPDFR Base variation did not inherit its parent's component.");
+        Assert(sergeant.Clothing.Components[11].Drawable == 21,
+            "Child variation did not override the inherited component.");
+        Assert(sergeant.Clothing.Props[0].Drawable == 5,
+            "LSPDFR Base variation did not inherit its parent's prop.");
+
+        var female = new CharacterData { Agency = "lspd", Gender = CharacterGender.Female };
+        var femaleUniforms = UniformCatalog.GetAvailable(definitions, female);
+        Assert(femaleUniforms.Count == 1 && femaleUniforms[0].VariationScriptName == "f_base",
+            "Female LSPD profile received an incorrect uniform variation.");
+
+        var bcso = new CharacterData { Agency = "BCSO", Gender = CharacterGender.Male };
+        var bcsoUniforms = UniformCatalog.GetAvailable(definitions, bcso);
+        Assert(bcsoUniforms.Count == 1 && bcsoUniforms[0].OutfitScriptName == "bcso_deputy",
+            "Agency-specific uniform files were not filtered by character agency.");
+
+        Assert(!maleUniforms.Any(x => x.OutfitScriptName == "cycle"),
+            "Circular Base references must be rejected instead of producing a partial uniform.");
     }
 
     private static void TestCharacterSchemaMigration(string root)
