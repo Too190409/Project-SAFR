@@ -163,6 +163,7 @@ namespace SAFR.Characters
             character.Clothing = character.Clothing ?? new CharacterClothing();
             NormalizeClothing(character.Clothing);
             character.OutfitPresets = character.OutfitPresets ?? new List<OutfitPreset>();
+            character.OutfitPresets.RemoveAll(outfit => outfit == null);
             foreach (var outfit in character.OutfitPresets)
             {
                 if (outfit == null)
