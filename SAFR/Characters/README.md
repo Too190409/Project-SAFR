@@ -17,6 +17,8 @@ This is SAFR's own character schema. It is not claimed to be an LSPDFR XML schem
 
 The current editor opens after a character is created or selected. It switches the player to the gender-appropriate GTA freemode model, starts a scripted preview camera, and applies edits immediately.
 
+The root creator menu is split into four LemonUI native submenus: **Heritage**, **Face & Overlays**, **Hair & Eyes**, and **Clothing & Props**. Save and Cancel remain on the root menu.
+
 The editor currently exposes:
 - Heritage parent presets and shape/skin blend values.
 - All 20 facial feature indices.
