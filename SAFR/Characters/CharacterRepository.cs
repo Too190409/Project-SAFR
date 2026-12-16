@@ -1,0 +1,222 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Serialization;
+using SAFR.Core;
+
+namespace SAFR.Characters
+{
+    internal sealed class CharacterRepository
+    {
+        private readonly string _directory;
+        private readonly XmlSerializer _serializer = new XmlSerializer(typeof(CharacterData));
+
+        public CharacterRepository(string directory)
+        {
+            if (string.IsNullOrWhiteSpace(directory))
+                throw new ArgumentException("Character directory is required.", nameof(directory));
+
+            _directory = directory;
+            Directory.CreateDirectory(_directory);
+        }
+
+        public IReadOnlyList<CharacterData> LoadAll()
+        {
+            var characters = new List<CharacterData>();
+
+            foreach (string file in Directory.GetFiles(_directory, "*.xml", SearchOption.TopDirectoryOnly))
+            {
+                try
+                {
+                    using (var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
+                    using (var reader = XmlReader.Create(stream, SecureReaderSettings()))
+                    {
+                        var character = _serializer.Deserialize(reader) as CharacterData;
+                        if (character == null)
+                            throw new InvalidDataException("XML did not contain a Character document.");
+
+                        Normalize(character);
+                        Validate(character);
+                        characters.Add(character);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    SAFRLogger.Error("Could not load character file '" + Path.GetFileName(file) + "': " + ex.Message);
+                }
+            }
+
+            return characters
+                .OrderBy(c => c.LastName, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(c => c.FirstName, StringComparer.OrdinalIgnoreCase)
+                .Take(4)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public void Save(CharacterData character)
+        {
+            if (character == null)
+                throw new ArgumentNullException(nameof(character));
+
+            Normalize(character);
+            Validate(character);
+
+            string destination = Path.Combine(_directory, BuildFileName(character));
+            string temporary = destination + ".tmp";
+            string backup = destination + ".bak";
+
+            using (var stream = new FileStream(temporary, FileMode.Create, FileAccess.Write, FileShare.None))
+            using (var writer = XmlWriter.Create(stream, new XmlWriterSettings
+            {
+                Encoding = new System.Text.UTF8Encoding(false),
+                Indent = true,
+                CloseOutput = false
+            }))
+            {
+                _serializer.Serialize(writer, character);
+                writer.Flush();
+                stream.Flush(true);
+            }
+
+            if (File.Exists(destination))
+                File.Replace(temporary, destination, backup, true);
+            else
+                File.Move(temporary, destination);
+        }
+
+        public bool Delete(CharacterData character)
+        {
+            if (character == null)
+                return false;
+
+            string path = Path.Combine(_directory, BuildFileName(character));
+            if (!File.Exists(path))
+                return false;
+
+            string deleted = path + ".deleted";
+            if (File.Exists(deleted))
+                File.Delete(deleted);
+
+            File.Move(path, deleted);
+            return true;
+        }
+
+        private static XmlReaderSettings SecureReaderSettings()
+        {
+            return new XmlReaderSettings
+            {
+                DtdProcessing = DtdProcessing.Prohibit,
+                XmlResolver = null,
+                IgnoreComments = true,
+                IgnoreWhitespace = true
+            };
+        }
+
+        private static void Normalize(CharacterData character)
+        {
+            character.SchemaVersion = 1;
+            character.Id = string.IsNullOrWhiteSpace(character.Id)
+                ? Guid.NewGuid().ToString("N") : character.Id.Trim();
+            character.FirstName = CleanName(character.FirstName);
+            character.LastName = CleanName(character.LastName);
+            character.Model = string.IsNullOrWhiteSpace(character.Model)
+                ? (character.Gender == CharacterGender.Female ? "mp_f_freemode_01" : "mp_m_freemode_01")
+                : character.Model.Trim();
+            character.Agency = string.IsNullOrWhiteSpace(character.Agency) ? "LSPD" : character.Agency.Trim();
+            character.Appearance = character.Appearance ?? new CharacterAppearance();
+            character.Appearance.Heritage = character.Appearance.Heritage ?? new CharacterHeritage();
+            character.Appearance.Hair = character.Appearance.Hair ?? new HairData();
+            character.Appearance.FaceFeatures = Resize(character.Appearance.FaceFeatures, 20);
+            character.Appearance.HeadOverlays = Resize(character.Appearance.HeadOverlays, 13);
+            character.Clothing = character.Clothing ?? new CharacterClothing();
+            character.Clothing.Components = Resize(character.Clothing.Components, 12);
+            character.Clothing.Props = Resize(character.Clothing.Props, 8);
+
+            for (int i = 0; i < character.Appearance.HeadOverlays.Length; i++)
+            {
+                if (character.Appearance.HeadOverlays[i] == null)
+                    character.Appearance.HeadOverlays[i] = new HeadOverlayData { Index = i, Value = 255 };
+            }
+
+            for (int i = 0; i < character.Clothing.Components.Length; i++)
+                if (character.Clothing.Components[i] == null)
+                    character.Clothing.Components[i] = new VariationData { Id = i };
+
+            for (int i = 0; i < character.Clothing.Props.Length; i++)
+                if (character.Clothing.Props[i] == null)
+                    character.Clothing.Props[i] = new VariationData { Id = i };
+        }
+
+        private static T[] Resize<T>(T[] source, int length) where T : new()
+        {
+            var result = new T[length];
+            if (source != null)
+                Array.Copy(source, result, Math.Min(source.Length, length));
+            for (int i = 0; i < result.Length; i++)
+                if (ReferenceEquals(result[i], null))
+                    result[i] = new T();
+            return result;
+        }
+
+        private static string CleanName(string value)
+        {
+            value = (value ?? string.Empty).Trim();
+            value = Regex.Replace(value, @"\s+", " ");
+            return value;
+        }
+
+        private static void Validate(CharacterData character)
+        {
+            if (string.IsNullOrWhiteSpace(character.FirstName) || character.FirstName.Length > 32)
+                throw new InvalidDataException("First name must contain 1-32 characters.");
+            if (string.IsNullOrWhiteSpace(character.LastName) || character.LastName.Length > 32)
+                throw new InvalidDataException("Last name must contain 1-32 characters.");
+            if (character.Gender != CharacterGender.Male && character.Gender != CharacterGender.Female)
+                throw new InvalidDataException("Character gender is invalid.");
+            if (character.DateOfBirth.Year < 1900 || character.DateOfBirth > DateTime.Today)
+                throw new InvalidDataException("Date of birth is invalid.");
+            if (character.Appearance.EyeColor < 0 || character.Appearance.EyeColor > 31)
+                throw new InvalidDataException("Eye color is outside the supported range.");
+
+            var heritage = character.Appearance.Heritage;
+            if (heritage.Mother < 0 || heritage.Mother > 45 || heritage.Father < 0 || heritage.Father > 45 ||
+                heritage.Third < 0 || heritage.Third > 45)
+                throw new InvalidDataException("Heritage parent index is outside the supported range.");
+
+            heritage.ShapeMix = Clamp01(heritage.ShapeMix);
+            heritage.SkinMix = Clamp01(heritage.SkinMix);
+            heritage.ThirdMix = Clamp01(heritage.ThirdMix);
+
+            for (int i = 0; i < character.Appearance.FaceFeatures.Length; i++)
+                character.Appearance.FaceFeatures[i] = Clamp(character.Appearance.FaceFeatures[i], -1f, 1f);
+
+            for (int i = 0; i < character.Appearance.HeadOverlays.Length; i++)
+            {
+                var overlay = character.Appearance.HeadOverlays[i];
+                overlay.Index = i;
+                overlay.Value = overlay.Value < 0 || overlay.Value > 255 ? 255 : overlay.Value;
+                overlay.Opacity = Clamp01(overlay.Opacity);
+            }
+        }
+
+        private static float Clamp01(float value) { return Clamp(value, 0f, 1f); }
+        private static float Clamp(float value, float min, float max)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value)) return min;
+            return Math.Max(min, Math.Min(max, value));
+        }
+
+        private static string BuildFileName(CharacterData character)
+        {
+            string raw = character.FirstName + "_" + character.LastName;
+            string safe = Regex.Replace(raw, @"[^A-Za-z0-9_-]", "_");
+            safe = Regex.Replace(safe, @"_+", "_").Trim('_');
+            if (string.IsNullOrWhiteSpace(safe)) safe = "Character";
+            return safe + "_" + character.Id.Substring(0, Math.Min(8, character.Id.Length)) + ".xml";
+        }
+    }
+}
