@@ -44,6 +44,7 @@ namespace SAFR.Clothing
         private int _componentIndex = 11;
         private int _propIndex;
         private int _lastPromptTick;
+        private int _lastStoreScanTick;
         private bool _editorOpen;
         private bool _returnToStoreAfterPresetSelection;
         private bool _returnToPresetList;
@@ -100,14 +101,26 @@ namespace SAFR.Clothing
                 return;
             }
 
-            var playerPosition = Game.Player.Character.Position;
-            _nearbyStore = ClothingStoreCatalog.All
-                .OrderBy(store => store.Position.DistanceTo(playerPosition))
-                .FirstOrDefault(store => store.Position.DistanceTo(playerPosition) <= InteractionRadius);
+            int now = Environment.TickCount;
+            if (unchecked(now - _lastStoreScanTick) >= 250)
+            {
+                var playerPosition = Game.Player.Character.Position;
+                _nearbyStore = null;
+                float nearestDistance = InteractionRadius;
+                foreach (var store in ClothingStoreCatalog.All)
+                {
+                    float distance = store.Position.DistanceTo(playerPosition);
+                    if (distance <= nearestDistance)
+                    {
+                        nearestDistance = distance;
+                        _nearbyStore = store;
+                    }
+                }
+                _lastStoreScanTick = now;
+            }
 
             if (_nearbyStore != null)
             {
-                int now = Environment.TickCount;
                 if (unchecked(now - _lastPromptTick) >= 1000)
                 {
                     Screen.ShowSubtitle("Press ~INPUT_CONTEXT~ to browse ~b~" + _nearbyStore.Name + "~s~.", 1100);
