@@ -55,7 +55,7 @@ namespace SAFR.Clothing
             _pool.Add(_propsMenu);
         }
 
-        public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || (_presetMenu != null && _presetMenu.Visible);
+        public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || _clothingMenu.Visible || _propsMenu.Visible || (_presetMenu != null && _presetMenu.Visible);
 
         public void Update(bool characterCreatorOpen)
         {
