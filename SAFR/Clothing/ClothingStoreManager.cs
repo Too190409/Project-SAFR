@@ -428,24 +428,8 @@ namespace SAFR.Clothing
                 {
                     if (update)
                     {
-                        try
-                        {
-                            var current = _outfits.CaptureCurrent(Game.Player.Character);
-                            if (!ClothingMatches(character.Clothing, current))
-                            {
-                                Notify("Buy your clothing changes before updating a saved preset.");
-                                return;
-                            }
-                            _outfits.UpdatePreset(character, selected.Id, current);
-                            character.Clothing = OutfitService.Clone(current);
-                            _characters.Save(character);
-                            Notify("Updated outfit preset: " + selected.Name);
-                        }
-                        catch (Exception ex)
-                        {
-                            SAFRLogger.Error("Could not update outfit preset: " + ex);
-                            Notify("Update failed. Check SAFR.log.");
-                        }
+                        OpenPresetActions(character, selected);
+                        return;
                     }
                     else
                     {
@@ -459,6 +443,7 @@ namespace SAFR.Clothing
                     }
 
                     _presetMenu.Visible = false;
+                    _returnToPresetList = false;
                     _returnToStoreAfterPresetSelection = false;
                     _storeMenu.Visible = true;
                 };
@@ -468,6 +453,77 @@ namespace SAFR.Clothing
             _storeMenu.Visible = false;
             _returnToStoreAfterPresetSelection = true;
             _presetMenu.Visible = true;
+        }
+
+        private void OpenPresetActions(CharacterData character, OutfitPreset preset)
+        {
+            _selectedPreset = preset;
+            _presetActionMenu.Clear();
+            _presetActionMenu.Name = preset.Name.ToUpperInvariant();
+            _presetActionMenu.Description = "Choose whether to wear this preset or replace it with your current purchased outfit.";
+
+            var wear = new NativeItem("Wear Outfit", "Apply this saved outfit to your character.");
+            wear.Activated += (sender, args) =>
+            {
+                try
+                {
+                    _outfits.Apply(Game.Player.Character, _selectedPreset.Clothing);
+                    character.Clothing = OutfitService.Clone(_selectedPreset.Clothing);
+                    if (character.Appearance == null)
+                        character.Appearance = new CharacterAppearance();
+                    if (character.Appearance.Hair == null)
+                        character.Appearance.Hair = new HairData();
+                    character.Appearance.Hair.Drawable = character.Clothing.Components[2].Drawable;
+                    character.Appearance.Hair.Texture = character.Clothing.Components[2].Texture;
+                    _characters.Save(character);
+                    Notify("Wearing outfit: " + _selectedPreset.Name);
+                }
+                catch (Exception ex)
+                {
+                    SAFRLogger.Error("Could not apply saved outfit: " + ex);
+                    Notify("Could not wear outfit. Check SAFR.log.");
+                }
+                ClosePresetActions();
+            };
+            _presetActionMenu.Add(wear);
+
+            var update = new NativeItem("Update From Current Outfit", "Replace this preset with the outfit you purchased most recently.");
+            update.Activated += (sender, args) =>
+            {
+                try
+                {
+                    CharacterClothing current = _outfits.CaptureCurrent(Game.Player.Character);
+                    if (!ClothingMatches(character.Clothing, current))
+                    {
+                        Notify("Buy your clothing changes before updating a saved preset.");
+                        return;
+                    }
+                    _outfits.UpdatePreset(character, _selectedPreset.Id, current);
+                    Notify("Updated outfit preset: " + _selectedPreset.Name);
+                    ClosePresetActions();
+                }
+                catch (Exception ex)
+                {
+                    SAFRLogger.Error("Could not update outfit preset: " + ex);
+                    Notify("Update failed. Check SAFR.log.");
+                }
+            };
+            _presetActionMenu.Add(update);
+
+            _presetMenu.Visible = false;
+            _returnToStoreAfterPresetSelection = false;
+            _returnToPresetList = true;
+            _presetActionMenu.Visible = true;
+        }
+
+        private void ClosePresetActions()
+        {
+            _presetActionMenu.Visible = false;
+            _presetMenu.Visible = false;
+            _returnToPresetList = false;
+            _returnToStoreAfterPresetSelection = false;
+            _selectedPreset = null;
+            _storeMenu.Visible = true;
         }
 
         private static bool ClothingMatches(CharacterClothing left, CharacterClothing right)
