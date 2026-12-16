@@ -20,6 +20,19 @@ namespace SAFR.World
     {
         private readonly Random _random = new Random();
 
+        public void RemoveOwnedWeapons(Ped ped, IEnumerable<OwnedWeaponData> ownedWeapons)
+        {
+            if (ped == null || !ped.Exists() || ownedWeapons == null)
+                return;
+
+            foreach (OwnedWeaponData owned in ownedWeapons.Where(x => x != null &&
+                !string.IsNullOrWhiteSpace(x.WeaponHash)))
+            {
+                int weaponHash = Game.GenerateHash(owned.WeaponHash);
+                Function.Call(Hash.REMOVE_WEAPON_FROM_PED, ped.Handle, weaponHash);
+            }
+        }
+
         public ArmoryResult Issue(Ped ped, InventoryDefinition inventory)
         {
             return Issue(ped, inventory, null);
@@ -36,15 +49,7 @@ namespace SAFR.World
             // Only remove weapons previously issued by SAFR. The player ped occupies
             // Story Mode's protagonist slot, so clearing every weapon would damage
             // the player's unrelated Story Mode weapon inventory.
-            if (previouslyIssuedWeapons != null)
-            {
-                foreach (OwnedWeaponData previous in previouslyIssuedWeapons.Where(x => x != null &&
-                    !string.IsNullOrWhiteSpace(x.WeaponHash)))
-                {
-                    int previousHash = Game.GenerateHash(previous.WeaponHash);
-                    Function.Call(Hash.REMOVE_WEAPON_FROM_PED, ped.Handle, previousHash);
-                }
-            }
+            RemoveOwnedWeapons(ped, previouslyIssuedWeapons);
 
             foreach (InventoryWeaponDefinition weapon in inventory.Weapons)
             {
