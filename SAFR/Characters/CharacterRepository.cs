@@ -145,7 +145,7 @@ namespace SAFR.Characters
 
         private static void Normalize(CharacterData character)
         {
-            character.SchemaVersion = 2;
+            character.SchemaVersion = 3;
             Guid parsedId;
             character.Id = Guid.TryParse(character.Id, out parsedId)
                 ? parsedId.ToString("N") : Guid.NewGuid().ToString("N");
@@ -175,6 +175,8 @@ namespace SAFR.Characters
             character.Appearance.HeadOverlays = Resize(character.Appearance.HeadOverlays, 13);
             character.Clothing = character.Clothing ?? new CharacterClothing();
             NormalizeClothing(character.Clothing);
+            if (character.DutyUniform != null)
+                NormalizeClothing(character.DutyUniform);
             character.OutfitPresets = character.OutfitPresets ?? new List<OutfitPreset>();
             character.OutfitPresets.RemoveAll(outfit => outfit == null);
             foreach (var outfit in character.OutfitPresets)
