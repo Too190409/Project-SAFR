@@ -1,0 +1,31 @@
+name: SAFR build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore SAFR/SAFR.csproj
+
+      - name: Build
+        run: dotnet build SAFR/SAFR.csproj --configuration Release --no-restore -p:Platform=x64
+
+      - name: Upload SAFR assembly
+        uses: actions/upload-artifact@v4
+        with:
+          name: SAFR-development-build
+          path: SAFR/bin/Release/SAFR.dll
+          if-no-files-found: error
