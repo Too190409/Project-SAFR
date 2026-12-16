@@ -32,6 +32,7 @@ namespace SAFR.Clothing
 
         private readonly ObjectPool _pool;
         private readonly CharacterService _characters;
+        private readonly DutyService _duty;
         private readonly OutfitService _outfits;
         private readonly NativeMenu _storeMenu;
         private readonly NativeMenu _editorMenu;
@@ -51,10 +52,11 @@ namespace SAFR.Clothing
         private bool _returnToStoreAfterPresetSelection;
         private bool _returnToPresetList;
 
-        public ClothingStoreManager(ObjectPool pool, CharacterService characters)
+        public ClothingStoreManager(ObjectPool pool, CharacterService characters, DutyService duty)
         {
             _pool = pool ?? throw new ArgumentNullException(nameof(pool));
             _characters = characters ?? throw new ArgumentNullException(nameof(characters));
+            _duty = duty ?? throw new ArgumentNullException(nameof(duty));
             _outfits = new OutfitService(characters);
             _interactionRadius = Math.Max(0.5f, Math.Min(10f, SAFRConfiguration.GetFloat("Clothing", "InteractionRadius", 2.0f)));
             _componentPurchasePrice = Math.Max(0, SAFRConfiguration.GetInt("Clothing", "ComponentPrice", 50));
@@ -393,20 +395,24 @@ namespace SAFR.Clothing
                 return;
             }
 
-            CharacterClothing previousSavedClothing = OutfitService.Clone(character.Clothing);
+            bool onDuty = _duty.IsOnDutyFor(character);
+            CharacterClothing previousSavedClothing = DutyProfileState.Clone(DutyProfileState.GetOutfit(character, onDuty));
             int previousCash = character.Cash;
             int previousHairDrawable = character.Appearance != null && character.Appearance.Hair != null ? character.Appearance.Hair.Drawable : 0;
             int previousHairTexture = character.Appearance != null && character.Appearance.Hair != null ? character.Appearance.Hair.Texture : 0;
             try
             {
                 character.Cash -= price;
-                character.Clothing = current;
-                if (character.Appearance == null)
+                DutyProfileState.SetOutfit(character, onDuty, current);
+                if (!onDuty && character.Appearance == null)
                     character.Appearance = new CharacterAppearance();
-                if (character.Appearance.Hair == null)
-                    character.Appearance.Hair = new HairData();
-                character.Appearance.Hair.Drawable = current.Components[2].Drawable;
-                character.Appearance.Hair.Texture = current.Components[2].Texture;
+                if (!onDuty)
+                {
+                    if (character.Appearance.Hair == null)
+                        character.Appearance.Hair = new HairData();
+                    character.Appearance.Hair.Drawable = current.Components[2].Drawable;
+                    character.Appearance.Hair.Texture = current.Components[2].Texture;
+                }
                 _characters.Save(character);
                 _originalClothing = null;
                 _editorOpen = false;
@@ -418,7 +424,7 @@ namespace SAFR.Clothing
             catch (Exception ex)
             {
                 character.Cash = previousCash;
-                character.Clothing = previousSavedClothing;
+                DutyProfileState.SetOutfit(character, onDuty, previousSavedClothing);
                 if (character.Appearance != null && character.Appearance.Hair != null)
                 {
                     character.Appearance.Hair.Drawable = previousHairDrawable;
@@ -516,7 +522,7 @@ namespace SAFR.Clothing
                 return;
 
             CharacterClothing current = _outfits.CaptureCurrent(Game.Player.Character);
-            if (!ClothingMatches(character.Clothing, current))
+            if (!ClothingMatches(DutyProfileState.GetOutfit(character, _duty.IsOnDutyFor(character)), current))
             {
                 Notify("Buy your clothing changes before saving an outfit preset.");
                 return;
@@ -602,13 +608,17 @@ namespace SAFR.Clothing
                 try
                 {
                     _outfits.Apply(Game.Player.Character, _selectedPreset.Clothing);
-                    character.Clothing = OutfitService.Clone(_selectedPreset.Clothing);
-                    if (character.Appearance == null)
-                        character.Appearance = new CharacterAppearance();
-                    if (character.Appearance.Hair == null)
-                        character.Appearance.Hair = new HairData();
-                    character.Appearance.Hair.Drawable = character.Clothing.Components[2].Drawable;
-                    character.Appearance.Hair.Texture = character.Clothing.Components[2].Texture;
+                    bool onDuty = _duty.IsOnDutyFor(character);
+                    DutyProfileState.SetOutfit(character, onDuty, _selectedPreset.Clothing);
+                    if (!onDuty)
+                    {
+                        if (character.Appearance == null)
+                            character.Appearance = new CharacterAppearance();
+                        if (character.Appearance.Hair == null)
+                            character.Appearance.Hair = new HairData();
+                        character.Appearance.Hair.Drawable = character.Clothing.Components[2].Drawable;
+                        character.Appearance.Hair.Texture = character.Clothing.Components[2].Texture;
+                    }
                     _characters.Save(character);
                     Notify("Wearing outfit: " + _selectedPreset.Name);
                 }
