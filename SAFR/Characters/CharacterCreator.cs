@@ -3,6 +3,7 @@ using GTA;
 using GTA.Math;
 using GTA.Native;
 using GTA.UI;
+using Screen = GTA.UI.Screen;
 using LemonUI;
 using LemonUI.Menus;
 using SAFR.Core;
@@ -170,7 +171,7 @@ namespace SAFR.Characters
             Add("Overlay Style", "Cycle style; 255 means no overlay.", () =>
             {
                 var overlay = GetOverlay(_overlayIndex);
-                int styleCount = Function.Call<int>(Hash._GET_NUM_HEAD_OVERLAY_VALUES, _overlayIndex);
+                int styleCount = Function.Call<int>((Hash)SAFRNativeHashes.GetNumHeadOverlayValues, _overlayIndex);
                 overlay.Value = styleCount <= 0 || overlay.Value >= styleCount - 1 || overlay.Value == 255 ? 0 : overlay.Value + 1;
                 Preview();
                 Notify("Overlay " + _overlayIndex + " style: " + (overlay.Value == 255 ? "None" : overlay.Value.ToString()));
@@ -214,7 +215,7 @@ namespace SAFR.Characters
             });
             Add("Hair Color", "Cycle hair color palette.", () =>
             {
-                Hair.Color = Next(Hair.Color, 0, Math.Max(0, Function.Call<int>(Hash._GET_NUM_HAIR_COLORS) - 1));
+                Hair.Color = Next(Hair.Color, 0, Math.Max(0, Function.Call<int>((Hash)SAFRNativeHashes.GetNumHairColors) - 1));
                 Preview();
                 Notify("Hair color: " + Hair.Color);
             });
