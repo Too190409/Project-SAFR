@@ -27,6 +27,8 @@ namespace SAFR.Clothing
         private readonly OutfitService _outfits;
         private readonly NativeMenu _storeMenu;
         private readonly NativeMenu _editorMenu;
+        private readonly NativeMenu _clothingMenu;
+        private readonly NativeMenu _propsMenu;
         private NativeMenu _presetMenu;
         private ClothingStoreLocation _nearbyStore;
         private CharacterClothing _originalClothing;
@@ -42,11 +44,15 @@ namespace SAFR.Clothing
             _outfits = new OutfitService(characters);
 
             _storeMenu = new NativeMenu("SAFR", "CLOTHING STORE", "Choose what you want to do.");
-            _editorMenu = new NativeMenu("SAFR", "BUY CLOTHING", "Preview clothing and accessories before purchase.");
+            _editorMenu = new NativeMenu("SAFR", "BUY CLOTHING", "Preview your look before purchase.");
+            _clothingMenu = new NativeMenu("SAFR", "CLOTHING", "Browse component variations.");
+            _propsMenu = new NativeMenu("SAFR", "PROPS & ACCESSORIES", "Browse wearable accessories.");
             BuildStoreMenu();
             BuildEditorMenu();
             _pool.Add(_storeMenu);
             _pool.Add(_editorMenu);
+            _pool.Add(_clothingMenu);
+            _pool.Add(_propsMenu);
         }
 
         public bool IsOpen => _storeMenu.Visible || _editorMenu.Visible || (_presetMenu != null && _presetMenu.Visible);
