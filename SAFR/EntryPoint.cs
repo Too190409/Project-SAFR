@@ -652,7 +652,12 @@ namespace SAFR
         private void OnAborted(object sender, EventArgs e)
         {
             _clothingStores.Shutdown();
+            CharacterData active = _characters.ActiveCharacter;
+            bool wasOnDuty = _duty.IsOnDutyFor(active);
             _duty.Shutdown();
+            if (wasOnDuty)
+                _armory.RemoveOwnedWeapons(Game.Player.Character,
+                    active.ProfileState == null ? null : active.ProfileState.Weapons);
             _stationInteractions.Shutdown();
             _worldBlips.Shutdown();
             _creator.Shutdown();
