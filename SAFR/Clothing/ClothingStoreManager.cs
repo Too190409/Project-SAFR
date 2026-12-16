@@ -314,6 +314,8 @@ namespace SAFR.Clothing
 
             CharacterClothing previousSavedClothing = OutfitService.Clone(character.Clothing);
             int previousCash = character.Cash;
+            int previousHairDrawable = character.Appearance != null && character.Appearance.Hair != null ? character.Appearance.Hair.Drawable : 0;
+            int previousHairTexture = character.Appearance != null && character.Appearance.Hair != null ? character.Appearance.Hair.Texture : 0;
             try
             {
                 character.Cash -= price;
@@ -335,6 +337,11 @@ namespace SAFR.Clothing
             {
                 character.Cash = previousCash;
                 character.Clothing = previousSavedClothing;
+                if (character.Appearance != null && character.Appearance.Hair != null)
+                {
+                    character.Appearance.Hair.Drawable = previousHairDrawable;
+                    character.Appearance.Hair.Texture = previousHairTexture;
+                }
                 _outfits.Apply(Game.Player.Character, _originalClothing);
                 SAFRLogger.Error("Clothing purchase failed: " + ex);
                 Notify("Purchase failed. Previous outfit restored. Check SAFR.log.");
