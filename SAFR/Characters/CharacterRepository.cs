@@ -145,7 +145,7 @@ namespace SAFR.Characters
 
         private static void Normalize(CharacterData character)
         {
-            character.SchemaVersion = 1;
+            character.SchemaVersion = 2;
             Guid parsedId;
             character.Id = Guid.TryParse(character.Id, out parsedId)
                 ? parsedId.ToString("N") : Guid.NewGuid().ToString("N");
@@ -155,6 +155,19 @@ namespace SAFR.Characters
                 ? (character.Gender == CharacterGender.Female ? "mp_f_freemode_01" : "mp_m_freemode_01")
                 : character.Model.Trim();
             character.Agency = string.IsNullOrWhiteSpace(character.Agency) ? "LSPD" : character.Agency.Trim();
+            character.ProfileState = character.ProfileState ?? new CharacterProfileState();
+            character.ProfileState.Stats = character.ProfileState.Stats ?? new CharacterStats();
+            character.ProfileState.Inventory = character.ProfileState.Inventory ?? new List<InventoryItemData>();
+            character.ProfileState.Weapons = character.ProfileState.Weapons ?? new List<OwnedWeaponData>();
+            character.ProfileState.Inventory.RemoveAll(item => item == null);
+            character.ProfileState.Weapons.RemoveAll(weapon => weapon == null);
+            foreach (var item in character.ProfileState.Inventory)
+            {
+                item.ItemId = CleanName(item.ItemId);
+                item.Metadata = item.Metadata ?? string.Empty;
+            }
+            foreach (var weapon in character.ProfileState.Weapons)
+                weapon.WeaponHash = CleanName(weapon.WeaponHash);
             character.Appearance = character.Appearance ?? new CharacterAppearance();
             character.Appearance.Heritage = character.Appearance.Heritage ?? new CharacterHeritage();
             character.Appearance.Hair = character.Appearance.Hair ?? new HairData();
@@ -228,6 +241,34 @@ namespace SAFR.Characters
                 throw new InvalidDataException("Eye color is outside the supported range.");
             if (character.Cash < 0)
                 throw new InvalidDataException("Character cash cannot be negative.");
+            if (character.ProfileState.Stats.Health < 0 || character.ProfileState.Stats.Health > 200)
+                throw new InvalidDataException("Character health must be between 0 and 200.");
+            if (character.ProfileState.Stats.Armor < 0 || character.ProfileState.Stats.Armor > 100)
+                throw new InvalidDataException("Character armor must be between 0 and 100.");
+            if (character.ProfileState.Stats.WantedLevel < 0 || character.ProfileState.Stats.WantedLevel > 5)
+                throw new InvalidDataException("Character wanted level must be between 0 and 5.");
+            character.ProfileState.Stats.Stamina = Clamp(character.ProfileState.Stats.Stamina, 0f, 100f);
+            character.ProfileState.Stats.Strength = Clamp(character.ProfileState.Stats.Strength, 0f, 100f);
+            character.ProfileState.Stats.LungCapacity = Clamp(character.ProfileState.Stats.LungCapacity, 0f, 100f);
+            character.ProfileState.Stats.Driving = Clamp(character.ProfileState.Stats.Driving, 0f, 100f);
+            character.ProfileState.Stats.Flying = Clamp(character.ProfileState.Stats.Flying, 0f, 100f);
+            character.ProfileState.Stats.Shooting = Clamp(character.ProfileState.Stats.Shooting, 0f, 100f);
+            if (character.ProfileState.Inventory.Count > 256)
+                throw new InvalidDataException("Character inventory cannot contain more than 256 entries.");
+            foreach (var item in character.ProfileState.Inventory)
+            {
+                if (string.IsNullOrWhiteSpace(item.ItemId) || item.ItemId.Length > 64 || item.Quantity < 0 || item.Quantity > 9999)
+                    throw new InvalidDataException("Inventory item ID or quantity is invalid.");
+                if (item.Metadata.Length > 512)
+                    throw new InvalidDataException("Inventory item metadata is too long.");
+            }
+            if (character.ProfileState.Weapons.Count > 128)
+                throw new InvalidDataException("Character cannot own more than 128 weapon records.");
+            foreach (var weapon in character.ProfileState.Weapons)
+            {
+                if (string.IsNullOrWhiteSpace(weapon.WeaponHash) || weapon.WeaponHash.Length > 32 || weapon.Ammo < 0 || weapon.Ammo > 99999)
+                    throw new InvalidDataException("Owned weapon data is invalid.");
+            }
             if (character.OutfitPresets != null)
             {
                 foreach (var outfit in character.OutfitPresets)
