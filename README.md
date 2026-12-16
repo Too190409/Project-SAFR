@@ -32,7 +32,7 @@ SAFR is under active development and is **not a release build**.
 - [x] Clothing-store proximity interaction at the 14 standard vanilla shops
 - [x] Clothing/prop preview, purchase, character wallet and XML outfit presets
 - [x] Save, update and delete outfit presets per character
-- [ ] Clothing editor category panels, visual thumbnails, per-item pricing and saved-outfit wardrobe selection
+- [ ] Clothing thumbnail previews, branded item catalogs and store-tier pricing
 - [ ] Duty, stations, uniforms, inventory, backup and callout systems
 - [ ] Traffic stops, pursuits, arrests, dispatch and MDT
 - [ ] Build verification and in-game testing
