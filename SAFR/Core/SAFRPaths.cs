@@ -14,6 +14,7 @@ namespace SAFR.Core
         public static readonly string Data = Path.Combine(Root, "Data");
         public static readonly string CustomData = Path.Combine(Data, "Custom");
         public static readonly string Logs = Path.Combine(Root, "Logs");
+        public static readonly string Settings = Path.Combine(Root, "settings.ini");
 
         public static void EnsureDirectories()
         {
@@ -24,6 +25,12 @@ namespace SAFR.Core
             Directory.CreateDirectory(Data);
             Directory.CreateDirectory(CustomData);
             Directory.CreateDirectory(Logs);
+
+            if (!File.Exists(Settings))
+            {
+                File.WriteAllText(Settings,
+                    "[General]\\r\\nMaxCharacters=4\\r\\n\\r\\n[Controls]\\r\\nMenuKey=F10\\r\\n\\r\\n[Clothing]\\r\\nStartingCash=5000\\r\\nComponentPrice=50\\r\\nPropPrice=25\\r\\nInteractionRadius=2.0\\r\\n\\r\\n[Debug]\\r\\nEnableLogging=true\\r\\n");
+            }
         }
     }
 }
