@@ -27,6 +27,7 @@ namespace SAFR
         private readonly IReadOnlyList<InventoryDefinition> _inventories;
         private readonly ArmoryService _armory;
         private readonly GarageService _garage;
+        private readonly BackupService _backup;
         private readonly CharacterService _characters;
         private readonly CharacterCreator _creator;
         private readonly DutyService _duty;
@@ -48,6 +49,7 @@ namespace SAFR
             _inventories = InventoryCatalog.Load(SAFRPaths.Data, SAFRPaths.CustomData);
             _armory = new ArmoryService();
             _garage = new GarageService();
+            _backup = new BackupService();
             _clothingStores = new ClothingStoreManager(_uiPool, _characters, _duty);
             _worldBlips = new WorldBlipManager();
             _stationInteractions = new StationInteractionManager();
@@ -93,8 +95,16 @@ namespace SAFR
                 OpenArmory(null);
             };
 
+            var backupItem = new NativeItem("Request Backup", "Request an agency backup unit while on duty.");
+            backupItem.Activated += (sender, args) =>
+            {
+                _mainMenu.Visible = false;
+                RequestBackup();
+            };
+
             _mainMenu.Add(dutyItem);
             _mainMenu.Add(armoryItem);
+            _mainMenu.Add(backupItem);
             _mainMenu.Add(characterItem);
             _mainMenu.Add(settingsItem);
 
@@ -276,6 +286,12 @@ namespace SAFR
                 _armoryMenu.Visible || _garageMenu.Visible)
                 return;
 
+            if (e.KeyCode == Keys.F9)
+            {
+                RequestBackup();
+                return;
+            }
+
             if (_stationInteractions.HandleKeyDown(e))
                 return;
 
@@ -287,7 +303,6 @@ namespace SAFR
             if (station == null)
                 return;
 
-            string action;
             switch (type)
             {
                 case StationInteractionType.OnDuty:
@@ -329,13 +344,39 @@ namespace SAFR
                 default:
                     return;
             }
-
-            SAFRLogger.Info("Station interaction requested: " + station.ScriptName + " / " + action);
-            Screen.ShowSubtitle("~b~" + station.Name + "~s~: " + action +
-                " interaction point recognized. Feature integration is in progress.", 3000);
         }
 
+        private void RequestBackup()
+        {
+            CharacterData character = _characters.ActiveCharacter;
+            if (character == null || !_duty.IsOnDutyFor(character))
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: Go on duty before requesting backup.", 3500);
+                return;
+            }
 
+            AgencyDefinition agency = LspdfrStationCatalog.Agencies.FirstOrDefault(x =>
+                string.Equals(x.ScriptName, character.Agency, StringComparison.OrdinalIgnoreCase));
+            if (agency == null)
+            {
+                Screen.ShowSubtitle("~r~SAFR~s~: The active character has no valid agency assigned.", 3500);
+                return;
+            }
+
+            try
+            {
+                BackupRequestResult result = _backup.Request(Game.Player.Character, agency);
+                Screen.ShowSubtitle("~g~SAFR~s~: Backup dispatched — " + result.OfficersSpawned +
+                    " officer(s), " + result.VehicleModel + ".", 4500);
+                SAFRLogger.Info("Backup dispatched for " + character.DisplayName + ": " +
+                    result.LoadoutName + " / " + result.VehicleModel + " / " + result.OfficersSpawned + " officers.");
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Backup request failed: " + ex);
+                Screen.ShowSubtitle("~r~SAFR~s~: " + ex.Message, 4500);
+            }
+        }
 
         private void IssueDutyInventory(CharacterData character)
         {
