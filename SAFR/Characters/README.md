@@ -37,7 +37,7 @@ The 14 standard vanilla clothing stores are active interaction points. Approach 
 
 - **Buy Clothing** opens the preview editor. Clothing components and props are edited in separate submenus, with live preview. Purchase commits the current look for $50 per changed clothing component and $25 per changed prop and deducts the amount from the selected character's SAFR wallet.
 - **Save Clothing** stores the current worn outfit under a unique name.
-- **Update Clothing** replaces a selected saved preset with the current worn outfit. The intended workflow is to buy the new look first, then update the existing preset.
+- **Update Clothing** opens the saved preset list. Choose **Wear Outfit** to apply one, or **Update From Current Outfit** to replace it. Buy the replacement look first, then update the preset.
 - **Delete Clothing** asks for the literal confirmation DELETE before removing a preset.
 
-Presets are character-specific and persist in the character XML. The shop editor restores the previous look if the user cancels or closes the preview menu without purchasing. The editor currently uses native menu actions to cycle drawable and texture indices; visual thumbnails, direct category grids, per-item prices and a dedicated saved-outfit wear menu remain future polish work.
+Presets are character-specific and persist in the character XML. The shop editor restores the previous look if the user cancels or closes the preview menu without purchasing. The editor currently uses native menu actions to cycle drawable and texture indices; visual thumbnails, branded item catalogs and store-tier pricing remain future polish work. Saved presets can be worn from the Update Clothing preset actions.
