@@ -15,6 +15,7 @@ namespace SAFR
         private readonly NativeMenu _mainMenu;
         private readonly NativeMenu _characterMenu;
         private readonly CharacterService _characters;
+        private readonly CharacterCreator _creator;
 
         public EntryPoint()
         {
@@ -24,6 +25,7 @@ namespace SAFR
             _characters = new CharacterService(SAFRPaths.Characters);
 
             _uiPool = new ObjectPool();
+            _creator = new CharacterCreator(_uiPool, _characters);
             _mainMenu = new NativeMenu("SAFR", "STANDALONE FIRST RESPONSE");
             _characterMenu = new NativeMenu("SAFR", "CHARACTER MANAGEMENT");
 
@@ -88,8 +90,10 @@ namespace SAFR
                 CharacterData selected = saved[slotIndex];
                 if (_characters.Select(selected.Id))
                 {
-                    Screen.ShowSubtitle("~b~SAFR~s~: Selected " + selected.DisplayName, 3500);
+                    Screen.ShowSubtitle("~b~SAFR~s~: Selected " + selected.DisplayName, 2500);
                     SAFRLogger.Info("Active character changed to " + selected.DisplayName);
+                    _characterMenu.Visible = false;
+                    _creator.Open(selected);
                 }
                 return;
             }
@@ -137,7 +141,9 @@ namespace SAFR
             {
                 CharacterData created = _characters.Create(firstName, lastName, gender);
                 _characters.Select(created.Id);
-                Screen.ShowSubtitle("~g~SAFR~s~: Created " + created.DisplayName, 4000);
+                _characterMenu.Visible = false;
+                Screen.ShowSubtitle("~g~SAFR~s~: Created " + created.DisplayName, 2500);
+                _creator.Open(created);
             }
             catch (Exception ex)
             {
@@ -153,7 +159,7 @@ namespace SAFR
 
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode != Keys.F10)
+            if (e.KeyCode != Keys.F10 || _creator.IsOpen)
                 return;
 
             if (_characterMenu.Visible)
