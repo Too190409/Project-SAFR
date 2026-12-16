@@ -230,11 +230,11 @@ namespace SAFR.World
                     StationVector position;
                     float heading;
 
-                    if (string.IsNullOrWhiteSpace(name) ||
+                    if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(agencyRef) ||
                         !TryParseVector(ReadElement(node, "Position"), out position) ||
                         !TryParseFloat(ReadElement(node, "Heading"), out heading))
                     {
-                        SAFRLogger.Warn("Skipping station with missing required Name, Position, or Heading in " +
+                        SAFRLogger.Warn("Skipping station with missing required Name, Agency, Position, or Heading in " +
                             Path.GetFileName(path) + ".");
                         continue;
                     }
@@ -276,7 +276,7 @@ namespace SAFR.World
                         PrisonBusPosition = ParseOptionalVector(node, "PrisonBusPosition"),
                         LockerPosition = ParseOptionalVector(node, "LockerPosition"),
                         ArmoryPosition = ParseOptionalVector(node, "ArmoryPosition"),
-                        AmbientSpawns = ParseAmbientSpawns(node.SelectSingleNode("AmbientSpawns"))
+                        AmbientSpawns = ParseAmbientSpawns(GetDirectChildren(node, "AmbientSpawns").FirstOrDefault())
                     };
 
                     float prisonBusHeading;
