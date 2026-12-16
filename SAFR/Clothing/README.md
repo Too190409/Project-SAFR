@@ -38,9 +38,11 @@ Presets are stored inside the character XML document:
 
 ## Current limitations
 
-- The editor uses native LemonUI menus with drawable/texture cycling rather than thumbnail grids.
+- The editor uses a category-based LemonUI menu: each clothing component and prop slot has its own submenu with previous/next style and texture controls. Each clothing component also has a reset action, and accessory slots can be cleared individually.
+- The editor previews changes live on the player ped; purchase commits the result, while cancel restores the captured outfit.
 - Pricing is not yet tied to individual garment categories, brands, or store tiers.
 - Saved outfit selection is available under Update Clothing; a dedicated wardrobe screen and visual thumbnails remain future polish work.
+- A dedicated showroom camera, item thumbnails, and a visual grid/catalog are not implemented yet; these require a separate presentation layer beyond the current native menu.
 - Store interaction points and camera presentation still need in-game validation.
 
 ## Coordinate references
