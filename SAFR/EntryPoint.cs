@@ -175,6 +175,7 @@ namespace SAFR
 
         private void OnAborted(object sender, EventArgs e)
         {
+            _creator.Shutdown();
             _uiPool.HideAll();
             SAFRLogger.Info("SAFR script aborted.");
         }
