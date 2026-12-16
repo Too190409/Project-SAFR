@@ -8,7 +8,7 @@ namespace SAFR.Characters
     public sealed class CharacterData
     {
         [XmlAttribute("schemaVersion")]
-        public int SchemaVersion { get; set; } = 2;
+        public int SchemaVersion { get; set; } = 3;
 
         [XmlElement("Id")]
         public string Id { get; set; } = Guid.NewGuid().ToString("N");
@@ -34,8 +34,13 @@ namespace SAFR.Characters
         [XmlElement("Appearance")]
         public CharacterAppearance Appearance { get; set; } = new CharacterAppearance();
 
+        // Persistent civilian outfit: the character's last worn off-duty look.
+        // Kept separate from the optional agency-issued duty uniform.
         [XmlElement("Clothing")]
         public CharacterClothing Clothing { get; set; } = new CharacterClothing();
+
+        [XmlElement("DutyUniform")]
+        public CharacterClothing DutyUniform { get; set; }
 
         [XmlElement("Cash")]
         public int Cash { get; set; } = 5000;
