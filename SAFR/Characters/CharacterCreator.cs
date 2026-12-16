@@ -199,7 +199,7 @@ namespace SAFR.Characters
             Add("Prop Drawable", "Cycle prop drawable; -1 clears the prop.", () =>
             {
                 var item = GetProp(_propIndex);
-                int drawableCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_VARIATIONS, Game.Player.Character.Handle, _propIndex);
+                int drawableCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, _propIndex);
                 item.Drawable = item.Drawable >= drawableCount - 1 ? -1 : item.Drawable + 1;
                 if (item.Drawable >= 0)
                 {
