@@ -222,6 +222,12 @@ namespace SAFR.Clothing
                     _componentIndex = component;
                     ChangeComponentTexture(1);
                 });
+                AddEditorAction(categoryMenu, "Reset Component", "Set this component to drawable 0, texture 0.", () =>
+                {
+                    _componentIndex = component;
+                    Function.Call(Hash.SET_PED_COMPONENT_VARIATION, Game.Player.Character.Handle, component, 0, 0, 0);
+                    Notify(ComponentNames[component] + " reset to default.");
+                });
                 _clothingMenu.AddSubMenu(categoryMenu);
                 _pool.Add(categoryMenu);
             }
