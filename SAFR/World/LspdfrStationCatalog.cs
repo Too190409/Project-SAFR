@@ -1,0 +1,337 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Xml;
+using SAFR.Core;
+
+namespace SAFR.World
+{
+    internal sealed class StationVector
+    {
+        public float X { get; set; }
+        public float Y { get; set; }
+        public float Z { get; set; }
+    }
+
+    internal sealed class StationSpawnPoint
+    {
+        public StationVector Position { get; set; }
+        public float Heading { get; set; }
+    }
+
+    internal sealed class AmbientSpawnDefinition
+    {
+        public int Chance { get; set; } = 100;
+        public string Type { get; set; }
+        public StationSpawnPoint SpawnPoint { get; set; }
+        public string Vehicle { get; set; }
+        public string PedModel { get; set; }
+        public string PedOutfit { get; set; }
+    }
+
+    internal sealed class AgencyDefinition
+    {
+        public string ScriptName { get; set; }
+        public string Name { get; set; }
+        public string ShortName { get; set; }
+    }
+
+    // Parsed station data follows the LSPDFR 0.4 Station XML schema.
+    // SAFR-only LockerPosition and ArmoryPosition are optional extensions.
+    internal sealed class AgencyStationBlip
+    {
+        public string ScriptName { get; set; }
+        public string AgencyScriptName { get; set; }
+        public string Name { get; set; }
+        public string Label { get; set; }
+        public StationVector Position { get; set; }
+        public float Heading { get; set; }
+        public StationSpawnPoint GaragePosition { get; set; }
+        public StationSpawnPoint GarageSpawnPosition { get; set; }
+        public StationSpawnPoint DropOffPosition { get; set; }
+        public StationVector CamEndOffset { get; set; }
+        public StationVector CamPointOffset { get; set; }
+        public StationVector PrisonBusPosition { get; set; }
+        public float? PrisonBusHeading { get; set; }
+        public StationVector LockerPosition { get; set; }
+        public StationVector ArmoryPosition { get; set; }
+        public List<AmbientSpawnDefinition> AmbientSpawns { get; set; } = new List<AmbientSpawnDefinition>();
+    }
+
+    // Loads base files first, then Custom files in deterministic filename order.
+    // A custom entry with the same ScriptName replaces the base entry.
+    internal static class LspdfrStationCatalog
+    {
+        public static IReadOnlyList<AgencyStationBlip> Load()
+        {
+            var agencies = new Dictionary<string, AgencyDefinition>(StringComparer.OrdinalIgnoreCase);
+            var stations = new Dictionary<string, AgencyStationBlip>(StringComparer.OrdinalIgnoreCase);
+
+            LoadAgencyFile(Path.Combine(SAFRPaths.Data, "agency.xml"), agencies);
+            foreach (string file in GetCustomFiles("agency"))
+                LoadAgencyFile(file, agencies);
+
+            LoadStationFile(Path.Combine(SAFRPaths.Data, "stations.xml"), stations, agencies);
+            foreach (string file in GetCustomFiles("stations"))
+                LoadStationFile(file, stations, agencies);
+
+            return stations.Values
+                .OrderBy(station => station.Label, StringComparer.OrdinalIgnoreCase)
+                .ToList().AsReadOnly();
+        }
+
+        private static IEnumerable<string> GetCustomFiles(string prefix)
+        {
+            if (!Directory.Exists(SAFRPaths.CustomData))
+                return Enumerable.Empty<string>();
+
+            return Directory.GetFiles(SAFRPaths.CustomData, prefix + "*.xml", SearchOption.TopDirectoryOnly)
+                .OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
+        }
+
+        private static void LoadAgencyFile(string path, IDictionary<string, AgencyDefinition> agencies)
+        {
+            if (!File.Exists(path))
+                return;
+
+            try
+            {
+                XmlDocument document = LoadXml(path);
+                XmlNodeList nodes = document.SelectNodes("/Agencies/Agency");
+                if (nodes == null)
+                    return;
+
+                foreach (XmlNode node in nodes)
+                {
+                    string scriptName = ReadElement(node, "ScriptName");
+                    string name = ReadElement(node, "Name");
+                    if (string.IsNullOrWhiteSpace(scriptName) || string.IsNullOrWhiteSpace(name))
+                        continue;
+
+                    agencies[scriptName.Trim()] = new AgencyDefinition
+                    {
+                        ScriptName = scriptName.Trim(),
+                        Name = name.Trim(),
+                        ShortName = ReadElement(node, "ShortName")?.Trim()
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Could not parse LSPDFR agency file '" + path + "': " + ex.Message);
+            }
+        }
+
+        private static void LoadStationFile(
+            string path,
+            IDictionary<string, AgencyStationBlip> stations,
+            IDictionary<string, AgencyDefinition> agencies)
+        {
+            if (!File.Exists(path))
+                return;
+
+            try
+            {
+                XmlDocument document = LoadXml(path);
+                XmlNodeList nodes = document.SelectNodes("/Stations/Station");
+                if (nodes == null)
+                    return;
+
+                foreach (XmlNode node in nodes)
+                {
+                    string name = ReadElement(node, "Name");
+                    string scriptName = ReadElement(node, "ScriptName");
+                    string agencyRef = ReadElement(node, "Agency");
+                    StationVector position;
+                    float heading;
+
+                    if (string.IsNullOrWhiteSpace(name) ||
+                        !TryParseVector(ReadElement(node, "Position"), out position) ||
+                        !TryParseFloat(ReadElement(node, "Heading"), out heading))
+                    {
+                        SAFRLogger.Warn("Skipping station with missing required Name, Position, or Heading in " +
+                            Path.GetFileName(path) + ".");
+                        continue;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(scriptName))
+                    {
+                        SAFRLogger.Warn("Skipping station '" + name + "' because ScriptName is missing in " +
+                            Path.GetFileName(path) + ".");
+                        continue;
+                    }
+
+                    AgencyDefinition agency;
+                    string label = name.Trim();
+                    if (!string.IsNullOrWhiteSpace(agencyRef) && agencies.TryGetValue(agencyRef.Trim(), out agency))
+                    {
+                        string shortName = string.IsNullOrWhiteSpace(agency.ShortName)
+                            ? agency.ScriptName : agency.ShortName;
+                        label += " (" + shortName + ")";
+                    }
+                    else if (!string.IsNullOrWhiteSpace(agencyRef))
+                    {
+                        SAFRLogger.Warn("Station '" + name + "' references agency '" + agencyRef +
+                            "' which was not found in loaded agency XML.");
+                    }
+
+                    var station = new AgencyStationBlip
+                    {
+                        ScriptName = scriptName.Trim(),
+                        AgencyScriptName = agencyRef == null ? string.Empty : agencyRef.Trim(),
+                        Name = name.Trim(),
+                        Label = label,
+                        Position = position,
+                        Heading = heading,
+                        GaragePosition = ParseSpawnPoint(ReadElement(node, "GaragePosition")),
+                        GarageSpawnPosition = ParseSpawnPoint(ReadElement(node, "GarageSpawnPosition")),
+                        DropOffPosition = ParseSpawnPoint(ReadElement(node, "DropOffPosition")),
+                        CamEndOffset = ParseOptionalVector(node, "CamEndOffset"),
+                        CamPointOffset = ParseOptionalVector(node, "CamPointOffset"),
+                        PrisonBusPosition = ParseOptionalVector(node, "PrisonBusPosition"),
+                        LockerPosition = ParseOptionalVector(node, "LockerPosition"),
+                        ArmoryPosition = ParseOptionalVector(node, "ArmoryPosition"),
+                        AmbientSpawns = ParseAmbientSpawns(node.SelectSingleNode("AmbientSpawns"))
+                    };
+
+                    float prisonBusHeading;
+                    if (TryParseFloat(ReadElement(node, "PrisonBusHeading"), out prisonBusHeading))
+                        station.PrisonBusHeading = prisonBusHeading;
+
+                    stations[station.ScriptName] = station;
+                }
+            }
+            catch (Exception ex)
+            {
+                SAFRLogger.Error("Could not parse LSPDFR station file '" + path + "': " + ex.Message);
+            }
+        }
+
+        private static List<AmbientSpawnDefinition> ParseAmbientSpawns(XmlNode container)
+        {
+            var result = new List<AmbientSpawnDefinition>();
+            if (container == null)
+                return result;
+
+            foreach (XmlNode node in container.SelectNodes("SpawnPoint"))
+            {
+                StationVector position;
+                float heading;
+                if (!TryParseVector(GetAttribute(node, "position"), out position) ||
+                    !TryParseFloat(GetAttribute(node, "heading"), out heading))
+                {
+                    SAFRLogger.Warn("Ignoring AmbientSpawns entry with invalid position or heading.");
+                    continue;
+                }
+
+                int chance;
+                if (!int.TryParse(GetAttribute(node, "chance"), NumberStyles.Integer,
+                    CultureInfo.InvariantCulture, out chance))
+                    chance = 100;
+
+                XmlNode vehicle = node.SelectSingleNode("Vehicle");
+                XmlNode ped = node.SelectSingleNode("Ped");
+                result.Add(new AmbientSpawnDefinition
+                {
+                    Chance = Math.Max(0, Math.Min(100, chance)),
+                    Type = GetAttribute(node, "type"),
+                    SpawnPoint = new StationSpawnPoint { Position = position, Heading = heading },
+                    Vehicle = vehicle == null ? null : vehicle.InnerText.Trim(),
+                    PedModel = ped == null ? null : ped.InnerText.Trim(),
+                    PedOutfit = ped == null ? null : GetAttribute(ped, "outfit")
+                });
+            }
+
+            return result;
+        }
+
+        private static StationVector ParseOptionalVector(XmlNode node, string elementName)
+        {
+            StationVector value;
+            string raw = ReadElement(node, elementName);
+            if (string.IsNullOrWhiteSpace(raw))
+                return null;
+
+            if (!TryParseVector(raw, out value))
+            {
+                SAFRLogger.Warn("Ignoring invalid optional station element " + elementName + ".");
+                return null;
+            }
+            return value;
+        }
+
+        private static StationSpawnPoint ParseSpawnPoint(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+                return null;
+
+            string[] parts = raw.Split(';');
+            StationVector position;
+            float heading;
+            if (parts.Length != 2 || !TryParseVector(parts[0], out position) ||
+                !TryParseFloat(parts[1], out heading))
+            {
+                SAFRLogger.Warn("Ignoring invalid station SpawnPoint value: " + raw);
+                return null;
+            }
+
+            return new StationSpawnPoint { Position = position, Heading = heading };
+        }
+
+        private static XmlDocument LoadXml(string path)
+        {
+            var settings = new XmlReaderSettings
+            {
+                DtdProcessing = DtdProcessing.Prohibit,
+                XmlResolver = null,
+                IgnoreComments = true,
+                IgnoreWhitespace = true
+            };
+
+            var document = new XmlDocument { XmlResolver = null };
+            using (var reader = XmlReader.Create(path, settings))
+                document.Load(reader);
+            return document;
+        }
+
+        private static string ReadElement(XmlNode node, string elementName)
+        {
+            XmlNode child = node.SelectSingleNode(elementName);
+            return child == null ? null : child.InnerText.Trim();
+        }
+
+        private static string GetAttribute(XmlNode node, string attributeName)
+        {
+            XmlAttribute attribute = node.Attributes == null ? null : node.Attributes[attributeName];
+            return attribute == null ? null : attribute.Value;
+        }
+
+        private static bool TryParseVector(string raw, out StationVector value)
+        {
+            value = null;
+            if (string.IsNullOrWhiteSpace(raw))
+                return false;
+
+            string[] parts = raw.Split(',');
+            float x, y, z;
+            if (parts.Length != 3 || !TryParseFloat(parts[0], out x) ||
+                !TryParseFloat(parts[1], out y) || !TryParseFloat(parts[2], out z))
+                return false;
+
+            value = new StationVector { X = x, Y = y, Z = z };
+            return true;
+        }
+
+        private static bool TryParseFloat(string raw, out float value)
+        {
+            string normalized = (raw ?? string.Empty).Trim();
+            if (normalized.EndsWith("f", StringComparison.OrdinalIgnoreCase))
+                normalized = normalized.Substring(0, normalized.Length - 1).Trim();
+
+            return float.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out value) &&
+                   !float.IsNaN(value) && !float.IsInfinity(value);
+        }
+    }
+}
