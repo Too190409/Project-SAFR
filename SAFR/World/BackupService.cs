@@ -88,6 +88,9 @@ namespace SAFR.World
                 officer.SetIntoVehicle(vehicle, seat);
                 Function.Call(Hash.SET_PED_AS_COP, officer.Handle, true);
                 Function.Call(Hash.SET_PED_KEEP_TASK, officer.Handle, true);
+                // This is a newly created NPC, not the player ped; clear its ambient/default weapons
+                // so the configured agency inventory is authoritative.
+                Function.Call(Hash.REMOVE_ALL_PED_WEAPONS, officer.Handle, true);
 
                 if (!string.IsNullOrWhiteSpace(pedDefinition.Outfit))
                 {
@@ -126,6 +129,13 @@ namespace SAFR.World
                     string.IsNullOrWhiteSpace(inventoryName))
                     inventoryName = agency.Inventory;
                 InventoryDefinition inventory = InventoryCatalog.Find(inventories, inventoryName);
+                if (inventory == null && !string.IsNullOrWhiteSpace(agency.Inventory) &&
+                    !string.Equals(inventoryName, agency.Inventory, StringComparison.OrdinalIgnoreCase))
+                {
+                    inventory = InventoryCatalog.Find(inventories, agency.Inventory);
+                    if (inventory != null)
+                        inventoryName = agency.Inventory;
+                }
                 if (inventory != null)
                 {
                     try
