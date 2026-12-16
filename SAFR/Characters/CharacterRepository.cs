@@ -87,6 +87,8 @@ namespace SAFR.Characters
 
             if (File.Exists(destination))
             {
+                if (File.Exists(backup))
+                    File.Delete(backup);
                 File.Replace(temporary, destination, backup, true);
             }
             else if (!string.IsNullOrEmpty(previousPath) && File.Exists(previousPath))
