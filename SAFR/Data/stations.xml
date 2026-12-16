@@ -39,6 +39,7 @@
                                      type     - optional spawn type, e.g. vehicle
                                    A SpawnPoint may contain Vehicle or Ped.
                                    Ped may use an outfit attribute.
+    CamStartOffset       (optional) XYZ offset for the station camera start.
     CamEndOffset         (optional) XYZ offset for the station camera end.
     CamPointOffset       (optional) XYZ offset for the station camera look-at point.
     PrisonBusPosition    (optional) XYZ position for the prison bus.
