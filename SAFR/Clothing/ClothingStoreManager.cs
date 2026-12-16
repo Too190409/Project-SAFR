@@ -23,6 +23,12 @@ namespace SAFR.Clothing
             "Shoes", "Accessories", "Undershirt", "Armor", "Decals", "Top"
         };
 
+        private static readonly string[] PropNames =
+        {
+            "Hats", "Glasses", "Earrings", "Prop Slot 3",
+            "Prop Slot 4", "Prop Slot 5", "Watches", "Bracelets"
+        };
+
         private readonly ObjectPool _pool;
         private readonly CharacterService _characters;
         private readonly OutfitService _outfits;
@@ -174,21 +180,29 @@ namespace SAFR.Clothing
 
         private void BuildEditorMenu()
         {
-            AddEditorAction(_clothingMenu, "Clothing Slot", "Cycle the clothing component being edited.", () =>
+            for (int i = 0; i < ComponentNames.Length; i++)
             {
-                _componentIndex = (_componentIndex + 1) % 12;
-                Notify("Selected: " + ComponentNames[_componentIndex]);
-            });
+                int component = i;
+                AddEditorAction(_clothingMenu, ComponentNames[component], "Select this clothing component.", () =>
+                {
+                    _componentIndex = component;
+                    Notify("Selected: " + ComponentNames[_componentIndex]);
+                });
+            }
             AddEditorAction(_clothingMenu, "Previous Clothing", "Preview the previous drawable.", () => ChangeComponentDrawable(-1));
             AddEditorAction(_clothingMenu, "Next Clothing", "Preview the next drawable.", () => ChangeComponentDrawable(1));
             AddEditorAction(_clothingMenu, "Previous Texture", "Preview the previous texture.", () => ChangeComponentTexture(-1));
             AddEditorAction(_clothingMenu, "Next Texture", "Preview the next texture.", () => ChangeComponentTexture(1));
 
-            AddEditorAction(_propsMenu, "Prop Slot", "Cycle hats, glasses, ears, watches and bracelets.", () =>
+            for (int i = 0; i < PropNames.Length; i++)
             {
-                _propIndex = (_propIndex + 1) % 8;
-                Notify("Selected prop slot: " + _propIndex);
-            });
+                int prop = i;
+                AddEditorAction(_propsMenu, PropNames[prop], "Select this accessory slot.", () =>
+                {
+                    _propIndex = prop;
+                    Notify("Selected prop: " + PropNames[_propIndex]);
+                });
+            }
             AddEditorAction(_propsMenu, "Previous Prop", "Preview the previous prop drawable.", () => ChangePropDrawable(-1));
             AddEditorAction(_propsMenu, "Next Prop", "Preview the next prop drawable.", () => ChangePropDrawable(1));
             AddEditorAction(_propsMenu, "Previous Prop Texture", "Preview the previous prop texture.", () => ChangePropTexture(-1));
