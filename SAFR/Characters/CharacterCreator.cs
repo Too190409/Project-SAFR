@@ -24,8 +24,6 @@ namespace SAFR.Characters
         private CharacterData _character;
         private int _overlayIndex;
         private int _featureIndex;
-        private int _componentIndex = 11;
-        private int _propIndex;
         private int _cameraHandle = -1;
         private bool _isOpen;
 
