@@ -1,6 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Stations>
-  <!-- LSPDFR 0.4 station definitions.
-       Add each station's Name, Agency, ScriptName and Position here.
-       Position uses GTA world coordinates: X, Y, Z. -->
+  <!--
+    SAFR / LSPDFR 0.4 STATION CONFIGURATION
+
+    GENERAL RULES
+    - Keep the LSPDFR element names and XML structure.
+    - Name, Agency, ScriptName, Position and Heading are required.
+    - All other elements are optional. Omit an optional element when it is not used.
+    - Position is ALWAYS the On Duty interaction location for SAFR, whether the
+      station has a walk-in interior or not.
+    - LockerPosition and ArmoryPosition are optional SAFR extensions. If omitted,
+      SAFR does not create the corresponding interaction point.
+    - Coordinates use GTA world units and invariant decimal notation: X, Y, Z.
+      The trailing 'f' suffix used by many LSPDFR files is accepted.
+    - ScriptName is the unique station ID. A Custom station with the same
+      ScriptName overrides the base station definition.
+
+    LSPDFR ELEMENT REFERENCE
+    Name                 (required) Display name of the station.
+    Agency               (required) Agency ScriptName from agency.xml.
+    ScriptName           (required) Unique station identifier; do not change
+                                   existing LSPDFR IDs such as the Downtown
+                                   Police Station ID.
+    Position             (required) Station entrance / On Duty interaction XYZ.
+    Heading              (required) Facing angle in degrees at Position.
+    GaragePosition       (optional) Garage entrance point and heading. Format:
+                                   X, Y, Z; heading
+    GarageSpawnPosition  (optional) Vehicle spawn point and heading. Format:
+                                   X, Y, Z; heading
+    DropOffPosition      (optional) Arrested-person drop-off point and heading.
+                                   Format: X, Y, Z; heading
+    AmbientSpawns        (optional) Container for AmbientSpawnInfo entries.
+                                   Each SpawnPoint supports:
+                                     chance   - spawn probability (0-100)
+                                     position - XYZ coordinates
+                                     heading  - facing angle
+                                     type     - optional spawn type, e.g. vehicle
+                                   A SpawnPoint may contain Vehicle or Ped.
+                                   Ped may use an outfit attribute.
+    CamEndOffset         (optional) XYZ offset for the station camera end.
+    CamPointOffset       (optional) XYZ offset for the station camera look-at point.
+    PrisonBusPosition    (optional) XYZ position for the prison bus.
+    PrisonBusHeading     (optional) Prison bus facing angle in degrees.
+
+    SAFR EXTENSIONS
+    LockerPosition       (optional) XYZ position for the Locker Room interaction.
+    ArmoryPosition       (optional) XYZ position for the Armory interaction.
+
+    INTERIOR BEHAVIOUR
+    - A station with LockerPosition and/or ArmoryPosition has those extra
+      interaction points at the configured coordinates.
+    - A station without either element has no Locker/Armory interaction point.
+    - Missing optional elements do not disable On Duty or Garage functionality.
+    - SAFR does not infer interior locations or invent fallback coordinates.
+  -->
+
+  <!-- Example: station with an interior and SAFR Locker / Armory points.
+  <Station>
+    <Name>Mission Row Police Department</Name>
+    <Agency>lspd</Agency>
+    <ScriptName>mrpd</ScriptName>
+    <Position>441.2f, -982.0f, 30.7f</Position>
+    <Heading>90.0</Heading>
+    <GaragePosition>452.0f, -1017.0f, 28.4f; 90.0f</GaragePosition>
+    <GarageSpawnPosition>436.0f, -1018.0f, 27.7f; 90.0f</GarageSpawnPosition>
+    <DropOffPosition>408.0f, -996.0f, 29.3f; 180.0f</DropOffPosition>
+    <LockerPosition>452.5f, -992.7f, 30.7f</LockerPosition>
+    <ArmoryPosition>461.0f, -981.5f, 30.7f</ArmoryPosition>
+  </Station>
+  -->
+
+  <!-- Example: station without an interior. On Duty still uses Position.
+  <Station>
+    <Name>Sandy Shores Sheriff's Office</Name>
+    <Agency>bcso</Agency>
+    <ScriptName>sandy_bcso</ScriptName>
+    <Position>1853.2f, 3689.5f, 34.2f</Position>
+    <Heading>180.0</Heading>
+    <GaragePosition>1865.0f, 3680.0f, 33.6f; 210.0f</GaragePosition>
+    <GarageSpawnPosition>1870.0f, 3684.0f, 33.5f; 210.0f</GarageSpawnPosition>
+  </Station>
+  -->
+
 </Stations>
