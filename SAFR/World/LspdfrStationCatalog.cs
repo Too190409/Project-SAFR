@@ -36,6 +36,31 @@ namespace SAFR.World
         public string ScriptName { get; set; }
         public string Name { get; set; }
         public string ShortName { get; set; }
+        public string TextureDictionary { get; set; }
+        public string TextureName { get; set; }
+        public string Inventory { get; set; }
+        public string Parent { get; set; }
+        public bool ExcludeFromBackupMenu { get; set; }
+        public string BadgeModel { get; set; }
+        public string ShieldModel { get; set; }
+        public string EvidenceMarkerModel { get; set; }
+        public List<AgencyLoadoutDefinition> Loadouts { get; set; } = new List<AgencyLoadoutDefinition>();
+    }
+
+    internal sealed class AgencyLoadoutDefinition
+    {
+        public string Name { get; set; }
+        public List<string> Vehicles { get; set; } = new List<string>();
+        public List<AgencyPedDefinition> Peds { get; set; } = new List<AgencyPedDefinition>();
+        public int? MinimumPeds { get; set; }
+        public int? MaximumPeds { get; set; }
+    }
+
+    internal sealed class AgencyPedDefinition
+    {
+        public string Model { get; set; }
+        public string Outfit { get; set; }
+        public Dictionary<string, string> Attributes { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     }
 
     // Parsed station data follows the LSPDFR 0.4 Station XML schema.
@@ -106,18 +131,84 @@ namespace SAFR.World
                     if (string.IsNullOrWhiteSpace(scriptName) || string.IsNullOrWhiteSpace(name))
                         continue;
 
-                    agencies[scriptName.Trim()] = new AgencyDefinition
-                    {
-                        ScriptName = scriptName.Trim(),
-                        Name = name.Trim(),
-                        ShortName = ReadElement(node, "ShortName")?.Trim()
-                    };
+                    agencies[scriptName.Trim()] = ParseAgency(node, scriptName.Trim(), name.Trim());
                 }
             }
             catch (Exception ex)
             {
                 SAFRLogger.Error("Could not parse LSPDFR agency file '" + path + "': " + ex.Message);
             }
+        }
+
+        private static AgencyDefinition ParseAgency(XmlNode node, string scriptName, string name)
+        {
+            bool excludeFromBackup;
+            bool.TryParse(ReadElement(node, "ExcludeFromBackupMenu"), out excludeFromBackup);
+
+            var agency = new AgencyDefinition
+            {
+                ScriptName = scriptName,
+                Name = name,
+                ShortName = ReadElement(node, "ShortName")?.Trim(),
+                TextureDictionary = ReadElement(node, "TextureDictionary"),
+                TextureName = ReadElement(node, "TextureName"),
+                Inventory = ReadElement(node, "Inventory"),
+                Parent = ReadElement(node, "Parent"),
+                ExcludeFromBackupMenu = excludeFromBackup,
+                BadgeModel = ReadElement(node, "BadgeModel"),
+                ShieldModel = ReadElement(node, "ShieldModel"),
+                EvidenceMarkerModel = ReadElement(node, "EvidenceMarkerModel")
+            };
+
+            foreach (XmlNode loadoutNode in GetDirectChildren(node, "Loadout"))
+            {
+                var loadout = new AgencyLoadoutDefinition
+                {
+                    Name = ReadElement(loadoutNode, "Name")
+                };
+
+                XmlNode vehiclesNode = GetDirectChildren(loadoutNode, "Vehicles").FirstOrDefault();
+                if (vehiclesNode != null)
+                {
+                    foreach (XmlNode vehicleNode in GetDirectChildren(vehiclesNode, "Vehicle"))
+                    {
+                        string vehicle = vehicleNode.InnerText.Trim();
+                        if (vehicle.Length > 0)
+                            loadout.Vehicles.Add(vehicle);
+                    }
+                }
+
+                XmlNode pedsNode = GetDirectChildren(loadoutNode, "Peds").FirstOrDefault();
+                if (pedsNode != null)
+                {
+                    foreach (XmlNode pedNode in GetDirectChildren(pedsNode, "Ped"))
+                    {
+                        var ped = new AgencyPedDefinition { Model = pedNode.InnerText.Trim() };
+                        if (pedNode.Attributes != null)
+                        {
+                            foreach (XmlAttribute attribute in pedNode.Attributes)
+                                ped.Attributes[attribute.Name] = attribute.Value;
+                        }
+                        loadout.Peds.Add(ped);
+                    }
+                }
+
+                XmlNode numPeds = GetDirectChildren(loadoutNode, "NumPeds").FirstOrDefault();
+                if (numPeds != null)
+                {
+                    int minimum, maximum;
+                    if (int.TryParse(GetAttribute(numPeds, "min"), NumberStyles.Integer,
+                        CultureInfo.InvariantCulture, out minimum))
+                        loadout.MinimumPeds = minimum;
+                    if (int.TryParse(GetAttribute(numPeds, "max"), NumberStyles.Integer,
+                        CultureInfo.InvariantCulture, out maximum))
+                        loadout.MaximumPeds = maximum;
+                }
+
+                agency.Loadouts.Add(loadout);
+            }
+
+            return agency;
         }
 
         private static void LoadStationFile(
