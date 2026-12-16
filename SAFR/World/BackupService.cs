@@ -4,6 +4,7 @@ using System.Linq;
 using GTA;
 using GTA.Math;
 using GTA.Native;
+using SAFR.Core;
 
 namespace SAFR.World
 {
