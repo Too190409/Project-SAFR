@@ -20,7 +20,6 @@ namespace SAFR.Characters
         private readonly NativeMenu _heritageMenu;
         private readonly NativeMenu _faceMenu;
         private readonly NativeMenu _hairMenu;
-        private readonly NativeMenu _clothingMenu;
         private readonly CharacterService _service;
         private CharacterData _character;
         private int _overlayIndex;
@@ -38,13 +37,11 @@ namespace SAFR.Characters
             _heritageMenu = new NativeMenu("SAFR", "HERITAGE", "Choose parental presets and blend values.");
             _faceMenu = new NativeMenu("SAFR", "FACE & OVERLAYS", "Fine-tune facial structure and overlays.");
             _hairMenu = new NativeMenu("SAFR", "HAIR & EYES", "Customize hairstyle and eye appearance.");
-            _clothingMenu = new NativeMenu("SAFR", "CLOTHING & PROPS", "Customize outfit components and accessories.");
             BuildMenu();
             _pool.Add(_menu);
             _pool.Add(_heritageMenu);
             _pool.Add(_faceMenu);
             _pool.Add(_hairMenu);
-            _pool.Add(_clothingMenu);
         }
 
         public bool IsOpen => _isOpen;
@@ -255,70 +252,6 @@ namespace SAFR.Characters
                 Preview();
                 Notify("Eye color: " + Appearance.EyeColor);
             });
-            Add("Clothing Component", "Select component ID (0-11).", () =>
-            {
-                _componentIndex = (_componentIndex + 1) % 12;
-                Notify("Editing clothing component " + _componentIndex + ".");
-            });
-            Add("Clothing Drawable", "Cycle drawable for selected component.", () =>
-            {
-                var item = GetComponent(_componentIndex);
-                int drawableCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, _componentIndex);
-                item.Drawable = Next(item.Drawable, 0, Math.Max(0, drawableCount - 1));
-                int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
-                item.Texture = Math.Min(item.Texture, Math.Max(0, textureCount - 1));
-                Preview();
-                Notify("Component " + _componentIndex + " drawable: " + item.Drawable);
-            });
-            Add("Clothing Drawable -", "Cycle drawable for selected component backwards.", () =>
-            {
-                var item = GetComponent(_componentIndex);
-                int count = Function.Call<int>(Hash.GET_NUMBER_OF_PED_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, _componentIndex);
-                item.Drawable = Previous(item.Drawable, 0, Math.Max(0, count - 1));
-                int textures = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
-                item.Texture = Math.Min(item.Texture, Math.Max(0, textures - 1));
-                Preview();
-                Notify("Component " + _componentIndex + " drawable: " + item.Drawable);
-            });
-            Add("Clothing Texture", "Cycle texture for selected component.", () =>
-            {
-                var item = GetComponent(_componentIndex);
-                int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
-                item.Texture = Next(item.Texture, 0, Math.Max(0, textureCount - 1));
-                Preview();
-                Notify("Component " + _componentIndex + " texture: " + item.Texture);
-            });
-            Add("Clothing Texture -", "Cycle texture for selected component backwards.", () =>
-            {
-                var item = GetComponent(_componentIndex);
-                int count = Function.Call<int>(Hash.GET_NUMBER_OF_PED_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _componentIndex, item.Drawable);
-                item.Texture = Previous(item.Texture, 0, Math.Max(0, count - 1));
-                Preview();
-                Notify("Component " + _componentIndex + " texture: " + item.Texture);
-            });
-            Add("Prop Slot", "Select prop slot (0-7).", () =>
-            {
-                _propIndex = (_propIndex + 1) % 8;
-                Notify("Editing prop slot " + _propIndex + ".");
-            });
-            Add("Prop Drawable", "Cycle prop drawable; -1 clears the prop.", () =>
-            {
-                var item = GetProp(_propIndex);
-                int drawableCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_DRAWABLE_VARIATIONS, Game.Player.Character.Handle, _propIndex);
-                item.Drawable = item.Drawable >= drawableCount - 1 ? -1 : item.Drawable + 1;
-                if (item.Drawable >= 0)
-                {
-                    int textureCount = Function.Call<int>(Hash.GET_NUMBER_OF_PED_PROP_TEXTURE_VARIATIONS, Game.Player.Character.Handle, _propIndex, item.Drawable);
-                    item.Texture = Math.Min(item.Texture, Math.Max(0, textureCount - 1));
-                }
-                Preview();
-                Notify("Prop " + _propIndex + " drawable: " + item.Drawable);
-            });
-            _menu.AddSubMenu(_heritageMenu);
-            _menu.AddSubMenu(_faceMenu);
-            _menu.AddSubMenu(_hairMenu);
-            _menu.AddSubMenu(_clothingMenu);
-
             Add("Save Character", "Save all appearance changes to this character's XML file.", SaveAndClose);
             Add("Cancel", "Close the creator without saving changes.", CloseWithoutSaving);
         }
