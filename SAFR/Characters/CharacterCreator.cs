@@ -179,7 +179,7 @@ namespace SAFR.Characters
             Add("Overlay Style -", "Cycle the selected overlay style backwards.", () =>
             {
                 var overlay = GetOverlay(_overlayIndex);
-                int styleCount = Function.Call<int>(Hash._GET_NUM_HEAD_OVERLAY_VALUES, _overlayIndex);
+                int styleCount = Function.Call<int>((Hash)SAFRNativeHashes.GetNumHeadOverlayValues, _overlayIndex);
                 overlay.Value = styleCount <= 0 ? 255 : (overlay.Value == 255 || overlay.Value <= 0 ? styleCount - 1 : overlay.Value - 1);
                 Preview();
                 Notify("Overlay " + _overlayIndex + " style: " + overlay.Value);
@@ -221,20 +221,20 @@ namespace SAFR.Characters
             });
             Add("Hair Highlight", "Cycle hair highlight palette.", () =>
             {
-                Hair.Highlight = Next(Hair.Highlight, 0, Math.Max(0, Function.Call<int>(Hash._GET_NUM_HAIR_COLORS) - 1));
+                Hair.Highlight = Next(Hair.Highlight, 0, Math.Max(0, Function.Call<int>((Hash)SAFRNativeHashes.GetNumHairColors) - 1));
                 Preview();
                 Notify("Hair highlight: " + Hair.Highlight);
             });
             Add("Hair Color -", "Cycle hair color palette backwards.", () =>
             {
-                int count = Math.Max(0, Function.Call<int>(Hash._GET_NUM_HAIR_COLORS) - 1);
+                int count = Math.Max(0, Function.Call<int>((Hash)SAFRNativeHashes.GetNumHairColors) - 1);
                 Hair.Color = Previous(Hair.Color, 0, count);
                 Preview();
                 Notify("Hair color: " + Hair.Color);
             });
             Add("Hair Highlight -", "Cycle hair highlight palette backwards.", () =>
             {
-                int count = Math.Max(0, Function.Call<int>(Hash._GET_NUM_HAIR_COLORS) - 1);
+                int count = Math.Max(0, Function.Call<int>((Hash)SAFRNativeHashes.GetNumHairColors) - 1);
                 Hair.Highlight = Previous(Hair.Highlight, 0, count);
                 Preview();
                 Notify("Hair highlight: " + Hair.Highlight);
