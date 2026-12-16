@@ -105,15 +105,18 @@ namespace SAFR
 
         private void CreateCharacter()
         {
-            string firstName = Game.GetUserInput("New character - first name");
+            Screen.ShowSubtitle("Enter the character's first name.", 2500);
+            string firstName = Game.GetUserInput();
             if (string.IsNullOrWhiteSpace(firstName))
                 return;
 
-            string lastName = Game.GetUserInput("New character - last name");
+            Screen.ShowSubtitle("Enter the character's last name.", 2500);
+            string lastName = Game.GetUserInput();
             if (string.IsNullOrWhiteSpace(lastName))
                 return;
 
-            string genderInput = Game.GetUserInput("Gender: M or F", "M");
+            Screen.ShowSubtitle("Enter gender: M for male or F for female.", 2500);
+            string genderInput = Game.GetUserInput("M");
             if (string.IsNullOrWhiteSpace(genderInput))
                 return;
 
