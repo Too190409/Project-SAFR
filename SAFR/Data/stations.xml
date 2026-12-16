@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Stations>
+  <!-- LSPDFR 0.4 station definitions.
+       Add each station's Name, Agency, ScriptName and Position here.
+       Position uses GTA world coordinates: X, Y, Z. -->
+</Stations>
