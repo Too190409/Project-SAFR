@@ -63,25 +63,33 @@ namespace SAFR.World
                 throw new InvalidOperationException("GTA could not create the callout suspect.");
 
             _suspect = created;
-            _suspect.IsPersistent = true;
-            Function.Call((Hash)0x58A850EAEE20FAA3, _suspect.Handle); // PLACE_ENTITY_ON_GROUND_PROPERLY
-            Function.Call((Hash)0x9F8AA94D6D97DBF4, _suspect.Handle, true); // SET_BLOCKING_OF_NON_TEMPORARY_EVENTS
-            Function.Call((Hash)0xBB9CE077274F6A1B, _suspect.Handle, 8f, 10); // TASK_WANDER_STANDARD
-
-            _blip = Function.Call<int>((Hash)0x23F74C2FDA6E7C61, _suspect.Handle); // ADD_BLIP_FOR_ENTITY
-            if (_blip != 0)
+            _stage = CalloutStage.Searching;
+            try
             {
+                _suspect.IsPersistent = true;
+                Function.Call((Hash)0x58A850EAEE20FAA3, _suspect.Handle); // PLACE_ENTITY_ON_GROUND_PROPERLY
+                Function.Call((Hash)0x9F8AA94D6D97DBF4, _suspect.Handle, true); // SET_BLOCKING_OF_NON_TEMPORARY_EVENTS
+                Function.Call((Hash)0xBB9CE077274F6A1B, _suspect.Handle, 8f, 10); // TASK_WANDER_STANDARD
+
+                _blip = Function.Call<int>((Hash)0x23F74C2FDA6E7C61, _suspect.Handle); // ADD_BLIP_FOR_ENTITY
+                if (_blip == 0)
+                    throw new InvalidOperationException("GTA could not create a map blip for the callout suspect.");
+
                 Function.Call((Hash)0xDF735600A4696DAF, _blip, 280); // SET_BLIP_SPRITE
                 Function.Call((Hash)0x03D7FB09E75D6B7E, _blip, 1); // SET_BLIP_COLOUR
                 Function.Call((Hash)0xBE8BE4FE60E27B72, _blip, false); // SET_BLIP_AS_SHORT_RANGE
                 Function.Call((Hash)0xF9113A30DE5C6670, "STRING");
                 Function.Call((Hash)0x6C188BE134E074AA, "SAFR - Suspicious Person");
                 Function.Call((Hash)0xBC38B49BCB83BC9B, _blip);
-            }
 
-            _stage = CalloutStage.Searching;
-            _approachPromptShown = false;
-            SAFRLogger.Info("Started test callout: Suspicious Person (" + modelName + ").");
+                _approachPromptShown = false;
+                SAFRLogger.Info("Started test callout: Suspicious Person (" + modelName + ").");
+            }
+            catch
+            {
+                Cancel(null);
+                throw;
+            }
         }
 
         public void Update(Ped player)
@@ -130,7 +138,7 @@ namespace SAFR.World
 
             if (_stage == CalloutStage.Searching)
             {
-                Function.Call((Hash)0xF2EAB31979A7F910, _suspect.Handle, 10000, player.Handle, -1, true); // TASK_HANDS_UP
+                Function.Call((Hash)0xF2EAB31979A7F910, _suspect.Handle, 60000, player.Handle, -1, true); // TASK_HANDS_UP
                 _stage = CalloutStage.Compliant;
                 GTA.UI.Screen.ShowSubtitle("~b~SAFR DISPATCH~s~: Suspect is complying. Press E again to complete detention.", 5000);
                 SAFRLogger.Info("Callout suspect complied with detention.");
