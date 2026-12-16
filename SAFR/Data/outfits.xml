@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Outfits>
+  <!--
+    SAFR reads the LSPDFR 0.4 Outfit XML format from this file and from
+    Data/Custom/outfits*.xml. EUP packs normally provide outfit files such as
+    outfits_lspd_eup.xml or outfits_lssd_eup.xml.
+
+    Copy the relevant outfit XML from your LSPDFR installation into
+    scripts/SAFR/Data/Custom/. Keep the original Outfit/Variations structure.
+    Drawable and texture IDs are specific to the installed ped clothing pack.
+
+    A variation may inherit another variation with <Base>variation_script_name</Base>.
+    Components use GTA component IDs 0-11. Props use GTA prop IDs 0-7.
+    Variation Gender must be male or female.
+  -->
+</Outfits>
