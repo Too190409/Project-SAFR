@@ -74,7 +74,7 @@ internal static class Program
                       <LockerPosition>110, 210, 30</LockerPosition>
                       <ArmoryPosition>120, 220, 30</ArmoryPosition>
                       <AmbientSpawns>
-                        <SpawnPoint chance=""100"" position=""130, 230, 30"" heading=""90"" type=""vehicle"" />
+                        <SpawnPoint chance=""150"" position=""130, 230, 30"" heading=""90"" type=""vehicle"" />
                         <SpawnPoint chance=""70"" position=""131, 231, 31"" heading=""180"">
                           <Vehicle>POLICE2</Vehicle>
                         </SpawnPoint>
@@ -152,7 +152,7 @@ internal static class Program
             Assert(full.CamStartOffset.X == 1f && full.CamEndOffset.Y == 5f && full.CamPointOffset.Z == 9f, "Camera offset parsing failed.");
             Assert(full.PrisonBusPosition.X == 10f && full.PrisonBusHeading == 45f, "Prison bus parsing failed.");
             Assert(full.LockerPosition.X == 110f && full.ArmoryPosition.X == 120f, "SAFR interaction extension parsing failed.");
-            Assert(full.AmbientSpawns.Count == 3, "Ambient spawn entries were not all parsed.");
+            Assert(full.AmbientSpawns.Count == 3, "Invalid ambient spawn entries must be skipped without discarding valid entries.");
             Assert(full.AmbientSpawns[0].Type == "vehicle" && full.AmbientSpawns[0].Chance == 100, "Random ambient spawn parsing failed.");
             Assert(full.AmbientSpawns[1].Vehicle == "POLICE2" && full.AmbientSpawns[1].Chance == 70, "Vehicle ambient spawn parsing failed.");
             Assert(full.AmbientSpawns[2].PedModel == "mp_m_freemode_01" &&
