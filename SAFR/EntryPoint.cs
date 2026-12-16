@@ -69,6 +69,12 @@ namespace SAFR
                 CharacterData active = _characters.ActiveCharacter;
                 if (_duty.IsOnDuty && _duty.IsOnDutyFor(active))
                 {
+                    if (_callouts.IsActive)
+                    {
+                        Screen.ShowSubtitle("~r~SAFR~s~: Complete or cancel the active callout before going off duty (F8).", 4000);
+                        return;
+                    }
+
                     string result;
                     if (_duty.EndDuty(active, Game.Player.Character, out result))
                     {
@@ -332,6 +338,12 @@ namespace SAFR
                 case StationInteractionType.OnDuty:
                     if (_duty.IsOnDutyFor(_characters.ActiveCharacter))
                     {
+                        if (_callouts.IsActive)
+                        {
+                            Screen.ShowSubtitle("~r~SAFR~s~: Complete or cancel the active callout before going off duty (F8).", 4000);
+                            return;
+                        }
+
                         string offDutyMessage;
                         CharacterData active = _characters.ActiveCharacter;
                         bool ended = _duty.EndDuty(active, Game.Player.Character, out offDutyMessage);
