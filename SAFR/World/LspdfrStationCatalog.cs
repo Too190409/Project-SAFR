@@ -29,6 +29,7 @@ namespace SAFR.World
         public string Vehicle { get; set; }
         public string PedModel { get; set; }
         public string PedOutfit { get; set; }
+        public Dictionary<string, string> PedAttributes { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     }
 
     internal sealed class AgencyDefinition
@@ -334,7 +335,8 @@ namespace SAFR.World
                     SpawnPoint = new StationSpawnPoint { Position = position, Heading = heading },
                     Vehicle = vehicle == null ? null : vehicle.InnerText.Trim(),
                     PedModel = ped == null ? null : ped.InnerText.Trim(),
-                    PedOutfit = ped == null ? null : GetAttribute(ped, "outfit")
+                    PedOutfit = ped == null ? null : GetAttribute(ped, "outfit"),
+                    PedAttributes = ReadAttributes(ped)
                 });
             }
 
@@ -449,6 +451,18 @@ namespace SAFR.World
                     return attribute.Value;
             }
             return null;
+        }
+
+        private static Dictionary<string, string> ReadAttributes(XmlNode node)
+        {
+            var attributes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (node == null || node.Attributes == null)
+                return attributes;
+
+            foreach (XmlAttribute attribute in node.Attributes)
+                attributes[attribute.Name] = attribute.Value;
+
+            return attributes;
         }
 
         private static bool TryParseVector(string raw, out StationVector value)
