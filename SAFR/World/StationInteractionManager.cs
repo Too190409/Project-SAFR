@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using GTA;
-using GTA.UI;
+using Screen = GTA.UI.Screen;
 using SAFR.Core;
 
 namespace SAFR.World
