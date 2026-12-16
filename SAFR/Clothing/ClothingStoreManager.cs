@@ -13,9 +13,9 @@ namespace SAFR.Clothing
 {
     internal sealed class ClothingStoreManager
     {
-        private const float InteractionRadius = 2.0f;
-        private const int ComponentPurchasePrice = 50;
-        private const int PropPurchasePrice = 25;
+        private readonly float _interactionRadius;
+        private readonly int _componentPurchasePrice;
+        private readonly int _propPurchasePrice;
 
         private static readonly string[] ComponentNames =
         {
@@ -54,6 +54,9 @@ namespace SAFR.Clothing
             _pool = pool ?? throw new ArgumentNullException(nameof(pool));
             _characters = characters ?? throw new ArgumentNullException(nameof(characters));
             _outfits = new OutfitService(characters);
+            _interactionRadius = Math.Max(0.5f, Math.Min(10f, SAFRConfiguration.GetFloat("Clothing", "InteractionRadius", 2.0f)));
+            _componentPurchasePrice = Math.Max(0, SAFRConfiguration.GetInt("Clothing", "ComponentPrice", 50));
+            _propPurchasePrice = Math.Max(0, SAFRConfiguration.GetInt("Clothing", "PropPrice", 25));
 
             _storeMenu = new NativeMenu("SAFR", "CLOTHING STORE", "Choose what you want to do.");
             _editorMenu = new NativeMenu("SAFR", "BUY CLOTHING", "Preview your look before purchase.");
@@ -106,7 +109,7 @@ namespace SAFR.Clothing
             {
                 var playerPosition = Game.Player.Character.Position;
                 _nearbyStore = null;
-                float nearestDistance = InteractionRadius;
+                float nearestDistance = _interactionRadius;
                 foreach (var store in ClothingStoreCatalog.All)
                 {
                     float distance = store.Position.DistanceTo(playerPosition);
@@ -375,7 +378,7 @@ namespace SAFR.Clothing
             }
         }
 
-        private static int CalculatePurchasePrice(CharacterClothing original, CharacterClothing current)
+        private int CalculatePurchasePrice(CharacterClothing original, CharacterClothing current)
         {
             int changedComponents = 0;
             int changedProps = 0;
@@ -395,7 +398,7 @@ namespace SAFR.Clothing
                     changedProps++;
             }
 
-            return changedComponents * ComponentPurchasePrice + changedProps * PropPurchasePrice;
+            return changedComponents * _componentPurchasePrice + changedProps * _propPurchasePrice;
         }
 
         private void CancelPurchase()
