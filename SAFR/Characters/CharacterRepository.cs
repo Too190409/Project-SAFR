@@ -68,6 +68,9 @@ namespace SAFR.Characters
             string destination = Path.Combine(_directory, BuildFileName(character));
             string temporary = destination + ".tmp";
             string backup = destination + ".bak";
+            string idSuffix = "_" + character.Id.Substring(0, 8) + ".xml";
+            string previousPath = Directory.GetFiles(_directory, "*" + idSuffix, SearchOption.TopDirectoryOnly)
+                .FirstOrDefault(path => !string.Equals(path, destination, StringComparison.OrdinalIgnoreCase));
 
             using (var stream = new FileStream(temporary, FileMode.Create, FileAccess.Write, FileShare.None))
             using (var writer = XmlWriter.Create(stream, new XmlWriterSettings
@@ -83,9 +86,31 @@ namespace SAFR.Characters
             }
 
             if (File.Exists(destination))
+            {
                 File.Replace(temporary, destination, backup, true);
+            }
+            else if (!string.IsNullOrEmpty(previousPath) && File.Exists(previousPath))
+            {
+                string previousBackup = previousPath + ".bak";
+                if (File.Exists(previousBackup))
+                    File.Delete(previousBackup);
+
+                File.Move(previousPath, previousBackup);
+                try
+                {
+                    File.Move(temporary, destination);
+                }
+                catch
+                {
+                    if (!File.Exists(previousPath) && File.Exists(previousBackup))
+                        File.Move(previousBackup, previousPath);
+                    throw;
+                }
+            }
             else
+            {
                 File.Move(temporary, destination);
+            }
         }
 
         public bool Delete(CharacterData character)
@@ -119,8 +144,9 @@ namespace SAFR.Characters
         private static void Normalize(CharacterData character)
         {
             character.SchemaVersion = 1;
-            character.Id = string.IsNullOrWhiteSpace(character.Id)
-                ? Guid.NewGuid().ToString("N") : character.Id.Trim();
+            Guid parsedId;
+            character.Id = Guid.TryParse(character.Id, out parsedId)
+                ? parsedId.ToString("N") : Guid.NewGuid().ToString("N");
             character.FirstName = CleanName(character.FirstName);
             character.LastName = CleanName(character.LastName);
             character.Model = string.IsNullOrWhiteSpace(character.Model)
